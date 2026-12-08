@@ -12,6 +12,8 @@
 
   // Store loaded full-text pages keyed by exact fileName
   const loadedFiles = new Map();
+  // Store filenames known to exist in kitab-pdf/ via manifest.json
+  const manifestAvailableFiles = new Set();
 
   const state = {
     kitabId: null,
@@ -23,6 +25,25 @@
     searchQuery: '',
     searchMatches: []
   };
+
+  async function loadKitabManifest() {
+    try {
+      const resp = await fetch('kitab-pdf/manifest.json', { cache: 'no-store' });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (data && Array.isArray(data.files)) {
+        data.files.forEach((f) => {
+          if (f && f.fileName) manifestAvailableFiles.add(f.fileName);
+        });
+      }
+      updateLocalSyncBadge();
+      if (window.AryalaylApp && window.AryalaylApp.refreshKitabIndicators) {
+        window.AryalaylApp.refreshKitabIndicators();
+      }
+    } catch {
+      // Manifest optional in file:// mode
+    }
+  }
 
   function getBookmarks() {
     try {
@@ -190,15 +211,16 @@
   function updateLocalSyncBadge() {
     const badge = document.getElementById('localSyncBadge');
     if (!badge) return;
-    const count = loadedFiles.size;
+    const allReady = new Set([...loadedFiles.keys(), ...manifestAvailableFiles]);
+    const count = allReady.size;
     badge.textContent =
       count > 0
         ? `${count} / 25 Berkas Teks Penuh Terhubung`
-        : '25 Jilid Terindeks · Siap Muat Berkas _djvu.html';
+        : '25 Jilid Terindeks · Siap Sinkronisasi _djvu.html';
   }
 
   function isFileLoaded(fileName) {
-    return loadedFiles.has(fileName);
+    return loadedFiles.has(fileName) || manifestAvailableFiles.has(fileName);
   }
 
   function escapeHtml(str) {
@@ -223,7 +245,7 @@
 
     list.innerHTML = kitab.volumes
       .map((v) => {
-        const loaded = loadedFiles.has(v.fileName);
+        const loaded = isFileLoaded(v.fileName);
         return `
           <button type="button" class="reader-vol-btn ${v.id === activeVol.id ? 'active' : ''}" data-vol="${v.id}">
             <span>${v.label}${loaded ? ' · Teks Penuh ✓' : ''}</span>
@@ -492,6 +514,7 @@
   }
 
   function init() {
+    loadKitabManifest();
     const closeBtn = document.getElementById('readerCloseBtn');
     const modal = document.getElementById('kitabReaderModal');
     if (closeBtn) closeBtn.addEventListener('click', close);
