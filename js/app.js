@@ -126,9 +126,11 @@
     container.innerHTML = window.ARYALAYL_KITAB.map((kitab) => {
       const chips = kitab.volumes
         .map((v) => {
-          const loaded = window.AryalaylReader && window.AryalaylReader.isFileLoaded(v.fileName);
+          const loaded =
+            window.AryalaylReader &&
+            window.AryalaylReader.isFileLoaded(v.cleanFileName || v.fileName, v.sourceFileName);
           return `
-            <button type="button" class="volume-chip" data-kitab="${kitab.id}" data-vol="${v.id}" title="${v.subtitle}">
+            <button type="button" class="volume-chip" data-kitab="${kitab.id}" data-vol="${v.id}" title="${v.subtitle} (${v.cleanFileName || v.fileName})">
               ${loaded ? '<span class="loaded-dot" aria-hidden="true"></span>' : ''}
               ${v.label}
             </button>
@@ -151,12 +153,12 @@
           <div class="kitab-card-body">
             <p class="kitab-desc">${kitab.description}</p>
             <div>
-              <div class="volume-chips-label">Pilih Jilid / Berkas (${kitab.volumes.length} Berkas)</div>
+              <div class="volume-chips-label">Pilih Jilid E-Book 3 Bahasa &amp; Naskah (${kitab.volumes.length} Berkas)</div>
               <div class="volume-chips">${chips}</div>
             </div>
             <div class="kitab-card-actions">
               <button type="button" class="btn btn-dark" data-read-first="${kitab.id}">
-                Buka Pembaca Kitab
+                Buka E-Book 3 Bahasa &amp; Kitab
               </button>
               <button type="button" class="btn-ghost-gold" data-share-kitab="${kitab.id}">
                 Quote Instagram

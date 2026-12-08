@@ -1,40 +1,18 @@
 # Direktori Berkas Kitab Penuh (`kitab-pdf/`)
 
-Letakkan 25 berkas `_djvu.html` berikut di dalam folder ini agar Pembaca Kitab Aryalayl otomatis memuat teks penuh lengkap dengan pencarian, penomoran halaman, tema baca, dan penanda halaman (bookmark).
+Seluruh 25 berkas kitab dipetakan dan **diubah namanya otomatis sesuai judul kitab** saat menjalankan `bash scripts/sync-kitab.sh` (atau klik dua kali `scripts/Sinkronisasi-Kitab-Mac.command` di macOS).
 
-Anda juga dapat menjalankan `bash scripts/sync-kitab.sh` dari root repositori pada Mac Anda untuk menyalin seluruh berkas dari `~/Downloads/` secara otomatis, atau langsung memilih/menarik berkas lewat tombol **Muat Berkas _djvu.html Lokal** di dalam website.
+## Tabel Pemetaan 25 Berkas (Nama Asli → Nama Sesuai Judul Kitab)
 
-## Daftar 25 Berkas yang Didukung
-
-### 1. Sirah Nabawiyah (1 Berkas)
-- `Sirah Nabawiyah_djvu.html`
-
-### 2. Al-Bidayah wa an-Nihayah — Imam Ibnu Katsir (11 Jilid)
-- `البداية والنهاية للامام ابن كثير جلد 1_djvu.html`
-- `البداية والنهاية للامام ابن كثير جلد 2_djvu.html`
-- `البداية والنهاية للامام ابن كثير جلد 3_djvu.html`
-- `البداية والنهاية للامام ابن كثير جلد 4_djvu.html`
-- `البداية والنهاية للامام ابن كثير جلد 5_djvu.html`
-- `البداية والنهاية للامام ابن كثير جلد 6_djvu.html`
-- `البداية والنهاية للامام ابن كثير جلد 7_djvu.html`
-- `البداية والنهاية للامام ابن كثير جلد 8_djvu.html`
-- `البداية والنهاية للامام ابن كثير جلد 9_djvu.html`
-- `البداية والنهاية للامام ابن كثير جلد 10_djvu.html`
-- `البداية والنهاية للامام ابن كثير جلد 11_djvu.html`
-
-### 3. Bada'i az-Zuhur fi Waqa'i ad-Duhur — Imam Ibnu Iyas (7 Berkas)
-- `00_17749_djvu.html`
-- `01_17749a_djvu.html`
-- `01_17749b_djvu.html`
-- `02_17750_djvu.html`
-- `03_17751_djvu.html`
-- `04_17752_djvu.html`
-- `05_17753_djvu.html`
-
-### 4. Fikih Empat Madzhab — Syaikh Abdurrahman Al-Juzairi (6 Jilid)
-- `Fikih Empat Madzhab Jilid 1 by Syeikh Abdurrahman Al-Juzairi_djvu.html`
-- `Fikih Empat Madzhab Jilid 2 by Syeikh Abdurrahman Al-Juzairi_djvu.html`
-- `Fikih Empat Madzhab Jilid 3 by Syeikh Abdurrahman Al-Juzairi_djvu.html`
-- `Fikih Empat Madzhab Jilid 4 by Syeikh Abdurrahman Al-Juzairi_djvu.html`
-- `Fikih Empat Madzhab Jilid 5 by Syeikh Abdurrahman Al-Juzairi_djvu.html`
-- `Fikih Empat Madzhab Jilid 6 by Syeikh Abdurrahman Al-Juzairi_djvu.html`
+| No | Nama File Baru (Di Repositori) | Nama File Asli (`~/Downloads`) |
+| --- | --- | --- |
+| 1 | `Sirah-Nabawiyah-Lengkap.html` | `Sirah Nabawiyah_djvu.html` |
+| 2–12 | `Al-Bidayah-wa-an-Nihayah-Jilid-01.html` … `Jilid-11.html` | `البداية والنهاية للامام ابن كثير جلد 1_djvu.html` … `11` |
+| 13 | `Badai-az-Zuhur-Muqaddimah.html` | `00_17749_djvu.html` |
+| 14 | `Badai-az-Zuhur-Jilid-01A.html` | `01_17749a_djvu.html` |
+| 15 | `Badai-az-Zuhur-Jilid-01B.html` | `01_17749b_djvu.html` |
+| 16 | `Badai-az-Zuhur-Jilid-02.html` | `02_17750_djvu.html` |
+| 17 | `Badai-az-Zuhur-Jilid-03.html` | `03_17751_djvu.html` |
+| 18 | `Badai-az-Zuhur-Jilid-04.html` | `04_17752_djvu.html` |
+| 19 | `Badai-az-Zuhur-Jilid-05.html` | `05_17753_djvu.html` |
+| 20–25 | `Fikih-Empat-Madzhab-Jilid-01.html` … `Jilid-06.html` | `Fikih Empat Madzhab Jilid 1 by Syeikh Abdurrahman Al-Juzairi_djvu.html` … `6` |

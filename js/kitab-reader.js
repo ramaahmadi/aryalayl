@@ -1,29 +1,38 @@
 /* ==========================================================================
-   ARYALAYL — Kitab Reader & Full _djvu.html Parser / Local Sync Engine
-   Mendukung 25 berkas _djvu.html:
-   1) Auto-fetch dari folder kitab-pdf/<nama_file>
-   2) Drag-and-drop atau pilih langsung berkas _djvu.html lokal di browser
-   3) Ringkasan bab, kutipan kunci & teks Arab/Indonesia selalu tersedia
+   ARYALAYL — Pembaca Kitab & E-Book 3 Bahasa (Arab · Indonesia · English)
+   Fitur:
+   1) Mode E-Book 3 Bahasa:
+      - Terjemahan Per Paragraf (Parallel AR · ID · EN)
+      - Terjemahan Per Kalimat (Interlinear + Audio TTS per bahasa)
+      - Terjemahan Per Kata / Lafzhiyah (Kartu kata interaktif + Transliterasi)
+      - Ekspor E-Book .EPUB (EPUB 3.0) & .HTML Offline
+   2) Mode Naskah Asli (25 berkas kitab-pdf/ bernama rapi sesuai judul kitab):
+      - Auto-fetch kitab-pdf/<cleanFileName> (dan fallback <sourceFileName>)
+      - Drag-and-drop / pilih berkas lokal _djvu.html (mencocokkan nama asli maupun baru)
+      - Terjemahkan halaman penuh langsung ke Mode E-Book 3 Bahasa!
    ========================================================================== */
 
 (function () {
   const CHARS_PER_PAGE = 2600;
-  const BOOKMARK_KEY = 'aryalayl_kitab_bookmarks_v1';
+  const BOOKMARK_KEY = 'aryalayl_kitab_bookmarks_v2';
 
-  // Store loaded full-text pages keyed by exact fileName
   const loadedFiles = new Map();
-  // Store filenames known to exist in kitab-pdf/ via manifest.json
   const manifestAvailableFiles = new Set();
+  const liveTranslatedPages = new Map(); // key: `${vol.id}|${page}` -> trilingual ebookData
 
   const state = {
     kitabId: null,
     volId: null,
+    viewMode: 'ebook', // 'ebook' | 'naskah'
+    granularity: 'paragraph', // 'paragraph' | 'sentence' | 'word'
+    langs: { ar: true, id: true, en: true },
     page: 0,
     fontSize: 18,
     theme: 'night', // 'night' | 'sepia' | 'light'
     rtl: false,
     searchQuery: '',
-    searchMatches: []
+    searchMatches: [],
+    translatingPage: false
   };
 
   async function loadKitabManifest() {
@@ -34,15 +43,14 @@
       if (data && Array.isArray(data.files)) {
         data.files.forEach((f) => {
           if (f && f.fileName) manifestAvailableFiles.add(f.fileName);
+          if (f && f.sourceFileName) manifestAvailableFiles.add(f.sourceFileName);
         });
       }
       updateLocalSyncBadge();
       if (window.AryalaylApp && window.AryalaylApp.refreshKitabIndicators) {
         window.AryalaylApp.refreshKitabIndicators();
       }
-    } catch {
-      // Manifest optional in file:// mode
-    }
+    } catch {}
   }
 
   function getBookmarks() {
@@ -68,15 +76,28 @@
     return kitab.volumes.find((v) => v.id === volId) || kitab.volumes[0];
   }
 
-  /**
-   * Parse Archive.org / DjVu OCR HTML cleanly into readable paginated chunks
-   */
+  function getVolumeLoadedEntry(vol) {
+    if (!vol) return null;
+    return (
+      loadedFiles.get(vol.cleanFileName || vol.fileName) ||
+      loadedFiles.get(vol.sourceFileName) ||
+      null
+    );
+  }
+
+  function isFileLoaded(fileName, sourceFileName = null) {
+    return (
+      loadedFiles.has(fileName) ||
+      manifestAvailableFiles.has(fileName) ||
+      (sourceFileName && (loadedFiles.has(sourceFileName) || manifestAvailableFiles.has(sourceFileName)))
+    );
+  }
+
   function parseDjvuHtmlToPages(rawHtml) {
     let text = '';
     try {
       const parser = new DOMParser();
       const doc = parser.parseFromString(rawHtml, 'text/html');
-      // Remove non-content tags
       doc.querySelectorAll('script, style, noscript, iframe, nav, header').forEach((n) => n.remove());
       const pre = doc.querySelector('pre');
       if (pre && pre.textContent.trim().length > 200) {
@@ -88,7 +109,6 @@
       text = rawHtml.replace(/<[^>]+>/g, '\n');
     }
 
-    // Normalize line breaks & collapse excessive whitespace
     const cleaned = text
       .replace(/\r\n/g, '\n')
       .replace(/\n{3,}/g, '\n\n')
@@ -97,7 +117,6 @@
 
     if (!cleaned) return ['Berkas berhasil dimuat, tetapi tidak ditemukan teks yang dapat dibaca.'];
 
-    // Split on paragraph boundaries into smooth ~CHARS_PER_PAGE chunks
     const paragraphs = cleaned.split(/\n\n+/);
     const pages = [];
     let buffer = '';
@@ -116,46 +135,46 @@
     return pages.length ? pages : [cleaned];
   }
 
-  /**
-   * Attempt to auto-load exact _djvu.html from kitab-pdf/ folder
-   */
-  async function tryFetchFromKitabPdf(fileName) {
-    if (loadedFiles.has(fileName)) return loadedFiles.get(fileName);
-
-    const encodedPath = `kitab-pdf/${encodeURIComponent(fileName)}`;
+  async function fetchSingleCandidate(candidateName) {
+    if (!candidateName) return null;
+    const encodedPath = `kitab-pdf/${encodeURIComponent(candidateName)}`;
     try {
       const resp = await fetch(encodedPath, { cache: 'no-store' });
       if (!resp.ok) return null;
-      const contentType = resp.headers.get('content-type') || '';
       const rawText = await resp.text();
       if (!rawText || rawText.length < 120) return null;
-      // Avoid accidentally parsing a SPA fallback HTML that matches index.html
       if (rawText.includes('id="aryalayl-app-root"')) return null;
-      if (!contentType.includes('html') && !contentType.includes('text') && !rawText.includes('<')) return null;
-
-      const pages = parseDjvuHtmlToPages(rawText);
-      const entry = {
-        fileName,
-        pages,
+      return {
+        fileName: candidateName,
+        pages: parseDjvuHtmlToPages(rawText),
         source: 'kitab-pdf',
         totalChars: rawText.length
       };
-      loadedFiles.set(fileName, entry);
-      updateLocalSyncBadge();
-      return entry;
     } catch {
       return null;
     }
   }
 
-  /**
-   * Handle user-selected or dropped local _djvu.html files (batch supported!)
-   */
+  async function tryFetchFromKitabPdf(vol) {
+    const existing = getVolumeLoadedEntry(vol);
+    if (existing) return existing;
+
+    const cleanName = vol.cleanFileName || vol.fileName;
+    let entry = await fetchSingleCandidate(cleanName);
+    if (!entry && vol.sourceFileName && vol.sourceFileName !== cleanName) {
+      entry = await fetchSingleCandidate(vol.sourceFileName);
+    }
+    if (entry) {
+      loadedFiles.set(cleanName, entry);
+      updateLocalSyncBadge();
+    }
+    return entry;
+  }
+
   async function ingestLocalFiles(fileList) {
     const files = Array.from(fileList || []);
     if (!files.length) return 0;
 
-    // Build lookup map of all 25 expected filenames
     const allVolumes = [];
     (window.ARYALAYL_KITAB || []).forEach((k) => {
       k.volumes.forEach((v) => allVolumes.push({ kitab: k, vol: v }));
@@ -166,21 +185,21 @@
     for (const file of files) {
       const rawText = await file.text();
       const pages = parseDjvuHtmlToPages(rawText);
+      const normUpload = file.name.normalize('NFC').toLowerCase().trim();
 
-      // Exact match first, then normalized fallback
-      const normalizedUpload = file.name.normalize('NFC').toLowerCase().trim();
-      let match = allVolumes.find(
-        (item) => item.vol.fileName.normalize('NFC').toLowerCase().trim() === normalizedUpload
-      );
+      let match = allVolumes.find((item) => {
+        const c1 = (item.vol.cleanFileName || item.vol.fileName || '').normalize('NFC').toLowerCase().trim();
+        const c2 = (item.vol.sourceFileName || '').normalize('NFC').toLowerCase().trim();
+        return normUpload === c1 || normUpload === c2;
+      });
 
-      // If user dropped a single file while reading a specific volume and filename didn't match, bind to current open volume
       if (!match && files.length === 1 && state.kitabId && state.volId) {
         const k = findKitab(state.kitabId);
         const v = findVolume(k, state.volId);
         if (k && v) match = { kitab: k, vol: v };
       }
 
-      const key = match ? match.vol.fileName : file.name;
+      const key = match ? match.vol.cleanFileName || match.vol.fileName : file.name;
       loadedFiles.set(key, {
         fileName: key,
         pages,
@@ -195,15 +214,15 @@
       window.AryalaylApp.refreshKitabIndicators();
     }
 
-    // Re-render current open volume if modal is open
     const modal = document.getElementById('kitabReaderModal');
     if (modal && modal.classList.contains('open')) {
       state.page = 0;
+      state.viewMode = 'naskah';
       renderReaderContent();
     }
 
     if (window.AryalaylToast) {
-      window.AryalaylToast(`${matchedCount} berkas kitab _djvu.html berhasil dimuat dan siap dibaca penuh.`);
+      window.AryalaylToast(`${matchedCount} berkas kitab berhasil dimuat & siap diterjemahkan (AR · ID · EN).`);
     }
     return matchedCount;
   }
@@ -211,20 +230,20 @@
   function updateLocalSyncBadge() {
     const badge = document.getElementById('localSyncBadge');
     if (!badge) return;
-    const allReady = new Set([...loadedFiles.keys(), ...manifestAvailableFiles]);
-    const count = allReady.size;
+    let count = 0;
+    (window.ARYALAYL_KITAB || []).forEach((k) => {
+      k.volumes.forEach((v) => {
+        if (isFileLoaded(v.cleanFileName || v.fileName, v.sourceFileName)) count++;
+      });
+    });
     badge.textContent =
       count > 0
-        ? `${count} / 25 Berkas Teks Penuh Terhubung`
-        : '25 Jilid Terindeks · Siap Sinkronisasi _djvu.html';
-  }
-
-  function isFileLoaded(fileName) {
-    return loadedFiles.has(fileName) || manifestAvailableFiles.has(fileName);
+        ? `${count} / 25 Berkas Naskah Penuh Terhubung · E-Book 3 Bahasa Aktif`
+        : '25 Jilid E-Book 3 Bahasa Siap Baca · Siap Sinkronisasi Naskah';
   }
 
   function escapeHtml(str) {
-    return str
+    return (str || '')
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
@@ -245,10 +264,10 @@
 
     list.innerHTML = kitab.volumes
       .map((v) => {
-        const loaded = isFileLoaded(v.fileName);
+        const loaded = isFileLoaded(v.cleanFileName || v.fileName, v.sourceFileName);
         return `
           <button type="button" class="reader-vol-btn ${v.id === activeVol.id ? 'active' : ''}" data-vol="${v.id}">
-            <span>${v.label}${loaded ? ' · Teks Penuh ✓' : ''}</span>
+            <span>${v.label}${loaded ? ' · Naskah ✓' : ' · E-Book 3B'}</span>
             <small>${v.subtitle}</small>
           </button>
         `;
@@ -260,16 +279,192 @@
     });
   }
 
+  function renderEbookControlsBar(kitab, vol, loadedEntry) {
+    const hasLiveTr = liveTranslatedPages.has(`${vol.id}|${state.page}`);
+    return `
+      <div class="ebook-mode-bar">
+        <div class="ebook-tab-row">
+          <button type="button" class="ebook-tab-btn ${state.viewMode === 'ebook' ? 'active' : ''}" data-view-mode="ebook">
+            📖 E-Book 3 Bahasa (AR · ID · EN)
+          </button>
+          <button type="button" class="ebook-tab-btn ${state.viewMode === 'naskah' ? 'active' : ''}" data-view-mode="naskah">
+            📜 Naskah Asli (${escapeHtml(vol.cleanFileName || vol.fileName)})
+          </button>
+        </div>
+
+        <div class="ebook-export-row">
+          <button type="button" class="btn-ghost-gold" id="readerExportEpubBtn" title="Unduh E-Book standar EPUB 3.0 untuk Apple Books / Kindle / Play Books">
+            ⬇ Unduh E-Book (.EPUB)
+          </button>
+          <button type="button" class="btn-ghost-gold" id="readerExportHtmlBtn" title="Unduh E-Book interaktif HTML 3 bahasa untuk dibaca offline">
+            ⬇ E-Book (.HTML)
+          </button>
+        </div>
+      </div>
+
+      ${
+        state.viewMode === 'ebook'
+          ? `
+        <div class="ebook-subbar">
+          <div class="ebook-granularity-group" role="group" aria-label="Tingkat Terjemahan">
+            <button type="button" class="ebook-pill ${state.granularity === 'paragraph' ? 'active' : ''}" data-granularity="paragraph">
+              Per Paragraf
+            </button>
+            <button type="button" class="ebook-pill ${state.granularity === 'sentence' ? 'active' : ''}" data-granularity="sentence">
+              Per Kalimat
+            </button>
+            <button type="button" class="ebook-pill ${state.granularity === 'word' ? 'active' : ''}" data-granularity="word">
+              Per Kata (Lafzhiyah)
+            </button>
+          </div>
+
+          <div class="ebook-lang-toggles" role="group" aria-label="Bahasa yang Ditampilkan">
+            <button type="button" class="lang-chip ${state.langs.ar ? 'active' : ''}" data-toggle-lang="ar">العربية (AR)</button>
+            <button type="button" class="lang-chip ${state.langs.id ? 'active' : ''}" data-toggle-lang="id">Indonesia (ID)</button>
+            <button type="button" class="lang-chip ${state.langs.en ? 'active' : ''}" data-toggle-lang="en">English (EN)</button>
+          </div>
+        </div>
+        ${
+          loadedEntry && !hasLiveTr
+            ? `<div class="ebook-live-banner">
+                 <span>Naskah penuh <strong>${escapeHtml(vol.cleanFileName || vol.fileName)}</strong> (Halaman ${state.page + 1}) tersedia.</span>
+                 <button type="button" class="btn btn-primary" id="translateLoadedPageBtn" style="padding:0.45rem 0.9rem;font-size:0.82rem;" ${state.translatingPage ? 'disabled' : ''}>
+                   ${state.translatingPage ? 'Menerjemahkan Halaman...' : 'Terjemahkan Halaman Naskah Ini (AR · ID · EN)'}
+                 </button>
+               </div>`
+            : ''
+        }`
+          : ''
+      }
+    `;
+  }
+
+  function renderTrilingualEbookHtml(kitab, vol, ebookData) {
+    const showAr = state.langs.ar;
+    const showId = state.langs.id;
+    const showEn = state.langs.en;
+
+    return ebookData.paragraphs
+      .map((para, pIdx) => {
+        if (state.granularity === 'paragraph') {
+          return `
+            <div class="reader-chapter-card ebook-para-card">
+              <div class="ebook-card-top">
+                <span class="ebook-badge">${escapeHtml(para.title || `Paragraf ${pIdx + 1}`)} · Mode Per Paragraf</span>
+                <div class="ebook-audio-actions">
+                  ${showAr ? `<button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(para.ar)}" data-speak-lang="ar-SA" title="Dengarkan Arab">🔊 AR</button>` : ''}
+                  ${showId ? `<button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(para.id)}" data-speak-lang="id-ID" title="Dengarkan Indonesia">🔊 ID</button>` : ''}
+                  ${showEn ? `<button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(para.en)}" data-speak-lang="en-US" title="Listen English">🔊 EN</button>` : ''}
+                  <button type="button" class="ebook-mini-btn" data-quote-para="${pIdx}">IG Quote</button>
+                </div>
+              </div>
+
+              <div class="trilingual-stack">
+                ${
+                  showAr
+                    ? `<div class="tr-lang-block tr-ar">
+                         <div class="tr-lang-label">العربية · Teks Arab</div>
+                         <p class="arabic" style="font-size:${Math.max(21, state.fontSize + 5)}px;">${highlightQuery(para.ar, state.searchQuery)}</p>
+                       </div>`
+                    : ''
+                }
+                ${
+                  showId
+                    ? `<div class="tr-lang-block tr-id">
+                         <div class="tr-lang-label">Bahasa Indonesia</div>
+                         <p style="font-size:${state.fontSize}px;line-height:1.78;">${highlightQuery(para.id, state.searchQuery)}</p>
+                       </div>`
+                    : ''
+                }
+                ${
+                  showEn
+                    ? `<div class="tr-lang-block tr-en">
+                         <div class="tr-lang-label">English Translation</div>
+                         <p style="font-size:${Math.max(15, state.fontSize - 1)}px;line-height:1.72;">${highlightQuery(para.en, state.searchQuery)}</p>
+                       </div>`
+                    : ''
+                }
+              </div>
+            </div>
+          `;
+        }
+
+        if (state.granularity === 'sentence') {
+          const sents = para.sentences || [];
+          return `
+            <div class="reader-chapter-card">
+              <div class="ebook-card-top">
+                <span class="ebook-badge">${escapeHtml(para.title || `Bagian ${pIdx + 1}`)} · Terjemahan Per Kalimat (${sents.length} Kalimat)</span>
+              </div>
+              <div class="sentence-list">
+                ${sents
+                  .map(
+                    (s, sIdx) => `
+                  <div class="sentence-item">
+                    <div class="sentence-head">
+                      <span class="sentence-num">Kalimat ${sIdx + 1}</span>
+                      <div class="ebook-audio-actions">
+                        ${showAr ? `<button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(s.ar)}" data-speak-lang="ar-SA">🔊 AR</button>` : ''}
+                        ${showId ? `<button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(s.id)}" data-speak-lang="id-ID">🔊 ID</button>` : ''}
+                        ${showEn ? `<button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(s.en)}" data-speak-lang="en-US">🔊 EN</button>` : ''}
+                      </div>
+                    </div>
+                    ${showAr ? `<p class="arabic sentence-ar" style="font-size:${Math.max(20, state.fontSize + 4)}px;">${highlightQuery(s.ar, state.searchQuery)}</p>` : ''}
+                    ${showId ? `<p class="sentence-id" style="font-size:${state.fontSize}px;"><strong>ID:</strong> ${highlightQuery(s.id, state.searchQuery)}</p>` : ''}
+                    ${showEn ? `<p class="sentence-en" style="font-size:${Math.max(15, state.fontSize - 1)}px;"><strong>EN:</strong> ${highlightQuery(s.en, state.searchQuery)}</p>` : ''}
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        // Mode Per Kata (Lafzhiyah Interactive Word-by-Word Grid)
+        const words = para.words || [];
+        return `
+          <div class="reader-chapter-card">
+            <div class="ebook-card-top">
+              <span class="ebook-badge">${escapeHtml(para.title || `Bagian ${pIdx + 1}`)} · Terjemahan Per Kata / Lafzhiyah (${words.length} Kata)</span>
+              <span style="font-size:0.76rem;color:var(--ink-muted);">Klik kata untuk mendengarkan pelafalan Arab</span>
+            </div>
+            <div class="word-by-word-grid" dir="rtl">
+              ${words
+                .map(
+                  (w, wIdx) => `
+                <button
+                  type="button"
+                  class="wbw-tile ${w.verified ? 'verified' : ''}"
+                  data-speak-text="${escapeHtml(w.ar)}"
+                  data-speak-lang="ar-SA"
+                  title="Klik untuk mendengarkan pelafalan ${escapeHtml(w.ar)}"
+                >
+                  <span class="wbw-index">${wIdx + 1}</span>
+                  ${showAr ? `<span class="wbw-ar arabic">${escapeHtml(w.ar)}</span>` : ''}
+                  <span class="wbw-tr" dir="ltr">${escapeHtml(w.translit)}</span>
+                  ${showId ? `<span class="wbw-id" dir="ltr">${escapeHtml(w.id)}</span>` : ''}
+                  ${showEn ? `<span class="wbw-en" dir="ltr">${escapeHtml(w.en)}</span>` : ''}
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
   async function renderReaderContent() {
     const kitab = findKitab(state.kitabId);
     const vol = findVolume(kitab, state.volId);
     if (!kitab || !vol) return;
 
-    // Header title
     const titleEl = document.getElementById('readerModalTitle');
     const subEl = document.getElementById('readerModalSubtitle');
     if (titleEl) titleEl.textContent = `${kitab.title} — ${vol.label}`;
-    if (subEl) subEl.textContent = `${kitab.arabicTitle} · ${vol.subtitle}`;
+    if (subEl) subEl.textContent = `${kitab.arabicTitle} · ${vol.cleanFileName || vol.fileName}`;
 
     renderSidebar(kitab, vol);
 
@@ -278,43 +473,60 @@
     const pageInfo = document.getElementById('readerPageInfo');
     const prevPageBtn = document.getElementById('readerPrevPage');
     const nextPageBtn = document.getElementById('readerNextPage');
-
     if (!pane || !article) return;
 
-    // Apply theme classes
     pane.classList.remove('theme-sepia', 'theme-night', 'theme-light-paper');
     if (state.theme === 'sepia') pane.classList.add('theme-sepia');
     else if (state.theme === 'night') pane.classList.add('theme-night');
     else pane.classList.add('theme-light-paper');
 
-    // Attempt auto-fetch from kitab-pdf/ if not yet loaded
-    let loadedEntry = loadedFiles.get(vol.fileName);
+    let loadedEntry = getVolumeLoadedEntry(vol);
     if (!loadedEntry) {
-      loadedEntry = await tryFetchFromKitabPdf(vol.fileName);
+      loadedEntry = await tryFetchFromKitabPdf(vol);
       if (loadedEntry) renderSidebar(kitab, vol);
     }
 
-    const bookmarks = getBookmarks();
-    const savedBm = bookmarks[vol.id];
+    const ebookData =
+      liveTranslatedPages.get(`${vol.id}|${state.page}`) ||
+      window.AryalaylEbook.buildDefaultEbookForVolume(kitab, vol);
 
-    if (loadedEntry && loadedEntry.pages.length > 0) {
-      // Full _djvu.html mode!
+    const controlsBar = renderEbookControlsBar(kitab, vol, loadedEntry);
+
+    if (state.viewMode === 'ebook') {
+      article.innerHTML = `${controlsBar}${renderTrilingualEbookHtml(kitab, vol, ebookData)}`;
+      if (pageInfo) {
+        pageInfo.textContent = `E-Book 3 Bahasa · ${vol.cleanFileName || vol.fileName} (${
+          state.granularity === 'paragraph'
+            ? 'Per Paragraf'
+            : state.granularity === 'sentence'
+            ? 'Per Kalimat'
+            : 'Per Kata'
+        })`;
+      }
+      if (prevPageBtn) prevPageBtn.disabled = !loadedEntry || state.page <= 0;
+      if (nextPageBtn) nextPageBtn.disabled = !loadedEntry || state.page >= (loadedEntry?.pages?.length || 1) - 1;
+    } else if (loadedEntry && loadedEntry.pages.length > 0) {
       const totalPages = loadedEntry.pages.length;
       state.page = Math.max(0, Math.min(state.page, totalPages - 1));
       const currentText = loadedEntry.pages[state.page];
+      const savedBm = getBookmarks()[vol.id];
 
       article.innerHTML = `
+        ${controlsBar}
         <div class="reader-chapter-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.85rem;">
-            <span style="font-size:0.76rem;letter-spacing:0.1em;text-transform:uppercase;color:#a6782e;font-weight:700;">
-              Teks Penuh Terbaca (${loadedEntry.source === 'kitab-pdf' ? 'Folder kitab-pdf/' : 'Berkas Lokal'})
+            <span class="ebook-badge">
+              Naskah Penuh · ${escapeHtml(vol.cleanFileName || vol.fileName)}
             </span>
-            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <button type="button" class="btn-ghost-gold" id="translateThisPageToEbookBtn">
+                🌐 Terjemahkan Halaman (AR · ID · EN)
+              </button>
               <button type="button" class="btn-ghost-gold" id="readerBookmarkBtn">
-                ${savedBm && savedBm.page === state.page ? 'Tertanda ★' : 'Tandai Halaman'}
+                ${savedBm && savedBm.page === state.page ? 'Tertanda ★' : 'Tandai'}
               </button>
               <button type="button" class="btn-ghost-gold" id="readerQuoteSelectionBtn">
-                Jadikan Quote Instagram
+                Quote IG
               </button>
             </div>
           </div>
@@ -325,9 +537,7 @@
       `;
 
       if (pageInfo) {
-        const matchNote = state.searchQuery
-          ? ` · ${state.searchMatches.length} halaman cocok`
-          : '';
+        const matchNote = state.searchQuery ? ` · ${state.searchMatches.length} halaman cocok` : '';
         pageInfo.textContent = `Halaman ${state.page + 1} dari ${totalPages}${matchNote}`;
       }
       if (prevPageBtn) prevPageBtn.disabled = state.page <= 0;
@@ -339,10 +549,11 @@
           saveBookmark(vol.id, state.page);
           bmBtn.textContent = 'Tertanda ★';
           if (window.AryalaylToast) {
-            window.AryalaylToast(`Halaman ${state.page + 1} pada ${kitab.title} ${vol.label} disimpan ke penanda.`);
+            window.AryalaylToast(`Halaman ${state.page + 1} disimpan ke penanda.`);
           }
         });
       }
+
       const quoteBtn = document.getElementById('readerQuoteSelectionBtn');
       if (quoteBtn) {
         quoteBtn.addEventListener('click', () => {
@@ -359,58 +570,44 @@
           }
         });
       }
+
+      const trPageBtn = document.getElementById('translateThisPageToEbookBtn');
+      if (trPageBtn) {
+        trPageBtn.addEventListener('click', () => triggerLivePageTranslation(kitab, vol, loadedEntry));
+      }
     } else {
-      // Rich Scholarly Study Mode + Smart Dropzone for full _djvu.html
       article.innerHTML = `
+        ${controlsBar}
         <div class="reader-dropzone" id="readerDropzone">
           <div>
-            <strong style="display:block;margin-bottom:0.25rem;">Muat Naskah Penuh _djvu.html untuk ${vol.label}</strong>
+            <strong style="display:block;margin-bottom:0.3rem;">Muat Naskah Penuh untuk ${vol.label}</strong>
             <p>
-              Tarik & lepas berkas <code>${escapeHtml(vol.fileName)}</code> (atau pilih sekaligus seluruh 25 berkas dari folder Downloads Anda), atau salin ke folder <code>kitab-pdf/</code> agar otomatis terbaca penuh dengan pencarian dan penanda halaman.
+              Nama berkas terstandar di repositori: <code>kitab-pdf/${escapeHtml(vol.cleanFileName || vol.fileName)}</code><br/>
+              Nama berkas asli Downloads: <code>${escapeHtml(vol.sourceFileName || vol.fileName)}</code><br/>
+              Tarik &amp; lepas berkas dari Mac Anda ke sini, atau jalankan <code>bash scripts/sync-kitab.sh</code> agar otomatis diubah namanya &amp; diunggah ke GitHub/Vercel.
             </p>
           </div>
           <label class="btn btn-primary" style="cursor:pointer;">
-            Pilih Berkas _djvu.html
+            Pilih Berkas Kitab
             <input type="file" id="readerInlineFileInput" accept=".html,.htm,.txt" multiple hidden />
           </label>
         </div>
 
         <div class="reader-chapter-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.65rem;">
-            <span style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.12em;color:#a6782e;font-weight:700;">
-              ${vol.period} · Ikhtisar Ilmiah ${vol.label}
-            </span>
-            <button type="button" class="btn-ghost-gold" id="readerShareSummaryQuote">
-              Bagikan Kutipan ke Instagram
-            </button>
-          </div>
-          <h4>${vol.subtitle}</h4>
-          <p class="arabic" style="font-size:${Math.max(20, state.fontSize + 4)}px;margin:1rem 0;padding:1rem 1.2rem;background:rgba(198,151,73,0.1);border-radius:8px;">
-            ${vol.excerptArabic}
-          </p>
-          <p class="reader-passage-text" style="font-size:${state.fontSize}px;">
-            ${vol.summary}
-          </p>
-        </div>
-
-        <div class="reader-chapter-card">
-          <h4>Peta Bab & Pembahasan Utama (${vol.label})</h4>
+          <h4>Peta Bab Utama (${vol.label})</h4>
           <ol style="padding-left:1.3rem;display:flex;flex-direction:column;gap:0.55rem;margin-top:0.75rem;font-size:${Math.max(15, state.fontSize - 1)}px;">
             ${vol.chapters.map((ch) => `<li>${ch}</li>`).join('')}
           </ol>
         </div>
       `;
 
-      if (pageInfo) pageInfo.textContent = `Mode Ikhtisar · Siap memuat berkas: ${vol.fileName}`;
+      if (pageInfo) pageInfo.textContent = `Berkas target: kitab-pdf/${vol.cleanFileName || vol.fileName}`;
       if (prevPageBtn) prevPageBtn.disabled = true;
       if (nextPageBtn) nextPageBtn.disabled = true;
 
-      // Wire dropzone & inline file picker
       const dropzone = document.getElementById('readerDropzone');
       const inlineInput = document.getElementById('readerInlineFileInput');
-      if (inlineInput) {
-        inlineInput.addEventListener('change', (e) => ingestLocalFiles(e.target.files));
-      }
+      if (inlineInput) inlineInput.addEventListener('change', (e) => ingestLocalFiles(e.target.files));
       if (dropzone) {
         ['dragenter', 'dragover'].forEach((ev) => {
           dropzone.addEventListener(ev, (e) => {
@@ -425,29 +622,102 @@
           });
         });
         dropzone.addEventListener('drop', (e) => {
-          if (e.dataTransfer && e.dataTransfer.files) {
-            ingestLocalFiles(e.dataTransfer.files);
-          }
-        });
-      }
-
-      const shareSumBtn = document.getElementById('readerShareSummaryQuote');
-      if (shareSumBtn) {
-        shareSumBtn.addEventListener('click', () => {
-          if (window.AryalaylShare) {
-            window.AryalaylShare.open({
-              category: `${kitab.title} · ${vol.label}`,
-              arabic: vol.excerptArabic,
-              text: vol.summary,
-              source: `${kitab.title} (${vol.label}) — ${kitab.author}`,
-              hashtags: kitab.quote.hashtags
-            });
-          }
+          if (e.dataTransfer && e.dataTransfer.files) ingestLocalFiles(e.dataTransfer.files);
         });
       }
     }
 
+    wireDynamicReaderEvents(kitab, vol, ebookData, loadedEntry);
     pane.scrollTop = 0;
+  }
+
+  async function triggerLivePageTranslation(kitab, vol, loadedEntry) {
+    if (!loadedEntry || !loadedEntry.pages[state.page] || state.translatingPage) return;
+    state.translatingPage = true;
+    state.viewMode = 'ebook';
+    renderReaderContent();
+    if (window.AryalaylToast) {
+      window.AryalaylToast('Menerjemahkan halaman naskah ke Arab, Indonesia & Inggris (per paragraf, kalimat & kata)...');
+    }
+    try {
+      const translated = await window.AryalaylEbook.translateLoadedPage(
+        loadedEntry.pages[state.page],
+        Boolean(kitab.defaultRtl)
+      );
+      liveTranslatedPages.set(`${vol.id}|${state.page}`, translated);
+    } finally {
+      state.translatingPage = false;
+      renderReaderContent();
+    }
+  }
+
+  function wireDynamicReaderEvents(kitab, vol, ebookData, loadedEntry) {
+    const article = document.getElementById('readerArticle');
+    if (!article) return;
+
+    article.querySelectorAll('[data-view-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.viewMode = btn.dataset.viewMode;
+        renderReaderContent();
+      });
+    });
+
+    article.querySelectorAll('[data-granularity]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.granularity = btn.dataset.granularity;
+        renderReaderContent();
+      });
+    });
+
+    article.querySelectorAll('[data-toggle-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.toggleLang;
+        const activeCount = Object.values(state.langs).filter(Boolean).length;
+        if (state.langs[lang] && activeCount === 1) return; // keep at least 1 language visible
+        state.langs[lang] = !state.langs[lang];
+        renderReaderContent();
+      });
+    });
+
+    article.querySelectorAll('[data-speak-text]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        window.AryalaylEbook.speakText(btn.dataset.speakText, btn.dataset.speakLang || 'ar-SA');
+      });
+    });
+
+    article.querySelectorAll('[data-quote-para]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = ebookData.paragraphs[Number(btn.dataset.quotePara)];
+        if (p && window.AryalaylShare) {
+          window.AryalaylShare.open({
+            category: `${kitab.title} · ${vol.label}`,
+            arabic: p.ar,
+            text: p.id,
+            source: `${kitab.title} (${vol.label}) — ${kitab.author}`,
+            hashtags: kitab.quote.hashtags
+          });
+        }
+      });
+    });
+
+    const epubBtn = document.getElementById('readerExportEpubBtn');
+    if (epubBtn) {
+      epubBtn.addEventListener('click', () => {
+        window.AryalaylEbook.exportEpub(kitab, vol, ebookData, loadedEntry ? loadedEntry.pages : null);
+      });
+    }
+
+    const htmlBtn = document.getElementById('readerExportHtmlBtn');
+    if (htmlBtn) {
+      htmlBtn.addEventListener('click', () => {
+        window.AryalaylEbook.exportHtmlEbook(kitab, vol, ebookData, loadedEntry ? loadedEntry.pages : null);
+      });
+    }
+
+    const trLoadedBtn = document.getElementById('translateLoadedPageBtn');
+    if (trLoadedBtn) {
+      trLoadedBtn.addEventListener('click', () => triggerLivePageTranslation(kitab, vol, loadedEntry));
+    }
   }
 
   function switchVolume(volId) {
@@ -467,7 +737,7 @@
     state.searchQuery = query.trim();
     const kitab = findKitab(state.kitabId);
     const vol = findVolume(kitab, state.volId);
-    const entry = vol ? loadedFiles.get(vol.fileName) : null;
+    const entry = getVolumeLoadedEntry(vol);
     state.searchMatches = [];
 
     if (entry && state.searchQuery.length >= 2) {
@@ -475,9 +745,7 @@
       entry.pages.forEach((p, idx) => {
         if (p.toLowerCase().includes(q)) state.searchMatches.push(idx);
       });
-      if (state.searchMatches.length > 0) {
-        state.page = state.searchMatches[0];
-      }
+      if (state.searchMatches.length > 0) state.page = state.searchMatches[0];
     }
     renderReaderContent();
   }
@@ -506,6 +774,7 @@
   }
 
   function close() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     const modal = document.getElementById('kitabReaderModal');
     if (modal) {
       modal.classList.remove('open');
@@ -515,6 +784,7 @@
 
   function init() {
     loadKitabManifest();
+
     const closeBtn = document.getElementById('readerCloseBtn');
     const modal = document.getElementById('kitabReaderModal');
     if (closeBtn) closeBtn.addEventListener('click', close);
@@ -581,19 +851,13 @@
     }
 
     const globalUpload = document.getElementById('globalKitabUpload');
-    if (globalUpload) {
-      globalUpload.addEventListener('change', (e) => ingestLocalFiles(e.target.files));
-    }
+    if (globalUpload) globalUpload.addEventListener('change', (e) => ingestLocalFiles(e.target.files));
 
     const toolbarUpload = document.getElementById('readerToolbarUpload');
-    if (toolbarUpload) {
-      toolbarUpload.addEventListener('change', (e) => ingestLocalFiles(e.target.files));
-    }
+    if (toolbarUpload) toolbarUpload.addEventListener('change', (e) => ingestLocalFiles(e.target.files));
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
-        close();
-      }
+      if (e.key === 'Escape' && modal && modal.classList.contains('open')) close();
     });
   }
 

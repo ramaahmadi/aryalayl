@@ -1,20 +1,18 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Aryalayl (ارياليل) — Skrip Sinkronisasi Otomatis 25 Berkas Kitab _djvu.html
+# Aryalayl (ارياليل) — Skrip Sinkronisasi & Rename Otomatis 25 Berkas Kitab
 #
 # Fitur otomatis:
 #   1. Menarik versi terbaru repositori dari GitHub (git pull --rebase --autostash)
-#   2. Mencocokkan 25 berkas _djvu.html dari ~/Downloads (mendukung Unicode
-#      macOS NFD/NFC untuk nama berkas berbahasa Arab secara akurat)
-#   3. Menyalin ke kitab-pdf/ & membuat kitab-pdf/manifest.json otomatis
-#   4. Jika berkas > 90 MB (batas GitHub 100 MB), otomatis meringkas tag HTML
-#      berlebih tanpa menghilangkan teks isi kitab
-#   5. Otomatis git commit & git push ke main agar Vercel langsung redeploy!
-#
-# Cara pakai di Mac:
-#   bash scripts/sync-kitab.sh
-#   bash scripts/sync-kitab.sh "/path/ke/folder/lain"
-#   bash scripts/sync-kitab.sh --no-push     (hanya sinkron lokal tanpa push)
+#   2. Memindai ~/Downloads (Unicode NFD/NFC safe) & otomatis MENGUBAH NAMA
+#      setiap berkas sesuai judul kitab yang rapi dan ramah URL ke kitab-pdf/:
+#        - Sirah-Nabawiyah-Lengkap.html
+#        - Al-Bidayah-wa-an-Nihayah-Jilid-01.html .. Jilid-11.html
+#        - Badai-az-Zuhur-Muqaddimah.html, Jilid-01A/01B, Jilid-02..05.html
+#        - Fikih-Empat-Madzhab-Jilid-01.html .. Jilid-06.html
+#   3. Membuat kitab-pdf/manifest.json otomatis
+#   4. Otomatis meringkas HTML bila ada file > 90 MB (batas GitHub 100 MB)
+#   5. Otomatis git commit & git push origin main -> Vercel langsung redeploy!
 # ==============================================================================
 
 set -euo pipefail
@@ -37,14 +35,13 @@ REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 DEST_DIR="$REPO_DIR/kitab-pdf"
 mkdir -p "$DEST_DIR"
 
-echo "============================================================"
-echo "  Aryalayl (ارياليل) — Sinkronisasi Otomatis 25 Berkas Kitab"
-echo "============================================================"
+echo "================================================================="
+echo "  Aryalayl (ارياليل) — Sinkronisasi & Rename Otomatis 25 Kitab"
+echo "================================================================="
 echo "Sumber berkas : $SRC_DIR"
 echo "Folder tujuan : $DEST_DIR"
 echo ""
 
-# 1. Tarik perubahan terbaru dari GitHub agar tidak bentrok saat push
 if [[ -d "$REPO_DIR/.git" ]]; then
   echo "[1/4] Menyinkronkan repositori dengan origin/main..."
   git -C "$REPO_DIR" pull --rebase --autostash origin main || {
@@ -52,8 +49,7 @@ if [[ -d "$REPO_DIR/.git" ]]; then
   }
 fi
 
-# 2. Sinkronisasi Unicode-safe (macOS NFD <-> NFC) + pembuatan manifest.json via Python 3
-echo "[2/4] Memindai & menyalin 25 berkas _djvu.html..."
+echo "[2/4] Memindai, mengganti nama sesuai judul kitab & menyalin 25 berkas..."
 
 python3 - "$SRC_DIR" "$DEST_DIR" <<'PYEOF'
 import json
@@ -67,38 +63,38 @@ from datetime import datetime, timezone
 src_dir = os.path.expanduser(sys.argv[1])
 dest_dir = sys.argv[2]
 
-EXPECTED_FILES = [
-    "Sirah Nabawiyah_djvu.html",
-    "البداية والنهاية للامام ابن كثير جلد 1_djvu.html",
-    "البداية والنهاية للامام ابن كثير جلد 2_djvu.html",
-    "البداية والنهاية للامام ابن كثير جلد 3_djvu.html",
-    "البداية والنهاية للامام ابن كثير جلد 4_djvu.html",
-    "البداية والنهاية للامام ابن كثير جلد 5_djvu.html",
-    "البداية والنهاية للامام ابن كثير جلد 6_djvu.html",
-    "البداية والنهاية للامام ابن كثير جلد 7_djvu.html",
-    "البداية والنهاية للامام ابن كثير جلد 8_djvu.html",
-    "البداية والنهاية للامام ابن كثير جلد 9_djvu.html",
-    "البداية والنهاية للامام ابن كثير جلد 10_djvu.html",
-    "البداية والنهاية للامام ابن كثير جلد 11_djvu.html",
-    "00_17749_djvu.html",
-    "01_17749a_djvu.html",
-    "01_17749b_djvu.html",
-    "02_17750_djvu.html",
-    "03_17751_djvu.html",
-    "04_17752_djvu.html",
-    "05_17753_djvu.html",
-    "Fikih Empat Madzhab Jilid 1 by Syeikh Abdurrahman Al-Juzairi_djvu.html",
-    "Fikih Empat Madzhab Jilid 2 by Syeikh Abdurrahman Al-Juzairi_djvu.html",
-    "Fikih Empat Madzhab Jilid 3 by Syeikh Abdurrahman Al-Juzairi_djvu.html",
-    "Fikih Empat Madzhab Jilid 4 by Syeikh Abdurrahman Al-Juzairi_djvu.html",
-    "Fikih Empat Madzhab Jilid 5 by Syeikh Abdurrahman Al-Juzairi_djvu.html",
-    "Fikih Empat Madzhab Jilid 6 by Syeikh Abdurrahman Al-Juzairi_djvu.html",
+# Pemetaan: (Nama file asli di Downloads -> Nama file baru sesuai judul kitab)
+FILE_MAPPING = [
+    ("Sirah Nabawiyah_djvu.html", "Sirah-Nabawiyah-Lengkap.html"),
+    ("البداية والنهاية للامام ابن كثير جلد 1_djvu.html", "Al-Bidayah-wa-an-Nihayah-Jilid-01.html"),
+    ("البداية والنهاية للامام ابن كثير جلد 2_djvu.html", "Al-Bidayah-wa-an-Nihayah-Jilid-02.html"),
+    ("البداية والنهاية للامام ابن كثير جلد 3_djvu.html", "Al-Bidayah-wa-an-Nihayah-Jilid-03.html"),
+    ("البداية والنهاية للامام ابن كثير جلد 4_djvu.html", "Al-Bidayah-wa-an-Nihayah-Jilid-04.html"),
+    ("البداية والنهاية للامام ابن كثير جلد 5_djvu.html", "Al-Bidayah-wa-an-Nihayah-Jilid-05.html"),
+    ("البداية والنهاية للامام ابن كثير جلد 6_djvu.html", "Al-Bidayah-wa-an-Nihayah-Jilid-06.html"),
+    ("البداية والنهاية للامام ابن كثير جلد 7_djvu.html", "Al-Bidayah-wa-an-Nihayah-Jilid-07.html"),
+    ("البداية والنهاية للامام ابن كثير جلد 8_djvu.html", "Al-Bidayah-wa-an-Nihayah-Jilid-08.html"),
+    ("البداية والنهاية للامام ابن كثير جلد 9_djvu.html", "Al-Bidayah-wa-an-Nihayah-Jilid-09.html"),
+    ("البداية والنهاية للامام ابن كثير جلد 10_djvu.html", "Al-Bidayah-wa-an-Nihayah-Jilid-10.html"),
+    ("البداية والنهاية للامام ابن كثير جلد 11_djvu.html", "Al-Bidayah-wa-an-Nihayah-Jilid-11.html"),
+    ("00_17749_djvu.html", "Badai-az-Zuhur-Muqaddimah.html"),
+    ("01_17749a_djvu.html", "Badai-az-Zuhur-Jilid-01A.html"),
+    ("01_17749b_djvu.html", "Badai-az-Zuhur-Jilid-01B.html"),
+    ("02_17750_djvu.html", "Badai-az-Zuhur-Jilid-02.html"),
+    ("03_17751_djvu.html", "Badai-az-Zuhur-Jilid-03.html"),
+    ("04_17752_djvu.html", "Badai-az-Zuhur-Jilid-04.html"),
+    ("05_17753_djvu.html", "Badai-az-Zuhur-Jilid-05.html"),
+    ("Fikih Empat Madzhab Jilid 1 by Syeikh Abdurrahman Al-Juzairi_djvu.html", "Fikih-Empat-Madzhab-Jilid-01.html"),
+    ("Fikih Empat Madzhab Jilid 2 by Syeikh Abdurrahman Al-Juzairi_djvu.html", "Fikih-Empat-Madzhab-Jilid-02.html"),
+    ("Fikih Empat Madzhab Jilid 3 by Syeikh Abdurrahman Al-Juzairi_djvu.html", "Fikih-Empat-Madzhab-Jilid-03.html"),
+    ("Fikih Empat Madzhab Jilid 4 by Syeikh Abdurrahman Al-Juzairi_djvu.html", "Fikih-Empat-Madzhab-Jilid-04.html"),
+    ("Fikih Empat Madzhab Jilid 5 by Syeikh Abdurrahman Al-Juzairi_djvu.html", "Fikih-Empat-Madzhab-Jilid-05.html"),
+    ("Fikih Empat Madzhab Jilid 6 by Syeikh Abdurrahman Al-Juzairi_djvu.html", "Fikih-Empat-Madzhab-Jilid-06.html"),
 ]
 
 def norm(name: str) -> str:
     return unicodedata.normalize("NFC", name).strip().lower()
 
-# Indeks seluruh file .html/.htm di src_dir (maks kedalaman 2 agar tetap cepat)
 available = {}
 if os.path.isdir(src_dir):
     for root, dirs, files in os.walk(src_dir):
@@ -112,7 +108,7 @@ if os.path.isdir(src_dir):
                 if key not in available:
                     available[key] = os.path.join(root, fname)
 
-GITHUB_SAFE_BYTES = 90 * 1024 * 1024  # 90 MB safety margin
+GITHUB_SAFE_BYTES = 90 * 1024 * 1024  # 90 MB
 
 def copy_or_slim(src_path: str, dst_path: str) -> int:
     size = os.path.getsize(src_path)
@@ -120,8 +116,7 @@ def copy_or_slim(src_path: str, dst_path: str) -> int:
         shutil.copy2(src_path, dst_path)
         return os.path.getsize(dst_path)
 
-    # Jika file > 90 MB, bersihkan tag HTML berlebihan & simpan teks bersih dalam <pre>
-    print(f"    -> File melebihi 90 MB ({size / (1024*1024):.1f} MB), mengoptimalkan HTML agar lolos batas GitHub...")
+    print(f"    -> File melebihi 90 MB ({size / (1024*1024):.1f} MB), meringkas HTML agar lolos batas GitHub...")
     with open(src_path, "r", encoding="utf-8", errors="ignore") as f:
         raw = f.read()
     text = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", raw, flags=re.I | re.S)
@@ -132,47 +127,49 @@ def copy_or_slim(src_path: str, dst_path: str) -> int:
         f.write(out_html)
     return os.path.getsize(dst_path)
 
-copied = 0
-already_present = 0
-missing = []
 manifest_files = []
+missing = []
 
-for canonical in EXPECTED_FILES:
-    dst_path = os.path.join(dest_dir, canonical)
-    src_path = available.get(norm(canonical))
+for src_name, clean_name in FILE_MAPPING:
+    dst_path = os.path.join(dest_dir, clean_name)
+    src_path = available.get(norm(src_name)) or available.get(norm(clean_name))
 
     if src_path:
         final_size = copy_or_slim(src_path, dst_path)
-        copied += 1
-        print(f"  [OK] {canonical} ({final_size / 1024:.0f} KB)")
-        manifest_files.append({"fileName": canonical, "bytes": final_size})
+        print(f"  [OK] {clean_name}  <-  {os.path.basename(src_path)} ({final_size / 1024:.0f} KB)")
+        manifest_files.append({
+            "fileName": clean_name,
+            "sourceFileName": src_name,
+            "bytes": final_size,
+        })
     elif os.path.isfile(dst_path):
         final_size = os.path.getsize(dst_path)
-        already_present += 1
-        print(f"  [ADA] {canonical} ({final_size / 1024:.0f} KB)")
-        manifest_files.append({"fileName": canonical, "bytes": final_size})
+        print(f"  [ADA] {clean_name} ({final_size / 1024:.0f} KB)")
+        manifest_files.append({
+            "fileName": clean_name,
+            "sourceFileName": src_name,
+            "bytes": final_size,
+        })
     else:
-        missing.append(canonical)
-        print(f"  [BELUM DITEMUKAN] {canonical}")
+        missing.append((src_name, clean_name))
+        print(f"  [BELUM DITEMUKAN] {clean_name} (dicari: {src_name})")
 
 manifest = {
     "generatedAt": datetime.now(timezone.utc).isoformat(),
-    "totalExpected": len(EXPECTED_FILES),
+    "totalExpected": len(FILE_MAPPING),
     "syncedCount": len(manifest_files),
     "files": manifest_files,
 }
 
-manifest_path = os.path.join(dest_dir, "manifest.json")
-with open(manifest_path, "w", encoding="utf-8") as f:
+with open(os.path.join(dest_dir, "manifest.json"), "w", encoding="utf-8") as f:
     json.dump(manifest, f, ensure_ascii=False, indent=2)
 
 print("")
-print(f"[3/4] Manifest diperbarui: {manifest['syncedCount']}/{manifest['totalExpected']} berkas siap dibaca.")
+print(f"[3/4] Manifest diperbarui: {manifest['syncedCount']}/{manifest['totalExpected']} berkas siap di kitab-pdf/.")
 if missing:
     print(f"      Belum ditemukan di {src_dir}: {len(missing)} berkas.")
 PYEOF
 
-# 4. Otomatis commit & push ke GitHub untuk memicu redeploy Vercel
 if [[ "$AUTO_PUSH" -eq 1 && -d "$REPO_DIR/.git" ]]; then
   echo ""
   echo "[4/4] Memeriksa perubahan untuk commit & push ke GitHub (auto-redeploy Vercel)..."
@@ -181,10 +178,10 @@ if [[ "$AUTO_PUSH" -eq 1 && -d "$REPO_DIR/.git" ]]; then
     echo "  Tidak ada berkas baru untuk di-commit. Semua berkas sudah sinkron!"
   else
     SYNCED_COUNT="$(python3 -c 'import json; print(json.load(open("'"$DEST_DIR"'/manifest.json"))["syncedCount"])')"
-    git -C "$REPO_DIR" commit -m "chore(kitab): sync ${SYNCED_COUNT}/25 berkas kitab _djvu.html"
+    git -C "$REPO_DIR" commit -m "chore(kitab): upload & rename ${SYNCED_COUNT}/25 berkas kitab sesuai judul"
     git -C "$REPO_DIR" push origin main
     echo ""
-    echo "BERHASIL! ${SYNCED_COUNT}/25 berkas kitab telah di-push ke GitHub."
+    echo "BERHASIL! ${SYNCED_COUNT}/25 berkas kitab telah diubah namanya & di-push ke GitHub."
     echo "Vercel sedang otomatis redeploy -> https://aryalayl.vercel.app"
   fi
 else
