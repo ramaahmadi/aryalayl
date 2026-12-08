@@ -222,21 +222,21 @@
       cursorY += sourceLH;
     }
 
-    // Bottom Brand Footer (Aryalayl — ارياليل) safely inside inner frame (bottom border at H - 82)
-    const footerY = H - (isStory ? 235 : 210);
-    drawGeometricOrnament(ctx, W / 2, footerY - 38, 7, th.accent);
+    // Bottom Brand Footer (Aryalayl — ارياليل · @aryalayl) safely inside inner frame
+    const footerY = H - (isStory ? 242 : 216);
+    drawGeometricOrnament(ctx, W / 2, footerY - 34, 7, th.accent);
 
     ctx.fillStyle = th.accent;
-    ctx.font = '600 36px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('ARYALAYL', W / 2, footerY + 12);
+    ctx.font = '600 35px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText('ARYALAYL · @aryalayl', W / 2, footerY + 14);
 
     ctx.fillStyle = th.textArabic;
     ctx.font = '30px "Amiri", serif';
-    ctx.fillText('ارياليل', W / 2, footerY + 48);
+    ctx.fillText('ارياليل', W / 2, footerY + 50);
 
     ctx.fillStyle = th.textMuted;
     ctx.font = '500 18px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('Sejarah · Khazanah Kitab · Pemahaman Islam', W / 2, footerY + 80);
+    ctx.fillText('instagram.com/aryalayl · Sejarah & Khazanah Islam', W / 2, footerY + 82);
   }
 
   function buildCaption() {
@@ -246,7 +246,8 @@
     parts.push(`“${state.quote.text}”`);
     parts.push(`— ${state.quote.source}`);
     parts.push('');
-    parts.push('Dibagikan dari Aryalayl (ارياليل) — Portal Sejarah, Kitab & Khazanah Islam.');
+    parts.push('Dibagikan dari Aryalayl (ارياليل) · Follow & tag @aryalayl');
+    parts.push('https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA==');
     parts.push(state.quote.hashtags || '#Aryalayl #QuotesIslami #SejarahIslam #KitabKlasik');
     return parts.join('\n');
   }

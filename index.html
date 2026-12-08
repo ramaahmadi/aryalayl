@@ -1,19 +1,21 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="night">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#09161b" />
   <title>Aryalayl (ارياليل) — Atlas Sejarah, Khazanah Kitab Klasik &amp; Pemahaman Islam</title>
   <meta
     name="description"
-    content="Aryalayl (ارياليل): Portal interaktif sejarah Islam dengan peta perjalanan, perpustakaan lengkap Al-Bidayah wa an-Nihayah (11 jilid), Bada'i az-Zuhur (7 berkas), Fikih Empat Madzhab (6 jilid), Sirah Nabawiyah, serta Studio Quote Instagram."
+    content="Aryalayl (ارياليل · @aryalayl): Portal interaktif sejarah Islam dengan peta perjalanan, perpustakaan lengkap Al-Bidayah wa an-Nihayah (11 jilid), Bada'i az-Zuhur (7 berkas), Fikih Empat Madzhab (6 jilid), Sirah Nabawiyah, serta Studio Quote Instagram."
   />
   <meta property="og:title" content="Aryalayl (ارياليل) — Sejarah, Kitab &amp; Khazanah Islam Interaktif" />
   <meta
     property="og:description"
-    content="Jelajahi peta perjalanan sejarah Islam, baca 25 berkas kitab klasik utama, pelajari perbandingan 4 madzhab, dan bagikan kutipan Islami siap unggah ke Instagram."
+    content="Jelajahi peta perjalanan sejarah Islam, baca 25 berkas kitab klasik utama, pelajari perbandingan 4 madzhab, dan bagikan kutipan Islami siap unggah ke Instagram @aryalayl."
   />
   <meta property="og:type" content="website" />
+  <link rel="me" href="https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA==" />
 
   <!-- Google Fonts: Cormorant Garamond (Display), Plus Jakarta Sans (UI), Amiri (Arabic Calligraphy) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,6 +25,7 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/devices-theme.css" />
 </head>
 <body id="aryalayl-app-root">
   <!-- ======================== HEADER ======================== -->
@@ -30,7 +33,6 @@
     <div class="container header-inner">
       <a href="#beranda" class="brand" aria-label="Aryalayl Beranda">
         <span class="brand-mark" aria-hidden="true">
-          <!-- Classic 8-point Islamic star + crescent mark -->
           <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
             <rect x="6" y="6" width="16" height="16" rx="1.5" />
             <rect x="6" y="6" width="16" height="16" rx="1.5" transform="rotate(45 14 14)" />
@@ -51,18 +53,62 @@
         <a href="#lini-masa" class="nav-link">Sejarah</a>
         <a href="#perpustakaan-kitab" class="nav-link">Perpustakaan Kitab</a>
         <a href="#pemahaman-islam" class="nav-link">Pemahaman Islam</a>
-        <a href="#studio-kutipan" class="nav-link">Quotes &amp; Instagram</a>
+        <a href="#studio-kutipan" class="nav-link">Quotes &amp; IG</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-primary" id="headerShareStudioBtn">
+        <a
+          href="https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA=="
+          target="_blank"
+          rel="noopener noreferrer"
+          class="header-ig-link"
+          aria-label="Kunjungi akun Instagram resmi @aryalayl"
+          title="Instagram Resmi @aryalayl"
+        >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
           </svg>
-          <span>Share Instagram</span>
+          <span>@aryalayl</span>
+        </a>
+
+        <button
+          type="button"
+          class="header-util-btn"
+          data-toggle-theme
+          aria-label="Ganti tema tampilan (Malam / Manuskrip)"
+          title="Ganti Tema Malam @aryalayl / Manuskrip"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
         </button>
+
+        <button
+          type="button"
+          class="header-util-btn"
+          data-toggle-tv
+          aria-label="Aktifkan Mode Smart TV (Layar Besar & Remote D-Pad)"
+          title="Mode Smart TV & Remote D-Pad"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="15" rx="2" ry="2" />
+            <polyline points="17 2 12 7 7 2" />
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn-primary" id="headerShareStudioBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+          </svg>
+          <span>Studio IG</span>
+        </button>
+
         <button
           type="button"
           class="mobile-menu-btn"
@@ -106,11 +152,27 @@
             <span class="hero-letters-breakdown">Alif · Ra · Ya · Alif · Lam · Ya · Lam</span>
           </div>
 
+          <div class="hero-ig-strip">
+            <span>Terhubung dengan akun resmi</span>
+            <a
+              href="https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA=="
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+              @aryalayl di Instagram ↗
+            </a>
+          </div>
+
           <p class="hero-lead">
             Aryalayl menghimpun peta perjalanan sejarah Islam lintas benua, pembaca kitab klasik lengkap—dari
             <em>Al-Bidayah wa an-Nihayah</em>, <em>Bada’i az-Zuhur</em>, <em>Fikih Empat Madzhab</em>, hingga
-            <em>Sirah Nabawiyah</em>—serta studio kutipan Islami yang dirancang khusus untuk dibagikan ke Instagram
-            dan media sosial lainnya.
+            <em>Sirah Nabawiyah</em>—serta studio kutipan Islami yang selaras dengan nuansa malam <strong>@aryalayl</strong>,
+            adaptif di Mobile, Tablet, Desktop, hingga Smart TV.
           </p>
 
           <div class="hero-actions">
@@ -145,8 +207,8 @@
               <span>Perbandingan Fikih</span>
             </div>
             <div class="metric-item">
-              <strong>IG Studio</strong>
-              <span>Export Story &amp; Feed</span>
+              <strong>All Devices</strong>
+              <span>Mobile · Desktop · TV</span>
             </div>
           </div>
         </div>
@@ -163,7 +225,7 @@
           <p class="quote-panel-translation" id="heroQuoteText"></p>
           <div class="quote-panel-source" id="heroQuoteSource"></div>
           <div class="quote-panel-footer">
-            <span style="font-size:0.78rem;color:var(--ink-on-dark-muted);">Siap export 9:16 Story &amp; 4:5 Feed</span>
+            <span style="font-size:0.78rem;color:var(--ink-on-dark-muted);">Watermark @aryalayl · 9:16 &amp; 4:5</span>
             <button type="button" class="btn btn-primary" id="heroQuoteShareBtn">
               Bagikan ke Instagram
             </button>
@@ -220,7 +282,7 @@
 
             <div class="map-legend">
               <div class="map-step-strip" id="mapStepStrip"></div>
-              <span>Geser peta atau klik titik kota untuk membuka kronik</span>
+              <span>Klik kota atau gunakan panah untuk membuka kronik</span>
             </div>
           </div>
 
@@ -273,8 +335,8 @@
             <h3>Pembaca Kitab Lengkap &amp; Sinkronisasi Berkas <code>_djvu.html</code></h3>
             <p>
               Setiap jilid sudah dilengkapi peta bab, ikhtisar ilmiah, dan kutipan pilihan. Untuk membaca naskah penuh
-              dari berkas <code>_djvu.html</code> di komputer Anda, cukup klik tombol di bawah dan pilih sekaligus seluruh
-              25 berkas dari folder <strong>Downloads</strong>—atau salin ke folder <code>kitab-pdf/</code> dengan skrip
+              dari berkas <code>_djvu.html</code> di perangkat Anda, klik tombol di bawah dan pilih berkas dari folder
+              <strong>Downloads</strong>—atau salin ke folder <code>kitab-pdf/</code> dengan skrip
               <code>scripts/sync-kitab.sh</code>.
             </p>
             <div class="local-sync-status">
@@ -348,8 +410,48 @@
             <p class="section-subtitle">
               Setiap komponen Aryalayl—Sejarah, Peta Perjalanan, Kitab Klasik, Fikih 4 Madzhab, dan Sirah—hadir
               bersama kutipan Islami yang dapat langsung diubah menjadi kartu Instagram Story (9:16), Feed (4:5),
-              atau Square (1:1) beresolusi tinggi.
+              atau Square (1:1) beresolusi tinggi dengan identitas <strong>@aryalayl</strong>.
             </p>
+          </div>
+        </div>
+
+        <!-- Official @aryalayl Instagram Account Card -->
+        <div class="ig-official-banner reveal">
+          <div class="ig-official-profile">
+            <div class="ig-avatar-ring" aria-hidden="true">
+              <div class="ig-avatar-inner arabic">ارياليل</div>
+            </div>
+            <div class="ig-official-info">
+              <strong>
+                @aryalayl
+                <span style="font-size:0.74rem;font-weight:600;color:var(--gold-300);padding:0.15rem 0.55rem;border-radius:999px;background:rgba(229,201,143,0.14);">
+                  Akun Instagram Resmi
+                </span>
+              </strong>
+              <p>
+                Ikuti akun resmi Instagram <strong>@aryalayl</strong> untuk kajian visual sejarah Islam, kutipan kitab klasik,
+                dan bagikan ulang kartu kutipan Anda dengan menandai <strong>@aryalayl</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="ig-official-actions">
+            <a
+              href="https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA=="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+              Ikuti @aryalayl di Instagram
+            </a>
+            <button type="button" class="btn btn-secondary" id="openQuoteStudioCta">
+              Buat Kartu Quote 1080p
+            </button>
           </div>
         </div>
 
@@ -374,13 +476,18 @@
           <div class="courtyard-interlude-content">
             <h3>Sebarkan Ilmu dengan Estetika yang Bermartabat</h3>
             <p>
-              Buka Studio Kartu Instagram Aryalayl untuk memilih tema visual (Layl Indigo, Manuskrip Kuno, Zamrud
-              Cordoba, Senja Hijaz), mengunduh PNG 1080p, menyalin caption berhashtag, atau membagikan langsung ke
-              WhatsApp, X, Telegram, Facebook, dan Threads.
+              Seluruh kartu kutipan Aryalayl hadir dalam tema Layl Indigo, Manuskrip Kuno, Zamrud Cordoba, dan
+              Senja Hijaz—siap diunduh sebagai PNG 1080p, dilengkapi caption &amp; tag <strong>@aryalayl</strong>,
+              atau dibagikan langsung ke WhatsApp, X, Telegram, Facebook, dan Threads.
             </p>
-            <button type="button" class="btn btn-primary" id="openQuoteStudioCta">
-              Buka Studio Kartu Instagram
-            </button>
+            <a
+              href="https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA=="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Kunjungi Instagram @aryalayl ↗
+            </a>
           </div>
         </div>
       </div>
@@ -401,10 +508,23 @@
               <span class="brand-tagline">Alif · Ra · Ya · Alif · Lam · Ya · Lam</span>
             </span>
           </div>
-          <p style="font-size:0.88rem;line-height:1.7;max-width:34ch;">
+          <p style="font-size:0.88rem;line-height:1.7;max-width:34ch;margin-bottom:1rem;">
             Ruang belajar modern yang mempertemukan keindahan tradisi manuskrip Islam, peta perjalanan sejarah
             peradaban, dan khazanah kitab para ulama muktabar.
           </p>
+          <a
+            href="https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA=="
+            target="_blank"
+            rel="noopener noreferrer"
+            class="header-ig-link"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+            <span>instagram.com/aryalayl</span>
+          </a>
         </div>
 
         <div class="footer-col">
@@ -428,22 +548,74 @@
         </div>
 
         <div class="footer-col">
-          <h4>Kompas Ilmu</h4>
+          <h4>Tampilan &amp; Perangkat</h4>
           <p class="arabic" style="font-size:1.3rem;color:var(--gold-300);margin-bottom:0.45rem;">
             وَقُل رَّبِّ زِدْنِي عِلْمًا
           </p>
-          <p style="font-size:0.83rem;font-style:italic;">
+          <p style="font-size:0.82rem;font-style:italic;margin-bottom:1rem;">
             “Dan katakanlah: Ya Tuhanku, tambahkanlah kepadaku ilmu pengetahuan.” (QS. Thaha: 114)
           </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <button type="button" class="btn-ghost-light" data-toggle-theme>
+              <span class="theme-btn-label">Tema: Malam @aryalayl</span>
+            </button>
+            <button type="button" class="btn-ghost-light" data-toggle-tv>
+              <span class="tv-btn-label">Mode Smart TV</span>
+            </button>
+          </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Aryalayl (ارياليل). Khazanah Sejarah, Kitab &amp; Pemahaman Islam.</span>
-        <span>Dirancang untuk kejelasan membaca, ketenangan belajar, dan dakwah kreatif.</span>
+        <span>© 2026 Aryalayl (ارياليل · @aryalayl). Khazanah Sejarah, Kitab &amp; Pemahaman Islam.</span>
+        <span>Adaptif untuk Mobile, Tablet, Desktop, 4K &amp; Smart TV (Remote D-Pad).</span>
       </div>
     </div>
   </footer>
+
+  <!-- ======================== MOBILE BOTTOM NAVIGATION BAR ======================== -->
+  <nav class="mobile-bottom-nav" aria-label="Navigasi Cepat Mobile">
+    <a href="#beranda" class="mobile-bottom-item active" data-section="beranda">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      </svg>
+      <span>Beranda</span>
+    </a>
+    <a href="#peta-sejarah" class="mobile-bottom-item" data-section="peta-sejarah">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+      </svg>
+      <span>Peta</span>
+    </a>
+    <a href="#perpustakaan-kitab" class="mobile-bottom-item" data-section="perpustakaan-kitab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+      <span>Kitab</span>
+    </a>
+    <a href="#pemahaman-islam" class="mobile-bottom-item" data-section="pemahaman-islam">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="12" y1="8" x2="12" y2="12" />
+        <line x1="12" y1="16" x2="12.01" y2="16" />
+      </svg>
+      <span>Ilmu</span>
+    </a>
+    <a href="#studio-kutipan" class="mobile-bottom-item" data-section="studio-kutipan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      </svg>
+      <span>Quotes IG</span>
+    </a>
+  </nav>
+
+  <!-- Smart TV Remote Control Guide Pill -->
+  <div class="tv-remote-hint" aria-hidden="true">
+    <span>Mode Smart TV:</span>
+    <span>▲▼◄► Arahkan · OK/Enter Pilih · Back Tutup</span>
+  </div>
 
   <!-- ======================== MODAL 1: KITAB & _DJVU.HTML READER ======================== -->
   <div class="modal-backdrop" id="kitabReaderModal" role="dialog" aria-modal="true" aria-labelledby="readerModalTitle">
@@ -476,9 +648,9 @@
             Arah: Latin (LTR)
           </button>
           <select id="readerThemeSelect" class="reader-select" aria-label="Tema baca">
-            <option value="light">Tema: Kertas Terang</option>
-            <option value="sepia">Tema: Manuskrip Sepia</option>
             <option value="night">Tema: Malam Aryalayl</option>
+            <option value="sepia">Tema: Manuskrip Sepia</option>
+            <option value="light">Tema: Kertas Terang</option>
           </select>
           <button type="button" class="btn-outline" id="readerFontDown" style="padding:0.4rem 0.65rem;" title="Perkecil huruf">A−</button>
           <button type="button" class="btn-outline" id="readerFontUp" style="padding:0.4rem 0.65rem;" title="Perbesar huruf">A+</button>
@@ -512,7 +684,7 @@
       <div class="modal-header">
         <div class="modal-title-wrap">
           <h3 id="shareStudioTitle">Studio Kutipan &amp; Share Instagram</h3>
-          <span>Aryalayl (ارياليل) · Export 1080p PNG untuk Instagram Story, Feed &amp; Media Sosial</span>
+          <span>Aryalayl (ارياليل · @aryalayl) · Export 1080p PNG untuk Story, Feed &amp; Media Sosial</span>
         </div>
         <button type="button" class="modal-close" id="shareCloseBtn" aria-label="Tutup studio share">✕</button>
       </div>
@@ -521,7 +693,7 @@
         <div class="ig-preview-stage">
           <canvas id="igPreviewCanvas" class="ig-canvas-preview" aria-label="Pratinjau kartu kutipan Instagram"></canvas>
           <small style="color:var(--ink-on-dark-muted);font-size:0.78rem;">
-            Pratinjau langsung beresolusi penuh (1080px) siap unggah ke Instagram
+            Pratinjau langsung beresolusi penuh (1080px) dengan watermark @aryalayl
           </small>
         </div>
 
@@ -537,23 +709,33 @@
           </div>
 
           <div class="control-block">
-            <label for="igCaptionBox">3. Caption &amp; Hashtag Siap Tempel</label>
+            <label for="igCaptionBox">3. Caption &amp; Hashtag (@aryalayl)</label>
             <textarea id="igCaptionBox" class="share-textarea"></textarea>
           </div>
 
           <div class="control-block">
-            <label>4. Aksi Khusus Instagram</label>
+            <label>4. Aksi Khusus Instagram @aryalayl</label>
             <div class="ig-primary-actions">
               <button type="button" class="btn btn-primary" id="igDownloadPngBtn">
                 Unduh PNG Instagram
               </button>
               <button type="button" class="btn btn-dark" id="igShareNativeBtn">
-                Bagikan Langsung (IG/Mobile)
+                Bagikan Langsung (IG/HP)
               </button>
             </div>
-            <button type="button" class="btn btn-outline" id="igCopyCaptionBtn" style="width:100%;margin-top:0.55rem;">
-              Salin Caption &amp; Hashtag Instagram
-            </button>
+            <div class="ig-primary-actions" style="margin-top:0.55rem;">
+              <button type="button" class="btn btn-outline" id="igCopyCaptionBtn">
+                Salin Caption &amp; Tag
+              </button>
+              <a
+                href="https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline"
+              >
+                Buka @aryalayl ↗
+              </a>
+            </div>
           </div>
 
           <div class="control-block">
@@ -582,6 +764,7 @@
   <script src="js/map-engine.js"></script>
   <script src="js/kitab-reader.js"></script>
   <script src="js/share-studio.js"></script>
+  <script src="js/device-ux.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -18,7 +18,7 @@
     volId: null,
     page: 0,
     fontSize: 18,
-    theme: 'light', // 'light' | 'sepia' | 'night'
+    theme: 'night', // 'night' | 'sepia' | 'light'
     rtl: false,
     searchQuery: '',
     searchMatches: []
@@ -260,9 +260,10 @@
     if (!pane || !article) return;
 
     // Apply theme classes
-    pane.classList.remove('theme-sepia', 'theme-night');
+    pane.classList.remove('theme-sepia', 'theme-night', 'theme-light-paper');
     if (state.theme === 'sepia') pane.classList.add('theme-sepia');
-    if (state.theme === 'night') pane.classList.add('theme-night');
+    else if (state.theme === 'night') pane.classList.add('theme-night');
+    else pane.classList.add('theme-light-paper');
 
     // Attempt auto-fetch from kitab-pdf/ if not yet loaded
     let loadedEntry = loadedFiles.get(vol.fileName);
