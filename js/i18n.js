@@ -70,7 +70,7 @@
       'support.eyebrow': 'Wakaf & Dukungan Komunitas',
       'support.title': 'Dukung Keberlanjutan ارياليل',
       'support.descHtml':
-        'Seluruh kitab klasik (25 jilid), peta sejarah, dan studio kutipan ini disediakan gratis tanpa iklan. Donasi dukungan dapat dikirim melalui <strong>WhatsApp 08999700096</strong> atau <strong>DM Instagram @aryalayl</strong>.',
+        'Seluruh kitab klasik (25 jilid), peta sejarah, dan studio kutipan ini disediakan gratis tanpa iklan. Donasi dukungan dapat dikirim langsung melalui <strong>WhatsApp 08999700096</strong>.',
       'support.p25': 'Rp 25rb',
       'support.p50': 'Rp 50rb',
       'support.p100': 'Rp 100rb',
@@ -235,19 +235,16 @@
       'dn.proceed': 'Lanjutkan & Buat Konfirmasi Donasi →',
       'dn.thanks': 'Terima Kasih atas Niat Mulia Anda',
       'dn.confirmDescHtml':
-        'Kirim pesan konfirmasi di bawah langsung ke <strong>WhatsApp 08999700096</strong> atau <strong>DM Instagram @aryalayl</strong>, lalu unduh Kartu Apresiasi Sahabat Ilmu Anda.',
-      'dn.sendIg': 'Kirim ke DM @aryalayl ↗',
+        'Kirim pesan konfirmasi di bawah langsung ke <strong>WhatsApp 08999700096</strong>, lalu unduh Kartu Apresiasi Sahabat Ilmu Anda.',
       'dn.copyMsg': 'Salin Pesan',
       'dn.dlBadge': 'Unduh Kartu Sahabat Ilmu (PNG)',
       'dn.backBtn': '← Ubah Nominal',
       'dn.chTitle': 'Saluran Donasi & Konfirmasi Resmi ارياليل',
       'dn.chDescHtml':
-        'Donasi dan konfirmasi dukungan dapat dikirim langsung melalui <strong>WhatsApp</strong> atau <strong>DM Instagram</strong> resmi berikut:',
+        'Donasi dan konfirmasi dukungan dapat dikirim langsung melalui <strong>WhatsApp</strong> resmi berikut:',
       'dn.waTitle': 'WhatsApp Resmi ارياليل',
       'dn.copyWa': 'Salin No. WA',
       'dn.chatWa': 'Chat WA ↗',
-      'dn.igTitle': 'DM Instagram Resmi',
-      'dn.openDm': 'Buka DM IG ↗',
 
       // Reader UI
       'rd.title': 'Pembaca E-Book ارياليل',
@@ -336,7 +333,7 @@
       'support.eyebrow': 'الوقف الرقمي ودعم المجتمع',
       'support.title': 'ساهم في استمرارية منصة أرياليل (ارياليل)',
       'support.descHtml':
-        'تُقدَّم جميع الكتب (25 مجلداً) والخرائط واستوديو الاقتباسات مجاناً دون إعلانات. يمكن إرسال الدعم عبر <strong>واتساب 08999700096</strong> أو <strong>رسائل إنستغرام @aryalayl</strong>.',
+        'تُقدَّم جميع الكتب (25 مجلداً) والخرائط واستوديو الاقتباسات مجاناً دون إعلانات. يمكن إرسال الدعم مباشرة عبر <strong>واتساب 08999700096</strong>.',
       'support.p25': '25 ألف روبية',
       'support.p50': '50 ألف روبية',
       'support.p100': '100 ألف روبية',
@@ -500,18 +497,15 @@
       'dn.proceed': 'متابعة وتجهيز رسالة التأكيد →',
       'dn.thanks': 'جزاكم الله خيراً على نيتكم الطيبة',
       'dn.confirmDescHtml':
-        'أرسل رسالة التأكيد أدناه مباشرة إلى <strong>واتساب 08999700096</strong> أو <strong>رسائل إنستغرام @aryalayl</strong>، ثم حمّل بطاقة التقدير الخاصة بك.',
-      'dn.sendIg': 'إرسال عبر رسائل @aryalayl ↗',
+        'أرسل رسالة التأكيد أدناه مباشرة إلى <strong>واتساب 08999700096</strong>، ثم حمّل بطاقة التقدير الخاصة بك.',
       'dn.copyMsg': 'نسخ الرسالة',
       'dn.dlBadge': 'تنزيل بطاقة صديق العلم (PNG)',
       'dn.backBtn': '← تعديل المبلغ',
-      'dn.chTitle': 'قنوات الدعم والتأكيد الرسمية لأرياليل',
-      'dn.chDescHtml': 'يمكن إرسال الدعم والتأكيد مباشرة عبر <strong>واتساب</strong> أو <strong>رسائل إنستغرام</strong> الرسمية:',
+      'dn.chTitle': 'قناة الدعم والتأكيد الرسمية لأرياليل',
+      'dn.chDescHtml': 'يمكن إرسال الدعم والتأكيد مباشرة عبر <strong>واتساب</strong> الرسمي التالي:',
       'dn.waTitle': 'واتساب أرياليل الرسمي',
       'dn.copyWa': 'نسخ الرقم',
       'dn.chatWa': 'محادثة واتساب ↗',
-      'dn.igTitle': 'رسائل إنستغرام الرسمية',
-      'dn.openDm': 'فتح الرسائل ↗',
 
       // Reader UI
       'rd.title': 'قارئ الكتب الرقمي أرياليل',
@@ -600,7 +594,7 @@
       'support.eyebrow': 'Community Endowment & Support',
       'support.title': 'Support ارياليل Sustainability',
       'support.descHtml':
-        'All 25 classical volumes, interactive historical maps, and quote studio tools are free and ad-free. Support donations may be sent via <strong>WhatsApp 08999700096</strong> or <strong>Instagram DM @aryalayl</strong>.',
+        'All 25 classical volumes, interactive historical maps, and quote studio tools are free and ad-free. Support donations may be sent via <strong>WhatsApp 08999700096</strong>.',
       'support.p25': 'Rp 25k',
       'support.p50': 'Rp 50k',
       'support.p100': 'Rp 100k',
@@ -765,19 +759,16 @@
       'dn.proceed': 'Continue & Generate Confirmation →',
       'dn.thanks': 'Jazakumullahu Khairan for Your Kind Intention',
       'dn.confirmDescHtml':
-        'Send the confirmation message below directly to <strong>WhatsApp 08999700096</strong> or <strong>Instagram DM @aryalayl</strong>, then download your Patron Appreciation Card.',
-      'dn.sendIg': 'Send via DM @aryalayl ↗',
+        'Send the confirmation message below directly to <strong>WhatsApp 08999700096</strong>, then download your Patron Appreciation Card.',
       'dn.copyMsg': 'Copy Message',
       'dn.dlBadge': 'Download Patron Card (PNG)',
       'dn.backBtn': '← Change Amount',
-      'dn.chTitle': 'Official ارياليل Donation & Confirmation Channels',
+      'dn.chTitle': 'Official ارياليل Donation & Confirmation Channel',
       'dn.chDescHtml':
-        'Contributions and confirmations can be sent directly via official <strong>WhatsApp</strong> or <strong>Instagram DM</strong>:',
+        'Contributions and confirmations can be sent directly via official <strong>WhatsApp</strong> below:',
       'dn.waTitle': 'Official ارياليل WhatsApp',
       'dn.copyWa': 'Copy Number',
       'dn.chatWa': 'Chat on WA ↗',
-      'dn.igTitle': 'Official Instagram DM',
-      'dn.openDm': 'Open IG DM ↗',
 
       // Reader UI
       'rd.title': 'ارياليل E-Book Reader',

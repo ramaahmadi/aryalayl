@@ -3,8 +3,8 @@
    - Konfigurasi terpusat di ARYALAYL_DONATE_CONFIG agar pemilik web mudah
      menambahkan QRIS, Saweria, Trakteer, Ko-fi, atau Rekening Bank Syariah.
    - Tanpa mengarang nomor rekening palsu: jika saluran pembayaran belum diisi,
-     donatur diarahkan ke konfirmasi resmi langsung melalui @aryalayl Instagram
-     + mendapat Kartu Apresiasi "Sahabat Ilmu Aryalayl" yang bisa diunduh.
+     donatur diarahkan ke konfirmasi resmi langsung melalui WhatsApp 08999700096
+     + mendapat Kartu Apresiasi "Sahabat Ilmu ارياليل" yang bisa diunduh.
    ========================================================================== */
 
 (function () {
@@ -13,9 +13,6 @@
     whatsappNumber: '08999700096',
     whatsappDisplay: '0899-9700-096',
     whatsappBaseUrl: 'https://wa.me/628999700096',
-    instagramUrl: 'https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA==',
-    instagramDmUrl: 'https://ig.me/m/aryalayl',
-    instagramHandle: '@aryalayl',
     qrisImageUrl: '',
     saweriaUrl: '',
     trakteerUrl: '',
@@ -126,7 +123,7 @@
       ? `
         <div class="donate-qris-wrap">
           <img src="${ARYALAYL_DONATE_CONFIG.qrisImageUrl}" alt="QRIS Resmi ارياليل" />
-          <small>QRIS ${ARYALAYL_DONATE_CONFIG.instagramHandle}</small>
+          <small>QRIS Resmi ارياليل</small>
         </div>
       `
       : '';
@@ -168,13 +165,6 @@
               <a href="${buildWhatsappConfirmUrl()}" id="donateWaQuickLink" target="_blank" rel="noopener noreferrer" class="btn-ghost-gold">${t('dn.chatWa')}</a>
             </div>
           </div>
-          <div class="donate-bank-item">
-            <div>
-              <strong>${t('dn.igTitle')}</strong>
-              <span>${ARYALAYL_DONATE_CONFIG.instagramHandle} · ig.me/m/aryalayl</span>
-            </div>
-            <a href="${ARYALAYL_DONATE_CONFIG.instagramDmUrl}" id="donateIgQuickLink" target="_blank" rel="noopener noreferrer" class="btn-ghost-gold">${t('dn.openDm')}</a>
-          </div>
         </div>
       </div>
       ${links.length ? `<div class="donate-ext-links" style="margin-top:0.65rem;">${links.join('')}</div>` : ''}
@@ -187,25 +177,6 @@
         });
       });
     });
-
-    box.querySelector('#donateIgQuickLink')?.addEventListener('click', copyForDirectInstagramDm);
-  }
-
-  function copyForDirectInstagramDm() {
-    const pick = window.AryalaylI18n?.pick || ((a) => a);
-    const msg = buildConfirmationText();
-    try {
-      navigator.clipboard?.writeText(msg).catch(() => {});
-    } catch {}
-    if (window.AryalaylToast) {
-      window.AryalaylToast(
-        pick(
-          'Pesan donasi disalin! Membuka chat DM @aryalayl — tinggal tempel (Paste) lalu kirim.',
-          'تم نسخ رسالة التبرع! جارٍ فتح محادثة @aryalayl المباشرة — الصق الرسالة وأرسلها.',
-          'Donation message copied! Opening @aryalayl DM chat — just paste and send.'
-        )
-      );
-    }
   }
 
   function syncDonateUI() {
@@ -252,16 +223,6 @@
     const waQuickLink = document.getElementById('donateWaQuickLink');
     if (waQuickLink) {
       waQuickLink.href = buildWhatsappConfirmUrl();
-    }
-
-    const igConfirmBtn = document.getElementById('donateIgConfirmBtn');
-    if (igConfirmBtn) {
-      igConfirmBtn.href = ARYALAYL_DONATE_CONFIG.instagramDmUrl;
-    }
-
-    const igQuickLink = document.getElementById('donateIgQuickLink');
-    if (igQuickLink) {
-      igQuickLink.href = ARYALAYL_DONATE_CONFIG.instagramDmUrl;
     }
 
     const resultCard = document.getElementById('donateConfirmStage');
@@ -329,13 +290,13 @@
 
     ctx.fillStyle = '#e5c98f';
     ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('aryalayl.vercel.app  ·  WA 08999700096  ·  @aryalayl', 540, 955);
+    ctx.fillText('aryalayl.vercel.app  ·  WhatsApp 08999700096', 540, 955);
 
     const a = document.createElement('a');
     a.download = `sahabat-ilmu-aryalayl-${Date.now()}.png`;
     a.href = canvas.toDataURL('image/png');
     a.click();
-    if (window.AryalaylToast) window.AryalaylToast('Kartu Sahabat Ilmu @aryalayl berhasil diunduh!');
+    if (window.AryalaylToast) window.AryalaylToast('Kartu Sahabat Ilmu berhasil diunduh!');
   }
 
   function open(presetAmount = null) {
@@ -415,12 +376,10 @@
       syncDonateUI();
     });
 
-    document.getElementById('donateIgConfirmBtn')?.addEventListener('click', copyForDirectInstagramDm);
-
     document.getElementById('donateCopyConfirmBtn')?.addEventListener('click', () => {
       navigator.clipboard?.writeText(buildConfirmationText()).then(() => {
         if (window.AryalaylToast) {
-          window.AryalaylToast('Pesan konfirmasi donasi disalin — siap dikirim ke WhatsApp 08999700096 atau DM @aryalayl!');
+          window.AryalaylToast('Pesan konfirmasi donasi disalin — siap dikirim ke WhatsApp 08999700096!');
         }
       });
     });
