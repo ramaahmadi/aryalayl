@@ -585,16 +585,10 @@ body.keyboard-nav :focus-visible {
   }
 
   .hero-arabic-calligraphy {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.25rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.7rem;
     font-size: 2rem;
-  }
-
-  .hero-letters-breakdown {
-    border-left: none;
-    padding-left: 0;
-    font-size: 0.72rem;
   }
 
   .hero-actions {
@@ -1591,7 +1585,6 @@ html[data-theme="parchment"] .hero-arabic-calligraphy {
   color: #8c5e19;
 }
 
-html[data-theme="parchment"] .hero-letters-breakdown,
 html[data-theme="parchment"] .hero-lead,
 html[data-theme="parchment"] .metric-item span {
   color: #3a484c;
