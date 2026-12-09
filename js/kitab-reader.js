@@ -1161,6 +1161,18 @@
     playStep(0);
   }
 
+  function syncFloatingOffsets() {
+    const modal = document.getElementById('kitabReaderModal');
+    if (!modal || !modal.classList.contains('open')) return;
+    const topbar = modal.querySelector('.gpb-topbar');
+    const audioBar = document.getElementById('gpbAudioBar');
+    const footer = modal.querySelector('.gpb-scrubber-bar');
+    const topH = (topbar?.offsetHeight || 60) + (state.audioBarOpen && audioBar ? audioBar.offsetHeight : 0);
+    const botH = footer?.offsetHeight || 58;
+    modal.style.setProperty('--gpb-controls-height', `${topH}px`);
+    modal.style.setProperty('--gpb-footer-height', `${botH}px`);
+  }
+
   function syncAudioUI(snapshot) {
     const audio = snapshot || window.AryalaylEbook?.getAudioState?.() || {
       status: 'idle',
@@ -1182,6 +1194,7 @@
       audioToggleBtn.classList.toggle('active', state.audioBarOpen);
       audioToggleBtn.setAttribute('aria-expanded', String(state.audioBarOpen));
     }
+    requestAnimationFrame(syncFloatingOffsets);
 
     const t = window.AryalaylI18n?.t || ((k) => k);
     const pick = window.AryalaylI18n?.pick || ((a) => a);
@@ -1526,8 +1539,12 @@
     window.addEventListener('resize', () => {
       const modal = document.getElementById('kitabReaderModal');
       if (!modal || !modal.classList.contains('open')) return;
+      syncFloatingOffsets();
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => renderBookSpread(true), 160);
+      resizeTimer = setTimeout(() => {
+        renderBookSpread(true);
+        syncFloatingOffsets();
+      }, 160);
     });
   }
 

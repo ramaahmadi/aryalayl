@@ -787,6 +787,7 @@ button {
   stroke: rgba(229, 201, 143, 0.24);
   stroke-width: 2.2;
   stroke-dasharray: 5 5;
+  pointer-events: none;
 }
 
 .map-route-active {
@@ -796,6 +797,7 @@ button {
   stroke-linecap: round;
   filter: drop-shadow(0 0 6px rgba(229, 201, 143, 0.55));
   transition: stroke-dashoffset 700ms var(--ease-out);
+  pointer-events: none;
 }
 
 .map-node {
@@ -809,6 +811,7 @@ button {
   transform-box: fill-box;
   transform-origin: center;
   transition: all var(--transition-fast);
+  pointer-events: none;
 }
 
 .map-node-dot {
@@ -1963,6 +1966,7 @@ button {
   gap: 1.4rem;
   padding: 1.35rem 1.5rem;
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .ig-preview-stage {
@@ -1976,6 +1980,9 @@ button {
   gap: 0.65rem;
   border: 1px solid rgba(229, 201, 143, 0.22);
   text-align: center;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .ig-canvas-preview {
@@ -1991,6 +1998,8 @@ button {
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .control-block label {
@@ -2134,13 +2143,16 @@ button {
   z-index: 900;
   transform: translateY(120%);
   opacity: 0;
-  transition: transform 280ms var(--ease-out), opacity 280ms var(--ease-out);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 280ms var(--ease-out), opacity 280ms var(--ease-out), visibility 280ms var(--ease-out);
   max-width: 360px;
 }
 
 .toast.show {
   transform: translateY(0);
   opacity: 1;
+  visibility: visible;
 }
 
 /* Scroll Reveal */
@@ -2161,9 +2173,19 @@ button {
 @media (max-width: 1080px) {
   .hero-grid,
   .atlas-workspace,
-  .library-banner,
+  .library-banner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .share-studio-body {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .ig-preview-stage {
+    flex-shrink: 0;
   }
 
   .kitab-showcase,
@@ -2177,7 +2199,7 @@ button {
   }
 
   .pemahaman-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .pemahaman-nav {
@@ -2192,23 +2214,6 @@ button {
 }
 
 @media (max-width: 760px) {
-  .nav-links {
-    display: none;
-    position: fixed;
-    top: var(--header-height);
-    left: 0;
-    right: 0;
-    background: rgba(11, 28, 34, 0.98);
-    flex-direction: column;
-    align-items: stretch;
-    padding: 1rem 1.25rem 1.5rem;
-    border-bottom: 1px solid rgba(229, 201, 143, 0.22);
-  }
-
-  .nav-links.open {
-    display: flex;
-  }
-
   .mobile-menu-btn {
     display: grid;
   }
@@ -2768,17 +2773,65 @@ html[data-theme="night"] .donate-currency-prefix {
     display: none;
   }
 
+  .support-banner {
+    padding: 1.25rem;
+    gap: 1rem;
+  }
+
+  .support-banner-left {
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .support-logo-emblem {
+    width: 58px;
+    height: 58px;
+  }
+
   .support-banner-actions {
     width: 100%;
     align-items: stretch;
   }
 
   .donate-inputs-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-crest-logo {
     width: 60px;
     height: 60px;
+  }
+}
+
+@media (max-width: 640px) {
+  .share-studio-body {
+    padding: 0.9rem;
+    gap: 1rem;
+  }
+
+  .ig-preview-stage {
+    padding: 0.85rem;
+  }
+
+  .ig-primary-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .social-share-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .social-btn,
+  .pill-option {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .social-share-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
