@@ -145,11 +145,12 @@
     viewportGroup.appendChild(landGroup);
 
     // Subtle Sea Labels
+    const t = window.AryalaylI18n?.t || ((k) => k);
     const seaLabels = [
-      { x: 288, y: 190, text: 'Laut Mediterania' },
-      { x: 432, y: 344, text: 'Laut Merah' },
-      { x: 618, y: 378, text: 'Samudra Hindia' },
-      { x: 545, y: 185, text: 'Persia & Khurasan' }
+      { x: 288, y: 190, text: t('map.seaMed') || 'Laut Mediterania' },
+      { x: 432, y: 344, text: t('map.seaRed') || 'Laut Merah' },
+      { x: 618, y: 378, text: t('map.seaIndian') || 'Samudra Hindia' },
+      { x: 545, y: 185, text: t('map.seaPersia') || 'Persia & Khurasan' }
     ];
     seaLabels.forEach((lbl) => {
       viewportGroup.appendChild(el('text', { x: lbl.x, y: lbl.y, class: 'map-sea-label', 'text-anchor': 'middle' }, lbl.text));
@@ -160,7 +161,7 @@
     compass.appendChild(el('circle', { cx: 0, cy: 0, r: 28, fill: 'none', stroke: '#e5c98f', 'stroke-width': '0.9' }));
     compass.appendChild(el('circle', { cx: 0, cy: 0, r: 19, fill: 'none', stroke: '#e5c98f', 'stroke-width': '0.6', 'stroke-dasharray': '2 3' }));
     compass.appendChild(el('path', { d: 'M 0 -24 L 5 -5 L 24 0 L 5 5 L 0 24 L -5 5 L -24 0 L -5 -5 Z', fill: 'rgba(229, 201, 143, 0.2)', stroke: '#e5c98f', 'stroke-width': '0.9' }));
-    compass.appendChild(el('text', { x: 0, y: -32, fill: '#e5c98f', 'font-size': '9', 'text-anchor': 'middle', 'font-weight': '600' }, 'U'));
+    compass.appendChild(el('text', { x: 0, y: -32, fill: '#e5c98f', 'font-size': '9', 'text-anchor': 'middle', 'font-weight': '600' }, t('map.compassN') || 'U'));
     viewportGroup.appendChild(compass);
 
     // Route & Nodes dynamic layer
@@ -174,8 +175,12 @@
     layer.setAttribute('transform', `translate(${state.tx.toFixed(1)}, ${state.ty.toFixed(1)}) scale(${state.scale.toFixed(2)})`);
   }
 
+  function getJourneys() {
+    return window.ARYALAYL_DATA_I18N?.getLocalizedJourneys?.() || window.ARYALAYL_JOURNEYS || [];
+  }
+
   function renderJourney() {
-    const journeys = window.ARYALAYL_JOURNEYS || [];
+    const journeys = getJourneys();
     const journey = journeys[state.journeyIndex];
     if (!journey) return;
 
@@ -286,11 +291,12 @@
   function renderDossier(journey, stop) {
     const dossier = document.getElementById('mapDossier');
     if (!dossier || !stop) return;
+    const t = window.AryalaylI18n?.t || ((k) => k);
 
     dossier.innerHTML = `
       <div>
         <div class="dossier-meta">
-          <span>${journey.name} · Titik ${stop.order}/${journey.stops.length}</span>
+          <span>${journey.name} · ${t('map.point')} ${stop.order}/${journey.stops.length}</span>
           <span>${stop.year}</span>
         </div>
         <h3 class="dossier-city">${stop.city}</h3>
@@ -300,11 +306,11 @@
 
         <div class="dossier-details">
           <div class="dossier-detail-box">
-            <span>Tokoh Utama</span>
+            <span>${t('map.figuresLabel')}</span>
             <strong>${stop.figures}</strong>
           </div>
           <div class="dossier-detail-box">
-            <span>Rujukan Kitab</span>
+            <span>${t('map.refLabel')}</span>
             <strong>${stop.kitabRef}</strong>
           </div>
         </div>
@@ -317,10 +323,10 @@
 
       <div class="dossier-actions">
         <button type="button" class="btn btn-primary" id="dossierReadKitabBtn">
-          Baca Rujukan Kitab
+          ${t('map.readKitab')}
         </button>
         <button type="button" class="btn btn-ghost-light" id="dossierShareBtn">
-          Bagikan ke Instagram
+          ${t('map.shareQuote')}
         </button>
       </div>
     `;
@@ -344,7 +350,7 @@
   }
 
   function selectStop(index) {
-    const journey = window.ARYALAYL_JOURNEYS[state.journeyIndex];
+    const journey = getJourneys()[state.journeyIndex];
     if (!journey) return;
     state.stopIndex = Math.max(0, Math.min(index, journey.stops.length - 1));
     renderJourney();
@@ -370,7 +376,7 @@
     state.isPlaying = true;
     updatePlayButton();
     const advance = () => {
-      const journey = window.ARYALAYL_JOURNEYS[state.journeyIndex];
+      const journey = getJourneys()[state.journeyIndex];
       if (!journey) return;
       const next = (state.stopIndex + 1) % journey.stops.length;
       selectStop(next);
@@ -390,9 +396,10 @@
   function updatePlayButton() {
     const btn = document.getElementById('mapPlayBtn');
     if (!btn) return;
+    const t = window.AryalaylI18n?.t || ((k) => k);
     btn.innerHTML = state.isPlaying
-      ? `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Jeda Perjalanan</span>`
-      : `<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg><span>Putar Perjalanan</span>`;
+      ? `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>${t('map.pause')}</span>`
+      : `<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg><span>${t('map.play')}</span>`;
   }
 
   function zoom(delta) {
@@ -411,26 +418,44 @@
     applyTransform();
   }
 
+  function renderJourneyTabs() {
+    const tabsContainer = document.getElementById('journeyTabs');
+    if (!tabsContainer) return;
+    const journeys = getJourneys();
+    tabsContainer.innerHTML = journeys
+      .map(
+        (j, idx) => `
+      <button type="button" class="journey-tab ${idx === state.journeyIndex ? 'active' : ''}" data-journey="${idx}">
+        ${j.name}
+      </button>
+    `
+      )
+      .join('');
+
+    tabsContainer.querySelectorAll('.journey-tab').forEach((tab) => {
+      tab.addEventListener('click', () => selectJourney(Number(tab.dataset.journey)));
+    });
+  }
+
+  function rerender() {
+    const svg = document.getElementById('historyMapSvg');
+    if (!svg) return;
+    renderJourneyTabs();
+    renderMapBase(svg);
+    applyTransform();
+    renderJourney();
+    updatePlayButton();
+  }
+
   function initMapEngine() {
     const svg = document.getElementById('historyMapSvg');
     const tabsContainer = document.getElementById('journeyTabs');
     if (!svg || !tabsContainer || !window.ARYALAYL_JOURNEYS) return;
 
-    // Render journey selector tabs
-    tabsContainer.innerHTML = window.ARYALAYL_JOURNEYS.map(
-      (j, idx) => `
-      <button type="button" class="journey-tab ${idx === 0 ? 'active' : ''}" data-journey="${idx}">
-        ${j.name}
-      </button>
-    `
-    ).join('');
-
-    tabsContainer.querySelectorAll('.journey-tab').forEach((tab) => {
-      tab.addEventListener('click', () => selectJourney(Number(tab.dataset.journey)));
-    });
-
+    renderJourneyTabs();
     renderMapBase(svg);
     renderJourney();
+    updatePlayButton();
 
     // Playback & step buttons
     const playBtn = document.getElementById('mapPlayBtn');
@@ -440,14 +465,14 @@
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
         stopPlayback();
-        const total = window.ARYALAYL_JOURNEYS[state.journeyIndex].stops.length;
+        const total = getJourneys()[state.journeyIndex].stops.length;
         selectStop((state.stopIndex - 1 + total) % total);
       });
     }
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
         stopPlayback();
-        const total = window.ARYALAYL_JOURNEYS[state.journeyIndex].stops.length;
+        const total = getJourneys()[state.journeyIndex].stops.length;
         selectStop((state.stopIndex + 1) % total);
       });
     }
@@ -487,6 +512,7 @@
 
   window.AryalaylMap = {
     init: initMapEngine,
-    selectJourney
+    selectJourney,
+    rerender
   };
 })();

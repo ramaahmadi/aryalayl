@@ -5,6 +5,34 @@
 (function () {
   let toastTimer = null;
   let heroQuoteIndex = 0;
+  let activeTimelineFilter = 'semua';
+  let activePemahamanId = null;
+  let activeMadzhabTopicId = null;
+  let activeQuotesFilter = 'semua';
+
+  function t(key) {
+    return window.AryalaylI18n?.t ? window.AryalaylI18n.t(key) : key;
+  }
+
+  function getQuotesList() {
+    return window.ARYALAYL_DATA_I18N?.getLocalizedQuotes?.() || window.ARYALAYL_QUOTES || [];
+  }
+
+  function getTimelineList() {
+    return window.ARYALAYL_DATA_I18N?.getLocalizedTimeline?.() || window.ARYALAYL_TIMELINE || [];
+  }
+
+  function getKitabList() {
+    return window.ARYALAYL_DATA_I18N?.getLocalizedKitabList?.() || window.ARYALAYL_KITAB || [];
+  }
+
+  function getPemahamanList() {
+    return window.ARYALAYL_DATA_I18N?.getLocalizedPemahaman?.() || window.ARYALAYL_PEMAHAMAN || [];
+  }
+
+  function getMadzhabList() {
+    return window.ARYALAYL_DATA_I18N?.getLocalizedMadzhabTopics?.() || window.ARYALAYL_MADZHAB_TOPICS || [];
+  }
 
   function showToast(message) {
     const el = document.getElementById('aryalaylToast');
@@ -19,7 +47,7 @@
 
   /* ---------- Hero Quote Rotator ---------- */
   function renderHeroQuote() {
-    const quotes = window.ARYALAYL_QUOTES || [];
+    const quotes = getQuotesList();
     if (!quotes.length) return;
     const q = quotes[heroQuoteIndex % quotes.length];
 
@@ -41,27 +69,32 @@
 
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
-        heroQuoteIndex = (heroQuoteIndex + 1) % window.ARYALAYL_QUOTES.length;
+        const list = getQuotesList();
+        if (!list.length) return;
+        heroQuoteIndex = (heroQuoteIndex + 1) % list.length;
         renderHeroQuote();
       });
     }
     if (shareBtn) {
       shareBtn.addEventListener('click', () => {
-        const q = window.ARYALAYL_QUOTES[heroQuoteIndex % window.ARYALAYL_QUOTES.length];
-        if (window.AryalaylShare) window.AryalaylShare.open(q);
+        const list = getQuotesList();
+        const q = list[heroQuoteIndex % list.length];
+        if (q && window.AryalaylShare) window.AryalaylShare.open(q);
       });
     }
   }
 
   /* ---------- Historical Timeline Section ---------- */
-  function renderTimeline(filter = 'semua') {
+  function renderTimeline(filter = activeTimelineFilter) {
+    activeTimelineFilter = filter || 'semua';
     const grid = document.getElementById('timelineGrid');
-    if (!grid || !window.ARYALAYL_TIMELINE) return;
+    const timeline = getTimelineList();
+    if (!grid || !timeline.length) return;
 
     const items =
-      filter === 'semua'
-        ? window.ARYALAYL_TIMELINE
-        : window.ARYALAYL_TIMELINE.filter((item) => item.eraGroup === filter);
+      activeTimelineFilter === 'semua'
+        ? timeline
+        : timeline.filter((item) => item.eraGroup === activeTimelineFilter);
 
     grid.innerHTML = items
       .map(
@@ -80,11 +113,11 @@
         </div>
 
         <div class="era-card-footer">
-          <button type="button" class="era-kitab-ref" data-open-kitab="${era.kitabId}" data-open-vol="${era.volId}" title="Buka rujukan kitab">
+          <button type="button" class="era-kitab-ref" data-open-kitab="${era.kitabId}" data-open-vol="${era.volId}">
             📖 ${era.kitabRef}
           </button>
           <button type="button" class="btn-ghost-gold" data-share-era="${era.id}">
-            Bagikan Quote
+            ${t('tl.shareQuote')}
           </button>
         </div>
       </article>
@@ -102,7 +135,7 @@
 
     grid.querySelectorAll('[data-share-era]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const found = window.ARYALAYL_TIMELINE.find((e) => e.id === btn.dataset.shareEra);
+        const found = getTimelineList().find((e) => e.id === btn.dataset.shareEra);
         if (found && window.AryalaylShare) window.AryalaylShare.open(found.quote);
       });
     });
@@ -121,24 +154,26 @@
   /* ---------- Kitab Library Showcase (All 4 Works, 25 Volumes) ---------- */
   function renderKitabShowcase() {
     const container = document.getElementById('kitabShowcase');
-    if (!container || !window.ARYALAYL_KITAB) return;
+    const kitabs = getKitabList();
+    if (!container || !kitabs.length) return;
 
-    container.innerHTML = window.ARYALAYL_KITAB.map((kitab) => {
-      const chips = kitab.volumes
-        .map((v) => {
-          const loaded =
-            window.AryalaylReader &&
-            window.AryalaylReader.isFileLoaded(v.cleanFileName || v.fileName, v.sourceFileName);
-          return `
+    container.innerHTML = kitabs
+      .map((kitab) => {
+        const chips = kitab.volumes
+          .map((v) => {
+            const loaded =
+              window.AryalaylReader &&
+              window.AryalaylReader.isFileLoaded(v.cleanFileName || v.fileName, v.sourceFileName);
+            return `
             <button type="button" class="volume-chip" data-kitab="${kitab.id}" data-vol="${v.id}" title="${v.subtitle} (${v.cleanFileName || v.fileName})">
               ${loaded ? '<span class="loaded-dot" aria-hidden="true"></span>' : ''}
               ${v.label}
             </button>
           `;
-        })
-        .join('');
+          })
+          .join('');
 
-      return `
+        return `
         <article class="kitab-card">
           <div class="kitab-card-spine ${kitab.theme}">
             <div class="kitab-spine-top">
@@ -153,21 +188,22 @@
           <div class="kitab-card-body">
             <p class="kitab-desc">${kitab.description}</p>
             <div>
-              <div class="volume-chips-label">Pilih Jilid E-Book 3 Bahasa &amp; Naskah (${kitab.volumes.length} Berkas)</div>
+              <div class="volume-chips-label">${t('lib.chooseVol')} (${kitab.volumes.length} ${t('lib.filesWord')})</div>
               <div class="volume-chips">${chips}</div>
             </div>
             <div class="kitab-card-actions">
               <button type="button" class="btn btn-dark" data-read-first="${kitab.id}">
-                Buka E-Book 3 Bahasa &amp; Kitab
+                ${t('lib.openBookBtn')}
               </button>
               <button type="button" class="btn-ghost-gold" data-share-kitab="${kitab.id}">
-                Quote Instagram
+                ${t('lib.quoteIgBtn')}
               </button>
             </div>
           </div>
         </article>
       `;
-    }).join('');
+      })
+      .join('');
 
     container.querySelectorAll('.volume-chip').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -183,7 +219,7 @@
 
     container.querySelectorAll('[data-share-kitab]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const k = window.ARYALAYL_KITAB.find((item) => item.id === btn.dataset.shareKitab);
+        const k = getKitabList().find((item) => item.id === btn.dataset.shareKitab);
         if (k && window.AryalaylShare) window.AryalaylShare.open(k.quote);
       });
     });
@@ -200,8 +236,10 @@
   /* ---------- Pemahaman Islam Tabs & 4-Madzhab Comparator ---------- */
   function renderPemahamanPanel(topicId) {
     const panel = document.getElementById('pemahamanPanel');
-    const topic = (window.ARYALAYL_PEMAHAMAN || []).find((p) => p.id === topicId);
+    const list = getPemahamanList();
+    const topic = list.find((p) => p.id === topicId) || list[0];
     if (!panel || !topic) return;
+    activePemahamanId = topic.id;
 
     panel.innerHTML = `
       <div class="pemahaman-panel-head">
@@ -211,7 +249,7 @@
           <p style="margin-top:0.65rem;color:var(--ink-secondary);max-width:66ch;">${topic.intro}</p>
         </div>
         <button type="button" class="btn-ghost-gold" id="pemahamanShareQuoteBtn">
-          Bagikan Quote ke Instagram
+          ${t('pem.shareQuote')}
         </button>
       </div>
 
@@ -248,8 +286,10 @@
   function renderMadzhabComparator(topicId) {
     const grid = document.getElementById('madzhabGrid');
     const refLabel = document.getElementById('madzhabRefLabel');
-    const topic = (window.ARYALAYL_MADZHAB_TOPICS || []).find((t) => t.id === topicId);
+    const list = getMadzhabList();
+    const topic = list.find((tItem) => tItem.id === topicId) || list[0];
     if (!grid || !topic) return;
+    activeMadzhabTopicId = topic.id;
 
     if (refLabel) refLabel.textContent = topic.kitabRef;
     grid.innerHTML = topic.views
@@ -257,26 +297,30 @@
         (v) => `
       <div class="madzhab-col">
         <div class="madzhab-imam">${v.imam}</div>
-        <h4>Madzhab ${v.madzhab}</h4>
+        <h4>${t('pem.madzhabPrefix')} ${v.madzhab}</h4>
         <p>${v.ruling}</p>
-        <div class="madzhab-dalil"><strong>Landasan:</strong> ${v.dalil}</div>
+        <div class="madzhab-dalil"><strong>${t('pem.dalilLabel')}</strong> ${v.dalil}</div>
       </div>
     `
       )
       .join('');
   }
 
-  function initPemahaman() {
+  function renderPemahamanAll() {
     const nav = document.getElementById('pemahamanNav');
-    if (nav && window.ARYALAYL_PEMAHAMAN) {
-      nav.innerHTML = window.ARYALAYL_PEMAHAMAN.map(
-        (item, idx) => `
-        <button type="button" class="pemahaman-tab ${idx === 0 ? 'active' : ''}" data-pemahaman="${item.id}">
+    const pemList = getPemahamanList();
+    if (nav && pemList.length) {
+      const targetId = activePemahamanId || pemList[0].id;
+      nav.innerHTML = pemList
+        .map(
+          (item) => `
+        <button type="button" class="pemahaman-tab ${item.id === targetId ? 'active' : ''}" data-pemahaman="${item.id}">
           <strong>${item.title}</strong>
           <span>${item.shortDesc}</span>
         </button>
       `
-      ).join('');
+        )
+        .join('');
 
       nav.querySelectorAll('.pemahaman-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -285,18 +329,22 @@
         });
       });
 
-      renderPemahamanPanel(window.ARYALAYL_PEMAHAMAN[0].id);
+      renderPemahamanPanel(targetId);
     }
 
     const pills = document.getElementById('madzhabTopicPills');
-    if (pills && window.ARYALAYL_MADZHAB_TOPICS) {
-      pills.innerHTML = window.ARYALAYL_MADZHAB_TOPICS.map(
-        (t, idx) => `
-        <button type="button" class="filter-chip ${idx === 0 ? 'active' : ''}" data-madzhab-topic="${t.id}">
-          ${t.label}
+    const madzhabList = getMadzhabList();
+    if (pills && madzhabList.length) {
+      const targetTopicId = activeMadzhabTopicId || madzhabList[0].id;
+      pills.innerHTML = madzhabList
+        .map(
+          (tItem) => `
+        <button type="button" class="filter-chip ${tItem.id === targetTopicId ? 'active' : ''}" data-madzhab-topic="${tItem.id}">
+          ${tItem.label}
         </button>
       `
-      ).join('');
+        )
+        .join('');
 
       pills.querySelectorAll('[data-madzhab-topic]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -305,19 +353,25 @@
         });
       });
 
-      renderMadzhabComparator(window.ARYALAYL_MADZHAB_TOPICS[0].id);
+      renderMadzhabComparator(targetTopicId);
     }
   }
 
+  function initPemahaman() {
+    renderPemahamanAll();
+  }
+
   /* ---------- Quotes Gallery Section ---------- */
-  function renderQuotes(componentFilter = 'semua') {
+  function renderQuotes(componentFilter = activeQuotesFilter) {
+    activeQuotesFilter = componentFilter || 'semua';
     const grid = document.getElementById('quotesGrid');
-    if (!grid || !window.ARYALAYL_QUOTES) return;
+    const allQuotes = getQuotesList();
+    if (!grid || !allQuotes.length) return;
 
     const list =
-      componentFilter === 'semua'
-        ? window.ARYALAYL_QUOTES
-        : window.ARYALAYL_QUOTES.filter((q) => q.component === componentFilter);
+      activeQuotesFilter === 'semua'
+        ? allQuotes
+        : allQuotes.filter((q) => q.component === activeQuotesFilter);
 
     grid.innerHTML = list
       .map(
@@ -331,10 +385,10 @@
         </div>
         <div class="quote-card-footer">
           <button type="button" class="btn-ghost-light" data-open-ig-quote="${q.id}">
-            Desain & Share Instagram
+            ${t('qt.designShare')}
           </button>
-          <button type="button" class="btn-ghost-light" data-quick-copy="${q.id}" title="Salin teks kutipan">
-            Salin
+          <button type="button" class="btn-ghost-light" data-quick-copy="${q.id}">
+            ${t('qt.copy')}
           </button>
         </div>
       </article>
@@ -344,17 +398,17 @@
 
     grid.querySelectorAll('[data-open-ig-quote]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const q = window.ARYALAYL_QUOTES.find((item) => item.id === btn.dataset.openIgQuote);
+        const q = getQuotesList().find((item) => item.id === btn.dataset.openIgQuote);
         if (q && window.AryalaylShare) window.AryalaylShare.open(q);
       });
     });
 
     grid.querySelectorAll('[data-quick-copy]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const q = window.ARYALAYL_QUOTES.find((item) => item.id === btn.dataset.quickCopy);
+        const q = getQuotesList().find((item) => item.id === btn.dataset.quickCopy);
         if (!q) return;
         const txt = `${q.arabic}\n\n“${q.text}”\n— ${q.source}\n\n${q.hashtags}`;
-        navigator.clipboard?.writeText(txt).then(() => showToast('Kutipan Islami berhasil disalin!'));
+        navigator.clipboard?.writeText(txt).then(() => showToast(t('qt.copiedToast')));
       });
     });
   }
@@ -371,27 +425,32 @@
     const openCustomStudioBtn = document.getElementById('openQuoteStudioCta');
     if (openCustomStudioBtn) {
       openCustomStudioBtn.addEventListener('click', () => {
-        if (window.AryalaylShare) window.AryalaylShare.open(window.ARYALAYL_QUOTES[0]);
+        const list = getQuotesList();
+        if (list.length && window.AryalaylShare) window.AryalaylShare.open(list[0]);
       });
     }
 
     const headerShareBtn = document.getElementById('headerShareStudioBtn');
     if (headerShareBtn) {
       headerShareBtn.addEventListener('click', () => {
-        if (window.AryalaylShare) window.AryalaylShare.open(window.ARYALAYL_QUOTES[heroQuoteIndex % window.ARYALAYL_QUOTES.length]);
+        const list = getQuotesList();
+        if (list.length && window.AryalaylShare) {
+          window.AryalaylShare.open(list[heroQuoteIndex % list.length]);
+        }
       });
     }
   }
 
   /* ---------- Multi-Page Router, Navigation & Reveal ---------- */
-  const PAGE_META = [
-    { id: 'beranda', short: 'Beranda', label: '1. Beranda' },
-    { id: 'peta-sejarah', short: 'Peta Perjalanan', label: '2. Peta' },
-    { id: 'lini-masa', short: 'Lini Masa Sejarah', label: '3. Sejarah' },
-    { id: 'perpustakaan-kitab', short: 'Perpustakaan Kitab', label: '4. Kitab' },
-    { id: 'pemahaman-islam', short: 'Pemahaman Islam', label: '5. Ilmu' },
-    { id: 'studio-kutipan', short: 'Quotes & Studio IG', label: '6. Quotes IG' }
-  ];
+  const PAGE_IDS = ['beranda', 'peta-sejarah', 'lini-masa', 'perpustakaan-kitab', 'pemahaman-islam', 'studio-kutipan'];
+
+  function getPageMeta() {
+    return PAGE_IDS.map((id) => ({
+      id,
+      short: t(`page.${id}.short`),
+      label: t(`page.${id}.label`)
+    }));
+  }
 
   let currentPageId = 'beranda';
 
@@ -400,35 +459,38 @@
     const qPage = (params.get('page') || '').trim();
     const hPage = (window.location.hash || '').replace(/^#/, '').trim();
     const candidate = qPage || hPage;
-    if (PAGE_META.some((p) => p.id === candidate)) return candidate;
+    if (PAGE_IDS.includes(candidate)) return candidate;
     return 'beranda';
   }
 
   function renderPageStepper(activeId) {
     const bar = document.getElementById('pageStepperBar');
     if (!bar) return;
-    const idx = PAGE_META.findIndex((p) => p.id === activeId);
-    const prev = idx > 0 ? PAGE_META[idx - 1] : null;
-    const next = idx < PAGE_META.length - 1 ? PAGE_META[idx + 1] : null;
+    const pages = getPageMeta();
+    const idx = pages.findIndex((p) => p.id === activeId);
+    const prev = idx > 0 ? pages[idx - 1] : null;
+    const next = idx < pages.length - 1 ? pages[idx + 1] : null;
 
     bar.innerHTML = `
       <div class="container page-stepper-inner">
         <button type="button" class="page-stepper-btn" ${prev ? `data-step-page="${prev.id}"` : 'disabled'}>
-          ← ${prev ? prev.short : 'Halaman Awal'}
+          ← ${prev ? prev.short : t('page.firstPage')}
         </button>
 
         <div class="page-stepper-pills" role="navigation" aria-label="Pindah Halaman">
-          ${PAGE_META.map(
-            (p) => `
+          ${pages
+            .map(
+              (p) => `
             <button type="button" class="page-step-pill ${p.id === activeId ? 'active' : ''}" data-step-page="${p.id}">
               ${p.label}
             </button>
           `
-          ).join('')}
+            )
+            .join('')}
         </div>
 
         <button type="button" class="page-stepper-btn" ${next ? `data-step-page="${next.id}"` : 'data-step-page="beranda"'}>
-          ${next ? `${next.short} →` : 'Kembali ke Beranda →'}
+          ${next ? `${next.short} →` : `${t('page.backHome')} →`}
         </button>
       </div>
     `;
@@ -440,8 +502,16 @@
     });
   }
 
+  function updateDocumentTitle(validPageId) {
+    const pageShort = t(`page.${validPageId}.short`);
+    document.title =
+      validPageId === 'beranda' || !pageShort
+        ? t('doc.homeTitle')
+        : `${pageShort} — Aryalayl (ارياليل)`;
+  }
+
   function navigateToPage(pageId, updateHash = true) {
-    const valid = PAGE_META.some((p) => p.id === pageId) ? pageId : 'beranda';
+    const valid = PAGE_IDS.includes(pageId) ? pageId : 'beranda';
     currentPageId = valid;
 
     document.querySelectorAll('.app-page').forEach((sec) => {
@@ -460,12 +530,7 @@
       item.classList.toggle('active', item.dataset.section === valid);
     });
 
-    const activeSection = document.querySelector(`.app-page[data-page="${valid}"]`);
-    const pageTitle = activeSection?.dataset?.pageTitle;
-    document.title =
-      valid === 'beranda' || !pageTitle
-        ? 'Aryalayl (ارياليل) — Atlas Sejarah, Khazanah Kitab Klasik & Pemahaman Islam'
-        : `${pageTitle} — Aryalayl (ارياليل)`;
+    updateDocumentTitle(valid);
 
     if (updateHash && window.location.hash !== `#${valid}`) {
       if (history.pushState) {
@@ -508,7 +573,6 @@
       });
     }
 
-    // Intercept all internal page navigation links
     document.addEventListener('click', (e) => {
       const link = e.target.closest('a[data-page-link]');
       if (!link) return;
@@ -518,7 +582,7 @@
 
     window.addEventListener('hashchange', () => {
       const target = (window.location.hash || '').replace(/^#/, '').trim();
-      if (PAGE_META.some((p) => p.id === target) && target !== currentPageId) {
+      if (PAGE_IDS.includes(target) && target !== currentPageId) {
         navigateToPage(target, false);
       }
     });
@@ -530,8 +594,17 @@
       }
     });
 
-    // Activate initial page from URL (?page=... or #...)
     navigateToPage(resolveInitialPage(), false);
+  }
+
+  function rerenderAll() {
+    renderHeroQuote();
+    renderTimeline(activeTimelineFilter);
+    renderKitabShowcase();
+    renderPemahamanAll();
+    renderQuotes(activeQuotesFilter);
+    renderPageStepper(currentPageId);
+    updateDocumentTitle(currentPageId);
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -548,6 +621,7 @@
 
   window.AryalaylApp = {
     refreshKitabIndicators: renderKitabShowcase,
+    rerenderAll,
     navigateToPage
   };
 })();

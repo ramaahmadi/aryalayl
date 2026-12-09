@@ -26,8 +26,8 @@
   />
   <link rel="icon" type="image/svg+xml" href="assets/images/aryalayl-logo.svg" />
   <link rel="stylesheet" href="css/styles.css?v=12" />
-  <link rel="stylesheet" href="css/devices-theme.css?v=16" />
-  <link rel="stylesheet" href="css/playbooks-reader.css?v=17" />
+  <link rel="stylesheet" href="css/devices-theme.css?v=18" />
+  <link rel="stylesheet" href="css/playbooks-reader.css?v=18" />
 </head>
 <body id="aryalayl-app-root">
   <!-- ======================== HEADER ======================== -->
@@ -42,20 +42,29 @@
             <span class="brand-name">Aryalayl</span>
             <span class="brand-arabic arabic">ارياليل</span>
           </span>
-          <span class="brand-tagline">Sejarah · Kitab · Pemahaman Islam</span>
+          <span class="brand-tagline" data-i18n="brand.tagline">Sejarah · Kitab · Pemahaman Islam</span>
         </span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Navigasi Halaman Utama">
-        <a href="#beranda" class="nav-link active" data-page-link="beranda">Beranda</a>
-        <a href="#peta-sejarah" class="nav-link" data-page-link="peta-sejarah">Peta Perjalanan</a>
-        <a href="#lini-masa" class="nav-link" data-page-link="lini-masa">Sejarah</a>
-        <a href="#perpustakaan-kitab" class="nav-link" data-page-link="perpustakaan-kitab">Perpustakaan Kitab</a>
-        <a href="#pemahaman-islam" class="nav-link" data-page-link="pemahaman-islam">Pemahaman Islam</a>
-        <a href="#studio-kutipan" class="nav-link" data-page-link="studio-kutipan">Quotes &amp; IG</a>
+        <a href="#beranda" class="nav-link active" data-page-link="beranda" data-i18n="nav.home">Beranda</a>
+        <a href="#peta-sejarah" class="nav-link" data-page-link="peta-sejarah" data-i18n="nav.map">Peta Perjalanan</a>
+        <a href="#lini-masa" class="nav-link" data-page-link="lini-masa" data-i18n="nav.timeline">Sejarah</a>
+        <a href="#perpustakaan-kitab" class="nav-link" data-page-link="perpustakaan-kitab" data-i18n="nav.library">Perpustakaan Kitab</a>
+        <a href="#pemahaman-islam" class="nav-link" data-page-link="pemahaman-islam" data-i18n="nav.pemahaman">Pemahaman Islam</a>
+        <a href="#studio-kutipan" class="nav-link" data-page-link="studio-kutipan" data-i18n="nav.quotes">Quotes &amp; IG</a>
       </nav>
 
       <div class="header-actions">
+        <div class="site-lang-wrap">
+          <label for="siteLangSelect" class="sr-only" data-i18n="header.langLabel">Bahasa Website</label>
+          <select id="siteLangSelect" class="site-lang-select" aria-label="Pilih Bahasa Website">
+            <option value="id">🇮🇩 ID</option>
+            <option value="ar">🇸🇦 العربية</option>
+            <option value="en">🇬🇧 EN</option>
+          </select>
+        </div>
+
         <a
           href="https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA=="
           target="_blank"
@@ -88,7 +97,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
           </svg>
-          <span>Donasi</span>
+          <span data-i18n="header.donate">Donasi</span>
         </button>
 
         <button type="button" class="btn btn-primary" id="headerShareStudioBtn">
@@ -99,7 +108,7 @@
             <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
             <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
           </svg>
-          <span>Studio IG</span>
+          <span data-i18n="header.studioIg">Studio IG</span>
         </button>
 
         <button
@@ -135,10 +144,10 @@
           <div>
             <div class="hero-kicker">
               <span class="hero-kicker-line" aria-hidden="true"></span>
-              <span>Khazanah Peradaban &amp; Keilmuan Islam</span>
+              <span data-i18n="hero.kicker">Khazanah Peradaban &amp; Keilmuan Islam</span>
             </div>
 
-            <h1 class="hero-title">
+            <h1 class="hero-title" data-i18n="hero.title">
               Menyusuri Cahaya Sejarah &amp; Kitab di Keheningan Malam
             </h1>
 
@@ -146,12 +155,12 @@
               <img src="assets/images/aryalayl-logo.svg" alt="Lambang Kaligrafi Arab Aryalayl (ارياليل)" class="hero-crest-logo" />
               <div>
                 <span class="arabic">ارياليل</span>
-                <span class="hero-letters-breakdown">Alif · Ra · Ya · Alif · Lam · Ya · Lam</span>
+                <span class="hero-letters-breakdown" data-i18n="hero.letters">Alif · Ra · Ya · Alif · Lam · Ya · Lam</span>
               </div>
             </div>
 
             <div class="hero-ig-strip">
-              <span>Terhubung dengan akun resmi</span>
+              <span data-i18n="hero.igConnected">Terhubung dengan akun resmi</span>
               <a
                 href="https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA=="
                 target="_blank"
@@ -162,11 +171,11 @@
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                   <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
                 </svg>
-                @aryalayl di Instagram ↗
+                <span data-i18n="hero.igLink">@aryalayl di Instagram ↗</span>
               </a>
             </div>
 
-            <p class="hero-lead">
+            <p class="hero-lead" data-i18n-html="hero.leadHtml">
               Aryalayl menghimpun peta perjalanan sejarah Islam lintas benua, pembaca kitab klasik lengkap—dari
               <em>Al-Bidayah wa an-Nihayah</em>, <em>Bada’i az-Zuhur</em>, <em>Fikih Empat Madzhab</em>, hingga
               <em>Sirah Nabawiyah</em>—serta studio kutipan Islami yang selaras dengan nuansa malam <strong>@aryalayl</strong>,
@@ -180,33 +189,33 @@
                   <line x1="8" y1="2" x2="8" y2="18" />
                   <line x1="16" y1="6" x2="16" y2="22" />
                 </svg>
-                Buka Halaman Peta Sejarah
+                <span data-i18n="hero.ctaMap">Buka Halaman Peta Sejarah</span>
               </a>
               <a href="#perpustakaan-kitab" class="btn btn-secondary" data-page-link="perpustakaan-kitab">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
                   <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
                 </svg>
-                Buka Halaman Kitab (25 Jilid)
+                <span data-i18n="hero.ctaLibrary">Buka Halaman Kitab (25 Jilid)</span>
               </a>
             </div>
 
             <div class="hero-metrics">
               <div class="metric-item">
                 <strong>25</strong>
-                <span>Berkas &amp; Jilid Kitab</span>
+                <span data-i18n="hero.m1">Berkas &amp; Jilid Kitab</span>
               </div>
               <div class="metric-item">
-                <strong>4 Rute</strong>
-                <span>Atlas Perjalanan Sejarah</span>
+                <strong data-i18n="hero.m2Val">4 Rute</strong>
+                <span data-i18n="hero.m2">Atlas Perjalanan Sejarah</span>
               </div>
               <div class="metric-item">
-                <strong>4 Madzhab</strong>
-                <span>Perbandingan Fikih</span>
+                <strong data-i18n="hero.m3Val">4 Madzhab</strong>
+                <span data-i18n="hero.m3">Perbandingan Fikih</span>
               </div>
               <div class="metric-item">
-                <strong>6 Halaman</strong>
-                <span>Portal Terstruktur</span>
+                <strong data-i18n="hero.m4Val">6 Halaman</strong>
+                <span data-i18n="hero.m4">Portal Terstruktur</span>
               </div>
             </div>
           </div>
@@ -215,7 +224,7 @@
           <aside class="hero-quote-panel" aria-label="Kutipan Islami Pilihan">
             <div class="quote-panel-top">
               <span class="quote-tag" id="heroQuoteTag">Filosofi Aryalayl</span>
-              <button type="button" class="btn-ghost-light" id="heroQuoteNextBtn">
+              <button type="button" class="btn-ghost-light" id="heroQuoteNextBtn" data-i18n="hero.quoteNext">
                 Kutipan Lain →
               </button>
             </div>
@@ -223,8 +232,8 @@
             <p class="quote-panel-translation" id="heroQuoteText"></p>
             <div class="quote-panel-source" id="heroQuoteSource"></div>
             <div class="quote-panel-footer">
-              <span style="font-size:0.78rem;color:var(--ink-on-dark-muted);">Watermark @aryalayl · 9:16 &amp; 4:5</span>
-              <button type="button" class="btn btn-primary" id="heroQuoteShareBtn">
+              <span style="font-size:0.78rem;color:var(--ink-on-dark-muted);" data-i18n="hero.quoteWatermark">Watermark @aryalayl · 9:16 &amp; 4:5</span>
+              <button type="button" class="btn btn-primary" id="heroQuoteShareBtn" data-i18n="hero.quoteShare">
                 Bagikan ke Instagram
               </button>
             </div>
@@ -237,46 +246,46 @@
         <div class="container">
           <div class="portal-dir-head">
             <div>
-              <div class="section-eyebrow">Jelajahi Bagian Website</div>
-              <h2 class="section-title" style="font-size:clamp(1.7rem,2.6vw,2.35rem);">Direktori Halaman Aryalayl</h2>
-              <p class="section-subtitle">Pilih ruang baca atau topik yang ingin Anda kunjungi secara fokus pada halaman tersendiri.</p>
+              <div class="section-eyebrow" data-i18n="dir.eyebrow">Jelajahi Bagian Website</div>
+              <h2 class="section-title" style="font-size:clamp(1.7rem,2.6vw,2.35rem);" data-i18n="dir.title">Direktori Halaman Aryalayl</h2>
+              <p class="section-subtitle" data-i18n="dir.subtitle">Pilih ruang baca atau topik yang ingin Anda kunjungi secara fokus pada halaman tersendiri.</p>
             </div>
           </div>
 
           <div class="portal-cards-grid">
             <a href="#peta-sejarah" class="portal-card" data-page-link="peta-sejarah">
-              <span class="portal-card-num">Halaman 02 · Atlas Kartografi</span>
-              <h3>Peta Perjalanan Sejarah</h3>
-              <p>Telusuri 4 rute dakwah &amp; peradaban dari Makkah, Madinah, Baghdad, Kairo, Cordoba hingga Nusantara.</p>
-              <span class="portal-card-cta">Buka Halaman →</span>
+              <span class="portal-card-num" data-i18n="dir.c2num">Halaman 02 · Atlas Kartografi</span>
+              <h3 data-i18n="dir.c2title">Peta Perjalanan Sejarah</h3>
+              <p data-i18n="dir.c2desc">Telusuri 4 rute dakwah &amp; peradaban dari Makkah, Madinah, Baghdad, Kairo, Cordoba hingga Nusantara.</p>
+              <span class="portal-card-cta" data-i18n="dir.openPage">Buka Halaman →</span>
             </a>
 
             <a href="#lini-masa" class="portal-card" data-page-link="lini-masa">
-              <span class="portal-card-num">Halaman 03 · Kronologi</span>
-              <h3>Lini Masa Sejarah Islam</h3>
-              <p>Filter era Kenabian, Khulafaur Rasyidin, Umayyah–Abbasiyah, Mamluk, Utsmani &amp; Nusantara.</p>
-              <span class="portal-card-cta">Buka Halaman →</span>
+              <span class="portal-card-num" data-i18n="dir.c3num">Halaman 03 · Kronologi</span>
+              <h3 data-i18n="dir.c3title">Lini Masa Sejarah Islam</h3>
+              <p data-i18n="dir.c3desc">Filter era Kenabian, Khulafaur Rasyidin, Umayyah–Abbasiyah, Mamluk, Utsmani &amp; Nusantara.</p>
+              <span class="portal-card-cta" data-i18n="dir.openPage">Buka Halaman →</span>
             </a>
 
             <a href="#perpustakaan-kitab" class="portal-card" data-page-link="perpustakaan-kitab">
-              <span class="portal-card-num">Halaman 04 · 25 Jilid E-Book</span>
-              <h3>Perpustakaan Kitab Klasik</h3>
-              <p>Baca 4 kitab monumental (421–665+ halaman per kitab) dalam bahasa Arab, Indonesia &amp; Inggris.</p>
-              <span class="portal-card-cta">Buka Halaman →</span>
+              <span class="portal-card-num" data-i18n="dir.c4num">Halaman 04 · 25 Jilid E-Book</span>
+              <h3 data-i18n="dir.c4title">Perpustakaan Kitab Klasik</h3>
+              <p data-i18n="dir.c4desc">Baca 4 kitab monumental (421–665+ halaman per kitab) dalam bahasa Arab, Indonesia &amp; Inggris.</p>
+              <span class="portal-card-cta" data-i18n="dir.openPage">Buka Halaman →</span>
             </a>
 
             <a href="#pemahaman-islam" class="portal-card" data-page-link="pemahaman-islam">
-              <span class="portal-card-num">Halaman 05 · Disiplin Ilmu</span>
-              <h3>Pemahaman &amp; 4 Madzhab</h3>
-              <p>Pelajari Aqidah, Ulumul Qur’an–Hadits, Tasawuf serta matriks perbandingan fikih empat madzhab.</p>
-              <span class="portal-card-cta">Buka Halaman →</span>
+              <span class="portal-card-num" data-i18n="dir.c5num">Halaman 05 · Disiplin Ilmu</span>
+              <h3 data-i18n="dir.c5title">Pemahaman &amp; 4 Madzhab</h3>
+              <p data-i18n="dir.c5desc">Pelajari Aqidah, Ulumul Qur’an–Hadits, Tasawuf serta matriks perbandingan fikih empat madzhab.</p>
+              <span class="portal-card-cta" data-i18n="dir.openPage">Buka Halaman →</span>
             </a>
 
             <a href="#studio-kutipan" class="portal-card" data-page-link="studio-kutipan">
-              <span class="portal-card-num">Halaman 06 · @aryalayl</span>
-              <h3>Quotes &amp; Studio Instagram</h3>
-              <p>Galeri kutipan Islami pilihan &amp; generator kartu 1080p untuk Story, Feed, dan media sosial.</p>
-              <span class="portal-card-cta">Buka Halaman →</span>
+              <span class="portal-card-num" data-i18n="dir.c6num">Halaman 06 · @aryalayl</span>
+              <h3 data-i18n="dir.c6title">Quotes &amp; Studio Instagram</h3>
+              <p data-i18n="dir.c6desc">Galeri kutipan Islami pilihan &amp; generator kartu 1080p untuk Story, Feed, dan media sosial.</p>
+              <span class="portal-card-cta" data-i18n="dir.openPage">Buka Halaman →</span>
             </a>
           </div>
 
@@ -285,9 +294,9 @@
             <div class="support-banner-left">
               <img src="assets/images/aryalayl-logo.svg" alt="Logo Aryalayl (ارياليل)" class="support-logo-emblem" />
               <div>
-                <span class="section-eyebrow" style="margin-bottom:0.35rem;">Wakaf &amp; Dukungan Komunitas</span>
-                <h3>Dukung Keberlanjutan Aryalayl (ارياليل)</h3>
-                <p>
+                <span class="section-eyebrow" style="margin-bottom:0.35rem;" data-i18n="support.eyebrow">Wakaf &amp; Dukungan Komunitas</span>
+                <h3 data-i18n="support.title">Dukung Keberlanjutan Aryalayl (ارياليل)</h3>
+                <p data-i18n-html="support.descHtml">
                   Seluruh kitab klasik (25 jilid), peta sejarah, dan studio kutipan ini disediakan gratis tanpa iklan.
                   Donasi dukungan dapat dikirim melalui <strong>WhatsApp 08999700096</strong> atau <strong>DM Instagram @aryalayl</strong>.
                 </p>
@@ -295,11 +304,11 @@
             </div>
             <div class="support-banner-actions">
               <div class="support-quick-pills">
-                <button type="button" class="filter-chip" data-open-donate="25000">Rp 25rb</button>
-                <button type="button" class="filter-chip" data-open-donate="50000">Rp 50rb</button>
-                <button type="button" class="filter-chip" data-open-donate="100000">Rp 100rb</button>
+                <button type="button" class="filter-chip" data-open-donate="25000" data-i18n="support.p25">Rp 25rb</button>
+                <button type="button" class="filter-chip" data-open-donate="50000" data-i18n="support.p50">Rp 50rb</button>
+                <button type="button" class="filter-chip" data-open-donate="100000" data-i18n="support.p100">Rp 100rb</button>
               </div>
-              <button type="button" class="btn btn-primary" data-open-donate>
+              <button type="button" class="btn btn-primary" data-open-donate data-i18n="support.cta">
                 ♥ Donasi &amp; Support Web
               </button>
             </div>
@@ -312,15 +321,15 @@
     <section class="section section-dark app-page app-subpage" id="peta-sejarah" data-page="peta-sejarah" data-page-title="Peta Perjalanan Sejarah">
       <div class="container">
         <div class="page-breadcrumb">
-          <a href="#beranda" data-page-link="beranda">Beranda</a>
+          <a href="#beranda" data-page-link="beranda" data-i18n="nav.home">Beranda</a>
           <span aria-hidden="true">/</span>
-          <span>Halaman 2 · Peta Perjalanan Sejarah</span>
+          <span data-i18n="map.bc">Halaman 2 · Peta Perjalanan Sejarah</span>
         </div>
         <div class="section-header reveal">
           <div>
-            <div class="section-eyebrow">Atlas Kartografi Interaktif</div>
-            <h2 class="section-title">Peta Perjalanan Sejarah Islam</h2>
-            <p class="section-subtitle">
+            <div class="section-eyebrow" data-i18n="map.eyebrow">Atlas Kartografi Interaktif</div>
+            <h2 class="section-title" data-i18n="map.title">Peta Perjalanan Sejarah Islam</h2>
+            <p class="section-subtitle" data-i18n="map.subtitle">
               Ikuti lintasan dakwah dari Makkah dan Madinah menuju Damaskus, Baghdad, Kairo, Cordoba, Samarkand,
               hingga Samudra Pasai dan Demak. Klik setiap kota atau putar narasi kronologisnya.
             </p>
@@ -361,7 +370,7 @@
 
             <div class="map-legend">
               <div class="map-step-strip" id="mapStepStrip"></div>
-              <span>Klik kota atau gunakan panah untuk membuka kronik</span>
+              <span data-i18n="map.legendHint">Klik kota atau gunakan panah untuk membuka kronik</span>
             </div>
           </div>
 
@@ -374,25 +383,25 @@
     <section class="section app-page app-subpage" id="lini-masa" data-page="lini-masa" data-page-title="Lini Masa Sejarah Islam">
       <div class="container">
         <div class="page-breadcrumb">
-          <a href="#beranda" data-page-link="beranda">Beranda</a>
+          <a href="#beranda" data-page-link="beranda" data-i18n="nav.home">Beranda</a>
           <span aria-hidden="true">/</span>
-          <span>Halaman 3 · Lini Masa Sejarah Islam</span>
+          <span data-i18n="tl.bc">Halaman 3 · Lini Masa Sejarah Islam</span>
         </div>
         <div class="section-header reveal">
           <div>
-            <div class="section-eyebrow">Kronologi Peradaban</div>
-            <h2 class="section-title">Lini Masa Sejarah Islam</h2>
-            <p class="section-subtitle">
+            <div class="section-eyebrow" data-i18n="tl.eyebrow">Kronologi Peradaban</div>
+            <h2 class="section-title" data-i18n="tl.title">Lini Masa Sejarah Islam</h2>
+            <p class="section-subtitle" data-i18n="tl.subtitle">
               Rangkaian era besar yang membentuk wajah dunia Islam—terhubung langsung ke jilid rujukan dalam
-              <em>Al-Bidayah wa an-Nihayah</em>, <em>Bada’i az-Zuhur</em>, dan <em>Sirah Nabawiyah</em>.
+              Al-Bidayah wa an-Nihayah, Bada’i az-Zuhur, dan Sirah Nabawiyah.
             </p>
           </div>
 
           <div class="era-filter-bar" role="group" aria-label="Filter Era Sejarah">
-            <button type="button" class="filter-chip active" data-era-filter="semua">Semua Era</button>
-            <button type="button" class="filter-chip" data-era-filter="awal">Kenabian &amp; Khulafa</button>
-            <button type="button" class="filter-chip" data-era-filter="klasik">Umayyah &amp; Abbasiyah</button>
-            <button type="button" class="filter-chip" data-era-filter="pertengahan">Mamluk, Utsmani &amp; Nusantara</button>
+            <button type="button" class="filter-chip active" data-era-filter="semua" data-i18n="tl.fAll">Semua Era</button>
+            <button type="button" class="filter-chip" data-era-filter="awal" data-i18n="tl.fAwal">Kenabian &amp; Khulafa</button>
+            <button type="button" class="filter-chip" data-era-filter="klasik" data-i18n="tl.fKlasik">Umayyah &amp; Abbasiyah</button>
+            <button type="button" class="filter-chip" data-era-filter="pertengahan" data-i18n="tl.fPertengahan">Mamluk, Utsmani &amp; Nusantara</button>
           </div>
         </div>
 
@@ -404,15 +413,15 @@
     <section class="section section-sand app-page app-subpage" id="perpustakaan-kitab" data-page="perpustakaan-kitab" data-page-title="Perpustakaan Kitab">
       <div class="container">
         <div class="page-breadcrumb">
-          <a href="#beranda" data-page-link="beranda">Beranda</a>
+          <a href="#beranda" data-page-link="beranda" data-i18n="nav.home">Beranda</a>
           <span aria-hidden="true">/</span>
-          <span>Halaman 4 · Perpustakaan Kitab Klasik</span>
+          <span data-i18n="lib.bc">Halaman 4 · Perpustakaan Kitab Klasik</span>
         </div>
         <div class="section-header reveal">
           <div>
-            <div class="section-eyebrow">Perpustakaan Digital Terkurasi</div>
-            <h2 class="section-title">Khazanah Empat Kitab Monumental</h2>
-            <p class="section-subtitle">
+            <div class="section-eyebrow" data-i18n="lib.eyebrow">Perpustakaan Digital Terkurasi</div>
+            <h2 class="section-title" data-i18n="lib.title">Khazanah Empat Kitab Monumental</h2>
+            <p class="section-subtitle" data-i18n-html="lib.subtitleHtml">
               Seluruh 25 jilid &amp; berkas <code>_djvu.html</code> terindeks rapi: 11 Jilid Al-Bidayah wa an-Nihayah,
               7 berkas Bada’i az-Zuhur, 6 Jilid Fikih Empat Madzhab, dan Sirah Nabawiyah lengkap.
             </p>
@@ -421,8 +430,8 @@
 
         <div class="library-banner reveal">
           <div>
-            <h3>Membaca Buku Digital 3 Bahasa (Arab · Indonesia · English)</h3>
-            <p>
+            <h3 data-i18n="lib.bannerTitle">Membaca Buku Digital 3 Bahasa (Arab · Indonesia · English)</h3>
+            <p data-i18n-html="lib.bannerDescHtml">
               Nikmati pengalaman membaca seluruh 25 jilid kitab layaknya <strong>Google Play Books</strong>—dengan
               bentangan 2 halaman buku, pilihan tema kertas (<em>Putih, Sepia, Malam</em>), pengatur tipografi
               <strong>Aa</strong>, <strong>Audiobook</strong> dengan <strong>pilihan suara &amp; tombol pause</strong>, pita penanda halaman, mode <strong>Layar Penuh</strong>, serta pilihan <strong>3 Bahasa</strong>
@@ -435,9 +444,9 @@
                   <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
                   <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
                 </svg>
-                Buka Pembaca E-Book &amp; Audiobook
+                <span data-i18n="lib.openBtn">Buka Pembaca E-Book &amp; Audiobook</span>
               </button>
-              <span class="sync-badge">25 Jilid · 🎧 Audiobook · العربية · Indonesia · English</span>
+              <span class="sync-badge" data-i18n="lib.badge">25 Jilid · 🎧 Audiobook · العربية · Indonesia · English</span>
             </div>
           </div>
 
@@ -457,15 +466,15 @@
     <section class="section app-page app-subpage" id="pemahaman-islam" data-page="pemahaman-islam" data-page-title="Pemahaman Islam & 4 Madzhab">
       <div class="container">
         <div class="page-breadcrumb">
-          <a href="#beranda" data-page-link="beranda">Beranda</a>
+          <a href="#beranda" data-page-link="beranda" data-i18n="nav.home">Beranda</a>
           <span aria-hidden="true">/</span>
-          <span>Halaman 5 · Pemahaman Islam &amp; 4 Madzhab</span>
+          <span data-i18n="pem.bc">Halaman 5 · Pemahaman Islam &amp; 4 Madzhab</span>
         </div>
         <div class="section-header reveal">
           <div>
-            <div class="section-eyebrow">Khazanah Disiplin Ilmu</div>
-            <h2 class="section-title">Berbagai Pemahaman Tentang Islam</h2>
-            <p class="section-subtitle">
+            <div class="section-eyebrow" data-i18n="pem.eyebrow">Khazanah Disiplin Ilmu</div>
+            <h2 class="section-title" data-i18n="pem.title">Berbagai Pemahaman Tentang Islam</h2>
+            <p class="section-subtitle" data-i18n="pem.subtitle">
               Memahami Islam secara utuh dan seimbang: dari keteguhan Aqidah, kedalaman Ulumul Qur’an dan Hadits,
               keluasan Fikih Empat Madzhab, kelembutan Tazkiyatun Nafs, hingga warisan Sains Peradaban.
             </p>
@@ -481,8 +490,8 @@
         <div class="madzhab-box reveal">
           <div class="madzhab-head">
             <div>
-              <div class="section-eyebrow">Komparasi Interaktif · Rujukan Syaikh Abdurrahman Al-Juzairi</div>
-              <h3>Matriks Perbandingan Fikih Empat Madzhab</h3>
+              <div class="section-eyebrow" data-i18n="pem.mEyebrow">Komparasi Interaktif · Rujukan Syaikh Abdurrahman Al-Juzairi</div>
+              <h3 data-i18n="pem.mTitle">Matriks Perbandingan Fikih Empat Madzhab</h3>
               <p style="font-size:0.86rem;color:var(--ink-muted);margin-top:0.25rem;" id="madzhabRefLabel"></p>
             </div>
             <div class="madzhab-topic-pills" id="madzhabTopicPills"></div>
@@ -497,15 +506,15 @@
     <section class="section section-dark app-page app-subpage" id="studio-kutipan" data-page="studio-kutipan" data-page-title="Quotes & Studio Instagram">
       <div class="container">
         <div class="page-breadcrumb">
-          <a href="#beranda" data-page-link="beranda">Beranda</a>
+          <a href="#beranda" data-page-link="beranda" data-i18n="nav.home">Beranda</a>
           <span aria-hidden="true">/</span>
-          <span>Halaman 6 · Studio Quotes &amp; Instagram @aryalayl</span>
+          <span data-i18n="qt.bc">Halaman 6 · Studio Quotes &amp; Instagram @aryalayl</span>
         </div>
         <div class="section-header reveal">
           <div>
-            <div class="section-eyebrow">Studio Kutipan &amp; Media Sosial</div>
-            <h2 class="section-title">Quotes Islami Siap Bagikan ke Instagram</h2>
-            <p class="section-subtitle">
+            <div class="section-eyebrow" data-i18n="qt.eyebrow">Studio Kutipan &amp; Media Sosial</div>
+            <h2 class="section-title" data-i18n="qt.title">Quotes Islami Siap Bagikan ke Instagram</h2>
+            <p class="section-subtitle" data-i18n-html="qt.subtitleHtml">
               Setiap komponen Aryalayl—Sejarah, Peta Perjalanan, Kitab Klasik, Fikih 4 Madzhab, dan Sirah—hadir
               bersama kutipan Islami yang dapat langsung diubah menjadi kartu Instagram Story (9:16), Feed (4:5),
               atau Square (1:1) beresolusi tinggi dengan identitas <strong>@aryalayl</strong>.
@@ -522,11 +531,11 @@
             <div class="ig-official-info">
               <strong>
                 @aryalayl
-                <span style="font-size:0.74rem;font-weight:600;color:var(--gold-300);padding:0.15rem 0.55rem;border-radius:999px;background:rgba(229,201,143,0.14);">
+                <span style="font-size:0.74rem;font-weight:600;color:var(--gold-300);padding:0.15rem 0.55rem;border-radius:999px;background:rgba(229,201,143,0.14);" data-i18n="qt.igBadge">
                   Akun Instagram Resmi
                 </span>
               </strong>
-              <p>
+              <p data-i18n-html="qt.igDescHtml">
                 Ikuti akun resmi Instagram <strong>@aryalayl</strong> untuk kajian visual sejarah Islam, kutipan kitab klasik,
                 dan bagikan ulang kartu kutipan Anda dengan menandai <strong>@aryalayl</strong>.
               </p>
@@ -545,9 +554,9 @@
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
               </svg>
-              Ikuti @aryalayl di Instagram
+              <span data-i18n="qt.followBtn">Ikuti @aryalayl di Instagram</span>
             </a>
-            <button type="button" class="btn btn-secondary" id="openQuoteStudioCta">
+            <button type="button" class="btn btn-secondary" id="openQuoteStudioCta" data-i18n="qt.createBtn">
               Buat Kartu Quote 1080p
             </button>
           </div>
@@ -555,12 +564,12 @@
 
         <div class="quotes-filter-row reveal">
           <div class="journey-tabs" role="group" aria-label="Filter Kategori Kutipan">
-            <button type="button" class="journey-tab active" data-quote-filter="semua">Semua Komponen</button>
-            <button type="button" class="journey-tab" data-quote-filter="sirah">Sirah Nabawiyah</button>
-            <button type="button" class="journey-tab" data-quote-filter="kitab">Kitab Klasik</button>
-            <button type="button" class="journey-tab" data-quote-filter="fikih">Fikih 4 Madzhab</button>
-            <button type="button" class="journey-tab" data-quote-filter="sejarah">Peta Sejarah</button>
-            <button type="button" class="journey-tab" data-quote-filter="pemahaman">Pemahaman Islam</button>
+            <button type="button" class="journey-tab active" data-quote-filter="semua" data-i18n="qt.fAll">Semua Komponen</button>
+            <button type="button" class="journey-tab" data-quote-filter="sirah" data-i18n="qt.fSirah">Sirah Nabawiyah</button>
+            <button type="button" class="journey-tab" data-quote-filter="kitab" data-i18n="qt.fKitab">Kitab Klasik</button>
+            <button type="button" class="journey-tab" data-quote-filter="fikih" data-i18n="qt.fFikih">Fikih 4 Madzhab</button>
+            <button type="button" class="journey-tab" data-quote-filter="sejarah" data-i18n="qt.fSejarah">Peta Sejarah</button>
+            <button type="button" class="journey-tab" data-quote-filter="pemahaman" data-i18n="qt.fPemahaman">Pemahaman Islam</button>
           </div>
         </div>
 
@@ -573,8 +582,8 @@
             alt="Pelataran perpustakaan klasik Islam Aryalayl bermandikan cahaya lentera malam"
           />
           <div class="courtyard-interlude-content">
-            <h3>Sebarkan Ilmu dengan Estetika yang Bermartabat</h3>
-            <p>
+            <h3 data-i18n="qt.interludeTitle">Sebarkan Ilmu dengan Estetika yang Bermartabat</h3>
+            <p data-i18n-html="qt.interludeDescHtml">
               Seluruh kartu kutipan Aryalayl hadir dalam tema Layl Indigo, Manuskrip Kuno, Zamrud Cordoba, dan
               Senja Hijaz—siap diunduh sebagai PNG 1080p, dilengkapi caption &amp; tag <strong>@aryalayl</strong>,
               atau dibagikan langsung ke WhatsApp, X, Telegram, Facebook, dan Threads.
@@ -584,6 +593,7 @@
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-primary"
+              data-i18n="qt.visitIg"
             >
               Kunjungi Instagram @aryalayl ↗
             </a>
@@ -610,10 +620,10 @@
                 <span class="brand-name">Aryalayl</span>
                 <span class="brand-arabic arabic">ارياليل</span>
               </span>
-              <span class="brand-tagline">Alif · Ra · Ya · Alif · Lam · Ya · Lam</span>
+              <span class="brand-tagline" data-i18n="hero.letters">Alif · Ra · Ya · Alif · Lam · Ya · Lam</span>
             </span>
           </div>
-          <p style="font-size:0.88rem;line-height:1.7;max-width:34ch;margin-bottom:1rem;">
+          <p style="font-size:0.88rem;line-height:1.7;max-width:34ch;margin-bottom:1rem;" data-i18n="ft.desc">
             Ruang belajar modern yang mempertemukan keindahan tradisi manuskrip Islam, peta perjalanan sejarah
             peradaban, dan khazanah kitab para ulama muktabar.
           </p>
@@ -633,39 +643,39 @@
         </div>
 
         <div class="footer-col">
-          <h4>Halaman Website</h4>
+          <h4 data-i18n="ft.colPages">Halaman Website</h4>
           <ul class="footer-links">
-            <li><a href="#beranda" data-page-link="beranda">Beranda Utama</a></li>
-            <li><a href="#peta-sejarah" data-page-link="peta-sejarah">Atlas Peta Perjalanan</a></li>
-            <li><a href="#lini-masa" data-page-link="lini-masa">Lini Masa Sejarah Islam</a></li>
-            <li><a href="#pemahaman-islam" data-page-link="pemahaman-islam">Pemahaman &amp; 4 Madzhab</a></li>
-            <li><a href="#studio-kutipan" data-page-link="studio-kutipan">Studio Quotes Instagram</a></li>
+            <li><a href="#beranda" data-page-link="beranda" data-i18n="ft.p1">Beranda Utama</a></li>
+            <li><a href="#peta-sejarah" data-page-link="peta-sejarah" data-i18n="ft.p2">Atlas Peta Perjalanan</a></li>
+            <li><a href="#lini-masa" data-page-link="lini-masa" data-i18n="ft.p3">Lini Masa Sejarah Islam</a></li>
+            <li><a href="#pemahaman-islam" data-page-link="pemahaman-islam" data-i18n="ft.p4">Pemahaman &amp; 4 Madzhab</a></li>
+            <li><a href="#studio-kutipan" data-page-link="studio-kutipan" data-i18n="ft.p5">Studio Quotes Instagram</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Koleksi Kitab (25 Berkas)</h4>
+          <h4 data-i18n="ft.colKitab">Koleksi Kitab (25 Berkas)</h4>
           <ul class="footer-links">
-            <li><a href="#perpustakaan-kitab" data-page-link="perpustakaan-kitab">Al-Bidayah wa an-Nihayah (11 Jilid)</a></li>
-            <li><a href="#perpustakaan-kitab" data-page-link="perpustakaan-kitab">Bada’i az-Zuhur (7 Berkas)</a></li>
-            <li><a href="#perpustakaan-kitab" data-page-link="perpustakaan-kitab">Fikih Empat Madzhab (6 Jilid)</a></li>
-            <li><a href="#perpustakaan-kitab" data-page-link="perpustakaan-kitab">Sirah Nabawiyah Lengkap</a></li>
+            <li><a href="#perpustakaan-kitab" data-page-link="perpustakaan-kitab" data-i18n="ft.k1">Al-Bidayah wa an-Nihayah (11 Jilid)</a></li>
+            <li><a href="#perpustakaan-kitab" data-page-link="perpustakaan-kitab" data-i18n="ft.k2">Bada’i az-Zuhur (7 Berkas)</a></li>
+            <li><a href="#perpustakaan-kitab" data-page-link="perpustakaan-kitab" data-i18n="ft.k3">Fikih Empat Madzhab (6 Jilid)</a></li>
+            <li><a href="#perpustakaan-kitab" data-page-link="perpustakaan-kitab" data-i18n="ft.k4">Sirah Nabawiyah Lengkap</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Tampilan &amp; Perangkat</h4>
+          <h4 data-i18n="ft.colTheme">Tampilan &amp; Perangkat</h4>
           <p class="arabic" style="font-size:1.3rem;color:var(--gold-300);margin-bottom:0.45rem;">
             وَقُل رَّبِّ زِدْنِي عِلْمًا
           </p>
-          <p style="font-size:0.82rem;font-style:italic;margin-bottom:1rem;">
+          <p style="font-size:0.82rem;font-style:italic;margin-bottom:1rem;" data-i18n="ft.ayah">
             “Dan katakanlah: Ya Tuhanku, tambahkanlah kepadaku ilmu pengetahuan.” (QS. Thaha: 114)
           </p>
           <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
             <button type="button" class="btn-ghost-light" data-toggle-theme>
-              <span class="theme-btn-label">Tema: Malam @aryalayl</span>
+              <span class="theme-btn-label" data-i18n="ft.themeNight">Tema: Malam @aryalayl</span>
             </button>
-            <button type="button" class="btn-ghost-gold" data-open-donate>
+            <button type="button" class="btn-ghost-gold" data-open-donate data-i18n="ft.donateBtn">
               ♥ Dukung &amp; Donasi
             </button>
           </div>
@@ -673,8 +683,8 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Aryalayl (ارياليل · @aryalayl). Khazanah Sejarah, Kitab &amp; Pemahaman Islam.</span>
-        <span>Adaptif untuk Mobile, Tablet, Laptop &amp; Desktop.</span>
+        <span data-i18n="ft.copy">© 2026 Aryalayl (ارياليل · @aryalayl). Khazanah Sejarah, Kitab &amp; Pemahaman Islam.</span>
+        <span data-i18n="ft.devices">Adaptif untuk Mobile, Tablet, Laptop &amp; Desktop.</span>
       </div>
     </div>
   </footer>
@@ -685,20 +695,20 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
       </svg>
-      <span>Beranda</span>
+      <span data-i18n="mobile.home">Beranda</span>
     </a>
     <a href="#peta-sejarah" class="mobile-bottom-item" data-section="peta-sejarah" data-page-link="peta-sejarah">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
       </svg>
-      <span>Peta</span>
+      <span data-i18n="mobile.map">Peta</span>
     </a>
     <a href="#perpustakaan-kitab" class="mobile-bottom-item" data-section="perpustakaan-kitab" data-page-link="perpustakaan-kitab">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
       </svg>
-      <span>Kitab</span>
+      <span data-i18n="mobile.kitab">Kitab</span>
     </a>
     <a href="#pemahaman-islam" class="mobile-bottom-item" data-section="pemahaman-islam" data-page-link="pemahaman-islam">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -706,14 +716,14 @@
         <line x1="12" y1="8" x2="12" y2="12" />
         <line x1="12" y1="16" x2="12.01" y2="16" />
       </svg>
-      <span>Ilmu</span>
+      <span data-i18n="mobile.ilmu">Ilmu</span>
     </a>
     <a href="#studio-kutipan" class="mobile-bottom-item" data-section="studio-kutipan" data-page-link="studio-kutipan">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
         <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
       </svg>
-      <span>Quotes IG</span>
+      <span data-i18n="mobile.quotes">Quotes IG</span>
     </a>
   </nav>
 
@@ -744,7 +754,7 @@
           </svg>
         </button>
         <div class="gpb-book-heading">
-          <h3 id="readerModalTitle">Pembaca E-Book Aryalayl</h3>
+          <h3 id="readerModalTitle" data-i18n="rd.title">Pembaca E-Book Aryalayl</h3>
           <span id="readerModalSubtitle"></span>
         </div>
       </div>
@@ -762,9 +772,9 @@
         </div>
 
         <div class="gpb-segmented" role="group" aria-label="Mode Terjemahan">
-          <button type="button" class="gpb-seg-btn active" data-gpb-gran="paragraph">Paragraf</button>
-          <button type="button" class="gpb-seg-btn" data-gpb-gran="sentence">Kalimat</button>
-          <button type="button" class="gpb-seg-btn" data-gpb-gran="word">Per Kata</button>
+          <button type="button" class="gpb-seg-btn active" data-gpb-gran="paragraph" data-i18n="rd.granP">Paragraf</button>
+          <button type="button" class="gpb-seg-btn" data-gpb-gran="sentence" data-i18n="rd.granS">Kalimat</button>
+          <button type="button" class="gpb-seg-btn" data-gpb-gran="word" data-i18n="rd.granW">Per Kata</button>
         </div>
       </div>
 
@@ -815,24 +825,24 @@
     <!-- Audiobook Control Bar (Pilihan Suara, Putar, Pause, Stop) -->
     <div class="gpb-audio-bar open" id="gpbAudioBar" role="region" aria-label="Kontrol Audiobook">
       <div class="gpb-audio-meta">
-        <span class="gpb-audio-title">🎧 Audiobook</span>
+        <span class="gpb-audio-title" data-i18n="rd.audioTitle">🎧 Audiobook</span>
         <span class="gpb-audio-status" id="gpbAudioStatusBadge">Siap dibacakan</span>
       </div>
 
       <div class="gpb-audio-controls">
         <button type="button" class="gpb-audio-btn gpb-audio-btn-primary" id="gpbAudioPlayBtn" title="Putar atau lanjutkan pembacaan audiobook">
-          ▶ <span>Putar</span>
+          ▶ <span data-i18n="rd.audioPlay">Putar</span>
         </button>
         <button type="button" class="gpb-audio-btn gpb-audio-btn-pause" id="gpbAudioPauseBtn" title="Jeda pembacaan audiobook (Pause)" disabled>
-          ⏸ <span>Pause</span>
+          ⏸ <span data-i18n="rd.audioPause">Pause</span>
         </button>
         <button type="button" class="gpb-audio-btn" id="gpbAudioStopBtn" title="Hentikan audiobook" disabled>
-          ⏹ <span>Stop</span>
+          ⏹ <span data-i18n="rd.audioStop">Stop</span>
         </button>
       </div>
 
       <div class="gpb-audio-voice-wrap">
-        <label for="gpbVoiceSelect">Pilihan Suara:</label>
+        <label for="gpbVoiceSelect" data-i18n="rd.voiceLabel">Pilihan Suara:</label>
         <select id="gpbVoiceSelect" class="gpb-voice-select" aria-label="Pilihan Suara Audiobook"></select>
       </div>
     </div>
@@ -841,15 +851,15 @@
     <div class="gpb-zen-floating" id="gpbZenControls" aria-label="Kontrol Mode Fokus">
       <span id="gpbZenPageBadge" style="font-size:0.74rem;font-weight:700;color:var(--gpb-accent);padding:0 0.4rem;">Hal. 1</span>
       <button type="button" class="gpb-zen-pill-btn" id="gpbZenPauseBtn">▶ Putar Audio</button>
-      <button type="button" class="gpb-zen-pill-btn" id="gpbZenExitBtn">Tampilkan Bilah</button>
-      <button type="button" class="gpb-zen-pill-btn" id="gpbZenFsExitBtn">Keluar Layar Penuh</button>
+      <button type="button" class="gpb-zen-pill-btn" id="gpbZenExitBtn" data-i18n="rd.zenShowBars">Tampilkan Bilah</button>
+      <button type="button" class="gpb-zen-pill-btn" id="gpbZenFsExitBtn" data-i18n="rd.zenExitFs">Keluar Layar Penuh</button>
     </div>
 
     <!-- Slide-Over Table of Contents & Volume Drawer -->
     <aside class="gpb-toc-drawer" id="gpbTocDrawer" aria-label="Daftar Isi dan Jilid">
       <div class="gpb-toc-tabs">
-        <button type="button" class="gpb-toc-tab active" data-toc-tab="chapters">Daftar Bab</button>
-        <button type="button" class="gpb-toc-tab" data-toc-tab="volumes">Pilih Jilid</button>
+        <button type="button" class="gpb-toc-tab active" data-toc-tab="chapters" data-i18n="rd.tocChapters">Daftar Bab</button>
+        <button type="button" class="gpb-toc-tab" data-toc-tab="volumes" data-i18n="rd.tocVolumes">Pilih Jilid</button>
       </div>
       <div class="gpb-toc-list" id="gpbTocList"></div>
     </aside>
@@ -857,36 +867,36 @@
     <!-- Google Play Books "Aa" Display Settings Popover -->
     <div class="gpb-popover" id="gpbAaPopover" role="dialog" aria-label="Pengaturan Tampilan Buku">
       <div class="gpb-pop-group">
-        <label>Warna Kertas &amp; Tema</label>
+        <label data-i18n="rd.aaTheme">Warna Kertas &amp; Tema</label>
         <div class="gpb-theme-swatches">
-          <button type="button" class="gpb-swatch swatch-paper" data-gpb-theme="paper">Kertas</button>
-          <button type="button" class="gpb-swatch swatch-sepia active" data-gpb-theme="sepia">Sepia</button>
-          <button type="button" class="gpb-swatch swatch-night" data-gpb-theme="night">Malam</button>
+          <button type="button" class="gpb-swatch swatch-paper" data-gpb-theme="paper" data-i18n="rd.aaPaper">Kertas</button>
+          <button type="button" class="gpb-swatch swatch-sepia active" data-gpb-theme="sepia" data-i18n="rd.aaSepia">Sepia</button>
+          <button type="button" class="gpb-swatch swatch-night" data-gpb-theme="night" data-i18n="rd.aaNight">Malam</button>
         </div>
       </div>
 
       <div class="gpb-pop-group">
-        <label>Jenis Huruf Buku</label>
+        <label data-i18n="rd.aaFont">Jenis Huruf Buku</label>
         <div class="gpb-row-pills">
           <button type="button" class="gpb-row-pill active" data-gpb-font="serif">Literata</button>
-          <button type="button" class="gpb-row-pill" data-gpb-font="classic">Klasik</button>
-          <button type="button" class="gpb-row-pill" data-gpb-font="sans">Modern</button>
+          <button type="button" class="gpb-row-pill" data-gpb-font="classic" data-i18n="rd.aaClassic">Klasik</button>
+          <button type="button" class="gpb-row-pill" data-gpb-font="sans" data-i18n="rd.aaModern">Modern</button>
         </div>
       </div>
 
       <div class="gpb-pop-group">
-        <label>Ukuran Huruf (<span id="gpbFontReadout">17px</span>)</label>
+        <label><span data-i18n="rd.aaSize">Ukuran Huruf</span> (<span id="gpbFontReadout">17px</span>)</label>
         <div class="gpb-row-pills">
-          <button type="button" class="gpb-row-pill" id="readerFontDown">A − Perkecil</button>
-          <button type="button" class="gpb-row-pill" id="readerFontUp">A + Perbesar</button>
+          <button type="button" class="gpb-row-pill" id="readerFontDown" data-i18n="rd.fontDown">A − Perkecil</button>
+          <button type="button" class="gpb-row-pill" id="readerFontUp" data-i18n="rd.fontUp">A + Perbesar</button>
         </div>
       </div>
 
       <div class="gpb-pop-group">
-        <label>Tata Letak Halaman</label>
+        <label data-i18n="rd.aaSpread">Tata Letak Halaman</label>
         <div class="gpb-row-pills">
-          <button type="button" class="gpb-row-pill active" data-gpb-spread="spread">2 Halaman (Buku)</button>
-          <button type="button" class="gpb-row-pill" data-gpb-spread="single">1 Halaman</button>
+          <button type="button" class="gpb-row-pill active" data-gpb-spread="spread" data-i18n="rd.spread2">2 Halaman (Buku)</button>
+          <button type="button" class="gpb-row-pill" data-gpb-spread="single" data-i18n="rd.spread1">1 Halaman</button>
         </div>
       </div>
     </div>
@@ -894,13 +904,14 @@
     <!-- Search Popover -->
     <div class="gpb-popover" id="gpbSearchPopover" role="dialog" aria-label="Cari di dalam buku">
       <div class="gpb-pop-group">
-        <label for="readerSearchInput">Cari Kata dalam Buku</label>
+        <label for="readerSearchInput" data-i18n="rd.searchLbl">Cari Kata dalam Buku</label>
         <input
           type="search"
           id="readerSearchInput"
           class="reader-search-input"
           style="width:100%;"
           placeholder="Ketik kata Arab, Indonesia, atau Inggris..."
+          data-i18n-placeholder="rd.searchPh"
         />
       </div>
     </div>
@@ -937,8 +948,8 @@
     <div class="modal-dialog share-modal-dialog">
       <div class="modal-header">
         <div class="modal-title-wrap">
-          <h3 id="shareStudioTitle">Studio Kutipan &amp; Share Instagram</h3>
-          <span>Aryalayl (ارياليل · @aryalayl) · Export 1080p PNG untuk Story, Feed &amp; Media Sosial</span>
+          <h3 id="shareStudioTitle" data-i18n="sh.title">Studio Kutipan &amp; Share Instagram</h3>
+          <span data-i18n="sh.sub">Aryalayl (ارياليل · @aryalayl) · Export 1080p PNG untuk Story, Feed &amp; Media Sosial</span>
         </div>
         <button type="button" class="modal-close" id="shareCloseBtn" aria-label="Tutup studio share">✕</button>
       </div>
@@ -946,39 +957,39 @@
       <div class="share-studio-body">
         <div class="ig-preview-stage">
           <canvas id="igPreviewCanvas" class="ig-canvas-preview" aria-label="Pratinjau kartu kutipan Instagram"></canvas>
-          <small style="color:var(--ink-on-dark-muted);font-size:0.78rem;">
+          <small style="color:var(--ink-on-dark-muted);font-size:0.78rem;" data-i18n="sh.previewNote">
             Pratinjau langsung beresolusi penuh (1080px) dengan watermark @aryalayl
           </small>
         </div>
 
         <div class="share-controls">
           <div class="control-block">
-            <label>1. Pilih Rasio Instagram</label>
+            <label data-i18n="sh.s1">1. Pilih Rasio Instagram</label>
             <div class="pill-selector" id="igFormatPills"></div>
           </div>
 
           <div class="control-block">
-            <label>2. Pilih Tema Visual Islami</label>
+            <label data-i18n="sh.s2">2. Pilih Tema Visual Islami</label>
             <div class="pill-selector" id="igThemePills"></div>
           </div>
 
           <div class="control-block">
-            <label for="igCaptionBox">3. Caption &amp; Hashtag (@aryalayl)</label>
+            <label for="igCaptionBox" data-i18n="sh.s3">3. Caption &amp; Hashtag (@aryalayl)</label>
             <textarea id="igCaptionBox" class="share-textarea"></textarea>
           </div>
 
           <div class="control-block">
-            <label>4. Aksi Khusus Instagram @aryalayl</label>
+            <label data-i18n="sh.s4">4. Aksi Khusus Instagram @aryalayl</label>
             <div class="ig-primary-actions">
-              <button type="button" class="btn btn-primary" id="igDownloadPngBtn">
+              <button type="button" class="btn btn-primary" id="igDownloadPngBtn" data-i18n="sh.dlPng">
                 Unduh PNG Instagram
               </button>
-              <button type="button" class="btn btn-dark" id="igShareNativeBtn">
+              <button type="button" class="btn btn-dark" id="igShareNativeBtn" data-i18n="sh.shareNative">
                 Bagikan Langsung (IG/HP)
               </button>
             </div>
             <div class="ig-primary-actions" style="margin-top:0.55rem;">
-              <button type="button" class="btn btn-outline" id="igCopyCaptionBtn">
+              <button type="button" class="btn btn-outline" id="igCopyCaptionBtn" data-i18n="sh.copyCap">
                 Salin Caption &amp; Tag
               </button>
               <a
@@ -986,6 +997,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-outline"
+                data-i18n="sh.openIg"
               >
                 Buka @aryalayl ↗
               </a>
@@ -993,14 +1005,14 @@
           </div>
 
           <div class="control-block">
-            <label>5. Bagikan ke Media Sosial Lainnya</label>
+            <label data-i18n="sh.s5">5. Bagikan ke Media Sosial Lainnya</label>
             <div class="social-share-grid">
               <button type="button" class="social-btn" data-social-share="whatsapp">WhatsApp</button>
               <button type="button" class="social-btn" data-social-share="x">X (Twitter)</button>
               <button type="button" class="social-btn" data-social-share="telegram">Telegram</button>
               <button type="button" class="social-btn" data-social-share="facebook">Facebook</button>
               <button type="button" class="social-btn" data-social-share="threads">Threads</button>
-              <button type="button" class="social-btn" data-social-share="copy-link">Salin Tautan</button>
+              <button type="button" class="social-btn" data-social-share="copy-link" data-i18n="sh.copyLink">Salin Tautan</button>
             </div>
           </div>
         </div>
@@ -1015,8 +1027,8 @@
         <div class="donate-header-brand">
           <img src="assets/images/aryalayl-logo.svg" alt="Logo Kaligrafi Arab Aryalayl (ارياليل)" class="donate-modal-logo" />
           <div class="modal-title-wrap">
-            <h3 id="donateModalTitle">Dukung &amp; Wakaf Pengembangan Aryalayl</h3>
-            <span>Jariyah Ilmu · Menjaga 25 Kitab Klasik, Atlas Sejarah &amp; Konten Gratis Tanpa Iklan</span>
+            <h3 id="donateModalTitle" data-i18n="dn.title">Dukung &amp; Wakaf Pengembangan Aryalayl</h3>
+            <span data-i18n="dn.sub">Jariyah Ilmu · Menjaga 25 Kitab Klasik, Atlas Sejarah &amp; Konten Gratis Tanpa Iklan</span>
           </div>
         </div>
         <button type="button" class="modal-close" id="donateCloseBtn" aria-label="Tutup jendela donasi">✕</button>
@@ -1025,22 +1037,22 @@
       <div class="donate-modal-body">
         <div class="donate-form-stage" id="donateFormStage">
           <div class="control-block">
-            <label>1. Pilih Jenis Dukungan</label>
+            <label data-i18n="dn.s1">1. Pilih Jenis Dukungan</label>
             <div class="pill-selector">
-              <button type="button" class="pill-option active" data-donate-freq="once">Sekali (Infaq Ilmu)</button>
-              <button type="button" class="pill-option" data-donate-freq="monthly">Bulanan (Sahabat Ilmu)</button>
+              <button type="button" class="pill-option active" data-donate-freq="once" data-i18n="dn.once">Sekali (Infaq Ilmu)</button>
+              <button type="button" class="pill-option" data-donate-freq="monthly" data-i18n="dn.monthly">Bulanan (Sahabat Ilmu)</button>
             </div>
           </div>
 
           <div class="control-block">
-            <label>2. Pilih Nominal Dukungan</label>
+            <label data-i18n="dn.s2">2. Pilih Nominal Dukungan</label>
             <div class="pill-selector">
               <button type="button" class="pill-option" data-donate-amount="25000">Rp 25.000</button>
               <button type="button" class="pill-option active" data-donate-amount="50000">Rp 50.000</button>
               <button type="button" class="pill-option" data-donate-amount="100000">Rp 100.000</button>
               <button type="button" class="pill-option" data-donate-amount="250000">Rp 250.000</button>
               <button type="button" class="pill-option" data-donate-amount="500000">Rp 500.000</button>
-              <button type="button" class="pill-option" id="donateCustomTrigger">Nominal Lain</button>
+              <button type="button" class="pill-option" id="donateCustomTrigger" data-i18n="dn.otherAmount">Nominal Lain</button>
             </div>
             <div class="donate-custom-row">
               <span class="donate-currency-prefix">Rp</span>
@@ -1050,30 +1062,30 @@
           </div>
 
           <div class="control-block">
-            <label>3. Fokus Alokasi Dukungan</label>
+            <label data-i18n="dn.s3">3. Fokus Alokasi Dukungan</label>
             <div class="pill-selector">
-              <button type="button" class="pill-option active" data-donate-purpose="Operasional Server & Pustaka 25 Kitab">Server &amp; 25 Kitab</button>
-              <button type="button" class="pill-option" data-donate-purpose="Riset Terjemahan 3 Bahasa">Riset &amp; Terjemahan</button>
-              <button type="button" class="pill-option" data-donate-purpose="Ilustrasi & Peta Sejarah">Ilustrasi &amp; Peta</button>
-              <button type="button" class="pill-option" data-donate-purpose="Pengembangan Umum Aryalayl">Pengembangan Umum</button>
+              <button type="button" class="pill-option active" data-donate-purpose="Operasional Server & Pustaka 25 Kitab" data-i18n="dn.p1">Server &amp; 25 Kitab</button>
+              <button type="button" class="pill-option" data-donate-purpose="Riset Terjemahan 3 Bahasa" data-i18n="dn.p2">Riset &amp; Terjemahan</button>
+              <button type="button" class="pill-option" data-donate-purpose="Ilustrasi & Peta Sejarah" data-i18n="dn.p3">Ilustrasi &amp; Peta</button>
+              <button type="button" class="pill-option" data-donate-purpose="Pengembangan Umum Aryalayl" data-i18n="dn.p4">Pengembangan Umum</button>
             </div>
           </div>
 
           <div class="donate-inputs-grid">
             <div class="control-block">
-              <label for="donateNameInput">Nama / Inisial (Opsional)</label>
-              <input type="text" id="donateNameInput" class="reader-search-input" style="width:100%;" placeholder="Contoh: Hamba Allah / Ahmad" />
+              <label for="donateNameInput" data-i18n="dn.nameLbl">Nama / Inisial (Opsional)</label>
+              <input type="text" id="donateNameInput" class="reader-search-input" style="width:100%;" placeholder="Contoh: Hamba Allah / Ahmad" data-i18n-placeholder="dn.namePh" />
             </div>
             <div class="control-block">
-              <label for="donateNoteInput">Doa atau Pesan Dukungan (Opsional)</label>
-              <input type="text" id="donateNoteInput" class="reader-search-input" style="width:100%;" placeholder="Semoga bermanfaat bagi umat..." />
+              <label for="donateNoteInput" data-i18n="dn.noteLbl">Doa atau Pesan Dukungan (Opsional)</label>
+              <input type="text" id="donateNoteInput" class="reader-search-input" style="width:100%;" placeholder="Semoga bermanfaat bagi umat..." data-i18n-placeholder="dn.notePh" />
             </div>
           </div>
 
           <div id="donateChannelsBox"></div>
 
           <div class="donate-submit-row">
-            <button type="button" class="btn btn-primary" id="donateProceedBtn" style="flex:1;">
+            <button type="button" class="btn btn-primary" id="donateProceedBtn" style="flex:1;" data-i18n="dn.proceed">
               Lanjutkan &amp; Buat Konfirmasi Donasi →
             </button>
           </div>
@@ -1082,8 +1094,8 @@
         <div class="donate-confirm-stage" id="donateConfirmStage" style="display:none;">
           <div class="donate-blessing-head">
             <div class="arabic" style="font-size:1.75rem;color:var(--gold-300);">جَزَاكُمُ اللَّهُ خَيْرًا كَثِيرًا</div>
-            <h4>Terima Kasih atas Niat Mulia Anda</h4>
-            <p>Kirim pesan konfirmasi di bawah langsung ke <strong>WhatsApp 08999700096</strong> atau <strong>DM Instagram @aryalayl</strong>, lalu unduh Kartu Apresiasi Sahabat Ilmu Anda.</p>
+            <h4 data-i18n="dn.thanks">Terima Kasih atas Niat Mulia Anda</h4>
+            <p data-i18n-html="dn.confirmDescHtml">Kirim pesan konfirmasi di bawah langsung ke <strong>WhatsApp 08999700096</strong> atau <strong>DM Instagram @aryalayl</strong>, lalu unduh Kartu Apresiasi Sahabat Ilmu Anda.</p>
           </div>
 
           <textarea id="donateConfirmMessage" class="share-textarea" readonly style="min-height:135px;"></textarea>
@@ -1096,23 +1108,24 @@
               rel="noopener noreferrer"
               class="btn btn-primary"
             >
-              Kirim via WhatsApp (08999700096) ↗
+              WhatsApp (08999700096) ↗
             </a>
             <a
               href="https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA=="
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-outline"
+              data-i18n="dn.sendIg"
             >
               Kirim ke DM @aryalayl ↗
             </a>
-            <button type="button" class="btn-ghost-gold" id="donateCopyConfirmBtn">
+            <button type="button" class="btn-ghost-gold" id="donateCopyConfirmBtn" data-i18n="dn.copyMsg">
               Salin Pesan
             </button>
-            <button type="button" class="btn-ghost-gold" id="donateDownloadBadgeBtn">
+            <button type="button" class="btn-ghost-gold" id="donateDownloadBadgeBtn" data-i18n="dn.dlBadge">
               Unduh Kartu Sahabat Ilmu (PNG)
             </button>
-            <button type="button" class="btn btn-outline" id="donateEditBackBtn">
+            <button type="button" class="btn btn-outline" id="donateEditBackBtn" data-i18n="dn.backBtn">
               ← Ubah Nominal
             </button>
           </div>
@@ -1137,12 +1150,14 @@
   <script src="js/books-sirah-encyclopedia.js?v=8"></script>
   <script src="js/data-history.js?v=8"></script>
   <script src="js/data-pemahaman.js?v=8"></script>
-  <script src="js/map-engine.js?v=8"></script>
+  <script src="js/i18n-data.js?v=18"></script>
+  <script src="js/i18n.js?v=18"></script>
+  <script src="js/map-engine.js?v=18"></script>
   <script src="js/ebook-translator.js?v=17"></script>
-  <script src="js/kitab-reader.js?v=17"></script>
-  <script src="js/share-studio.js?v=8"></script>
-  <script src="js/donate-support.js?v=14"></script>
-  <script src="js/device-ux.js?v=16"></script>
-  <script src="js/app.js?v=11"></script>
+  <script src="js/kitab-reader.js?v=18"></script>
+  <script src="js/share-studio.js?v=18"></script>
+  <script src="js/donate-support.js?v=18"></script>
+  <script src="js/device-ux.js?v=18"></script>
+  <script src="js/app.js?v=18"></script>
 </body>
 </html>

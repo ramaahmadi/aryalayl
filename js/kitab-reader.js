@@ -46,7 +46,12 @@
       if (p.bookFont) state.bookFont = p.bookFont;
       if (p.fontSize) state.fontSize = p.fontSize;
       if (p.spreadMode) state.spreadMode = p.spreadMode;
-      if (p.langMode) state.langMode = p.langMode;
+      const siteLang = window.AryalaylI18n?.getLang?.();
+      if (siteLang && p.langMode !== 'all') {
+        state.langMode = siteLang;
+      } else if (p.langMode) {
+        state.langMode = p.langMode;
+      }
     } catch {}
   }
 
@@ -693,6 +698,16 @@
             : `Koleksi Utuh Lengkap (${kitab.volumes.length} Jilid)`
           : pageObj.volLabel;
 
+      const coverLang = state.langMode === 'all' ? 'id' : state.langMode;
+      const locKitab =
+        window.ARYALAYL_DATA_I18N?.getLocalizedKitabList?.(coverLang)?.find((k) => k.id === kitab.id) || kitab;
+      const editionFooter =
+        state.langMode === 'ar'
+          ? 'أرياليل · طبعة الموسوعة الرقمية'
+          : state.langMode === 'en'
+          ? 'Aryalayl · Digital Encyclopedia Edition'
+          : 'Aryalayl · Edisi Ensiklopedia Digital';
+
       return `
         <div class="gpb-page-running-head" ${dirAttr}><span>${escapeHtml(editionNote)}</span><span>@aryalayl</span></div>
         <div class="gpb-page-content">
@@ -703,15 +718,15 @@
                 : '<div class="gpb-cover-ornament">❖</div>'
             }
             <div class="gpb-cover-arabic arabic" style="font-size:1.72rem;">${escapeHtml(kitab.arabicTitle)}</div>
-            ${!isAr ? `<h2 class="gpb-cover-title" style="font-size:1.7rem;">${escapeHtml(kitab.title)}</h2>` : ''}
+            ${!isAr ? `<h2 class="gpb-cover-title" style="font-size:1.7rem;">${escapeHtml(locKitab.title || kitab.title)}</h2>` : ''}
             <span class="gpb-cover-vol">${escapeHtml(volSpan)} · ${state.pages.length} ${state.langMode === 'ar' ? 'صفحة' : state.langMode === 'en' ? 'Pages' : 'Halaman'}</span>
-            <p class="gpb-cover-subtitle" style="margin-bottom:0.7rem;font-size:0.86rem;">${escapeHtml(pageObj.volSubtitle || kitab.summary)}</p>
+            <p class="gpb-cover-subtitle" style="margin-bottom:0.7rem;font-size:0.86rem;">${escapeHtml(pageObj.volSubtitle || locKitab.summary || kitab.summary)}</p>
             <div class="gpb-cover-author">
-              <strong>${escapeHtml(kitab.author)}</strong>
+              <strong>${escapeHtml(locKitab.author || kitab.author)}</strong>
             </div>
           </div>
         </div>
-        <div class="gpb-page-footer" ${dirAttr}><span>Aryalayl · Edisi Ensiklopedia Digital</span><span>${pageNumber}</span></div>
+        <div class="gpb-page-footer" ${dirAttr}><span>${escapeHtml(editionFooter)}</span><span>${pageNumber}</span></div>
       `;
     }
 
@@ -1168,24 +1183,29 @@
       audioToggleBtn.setAttribute('aria-expanded', String(state.audioBarOpen));
     }
 
+    const t = window.AryalaylI18n?.t || ((k) => k);
+    const pick = window.AryalaylI18n?.pick || ((a) => a);
+
     if (statusBadge) {
       statusBadge.classList.toggle('is-playing', audio.status === 'playing');
       statusBadge.classList.toggle('is-paused', audio.status === 'paused');
       if (audio.status === 'playing') {
         const cur = Math.min(audio.chunkIndex + 1, Math.max(1, audio.totalChunks));
         const tot = Math.max(1, audio.totalChunks);
-        statusBadge.textContent = `${audio.label ? `${audio.label} · ` : ''}Memutar (${cur}/${tot})`;
+        const playingWord = pick('Memutar', 'جاري التشغيل', 'Playing');
+        statusBadge.textContent = `${audio.label ? `${audio.label} · ` : ''}${playingWord} (${cur}/${tot})`;
       } else if (audio.status === 'paused') {
-        statusBadge.textContent = `${audio.label ? `${audio.label} · ` : ''}Dijeda (Paused)`;
+        statusBadge.textContent = `${audio.label ? `${audio.label} · ` : ''}${t('rd.audioPaused')}`;
       } else {
-        statusBadge.textContent = `Siap dibacakan · Hal. ${state.pageIndex + 1}`;
+        const pageWord = pick('Hal.', 'صفحة', 'Page');
+        statusBadge.textContent = `${t('rd.audioReady')} · ${pageWord} ${state.pageIndex + 1}`;
       }
     }
 
     if (playBtn) {
       const span = playBtn.querySelector('span');
-      if (span) span.textContent = audio.status === 'paused' ? 'Lanjut' : 'Putar';
-      playBtn.title = audio.status === 'paused' ? 'Lanjutkan pembacaan audiobook' : 'Putar audiobook halaman ini';
+      if (span) span.textContent = audio.status === 'paused' ? t('rd.audioResume') : t('rd.audioPlay');
+      playBtn.title = audio.status === 'paused' ? t('rd.audioResume') : t('rd.audioPlay');
     }
 
     if (pauseBtn) {
@@ -1193,22 +1213,28 @@
       pauseBtn.classList.toggle('active', audio.status === 'paused');
       pauseBtn.setAttribute('aria-pressed', String(audio.status === 'paused'));
       const span = pauseBtn.querySelector('span');
-      if (span) span.textContent = audio.status === 'paused' ? 'Dijeda' : 'Pause';
+      if (span) span.textContent = audio.status === 'paused' ? t('rd.audioPaused') : t('rd.audioPause');
     }
 
     if (stopBtn) {
       stopBtn.disabled = audio.status === 'idle';
+      const span = stopBtn.querySelector('span');
+      if (span) span.textContent = t('rd.audioStop');
     }
 
     if (zenPauseBtn) {
       zenPauseBtn.textContent =
-        audio.status === 'playing' ? '⏸ Pause Audio' : audio.status === 'paused' ? '▶ Lanjut Audio' : '▶ Putar Audio';
+        audio.status === 'playing'
+          ? `⏸ ${t('rd.audioPause')}`
+          : audio.status === 'paused'
+          ? `▶ ${t('rd.audioResume')}`
+          : `▶ ${t('rd.audioPlay')}`;
     }
 
     document.querySelectorAll('.gpb-inline-pause-btn').forEach((btn) => {
       btn.disabled = audio.status === 'idle';
       btn.classList.toggle('active', audio.status === 'paused');
-      btn.textContent = audio.status === 'paused' ? '▶ Lanjut' : '⏸ Pause';
+      btn.textContent = audio.status === 'paused' ? `▶ ${t('rd.audioResume')}` : `⏸ ${t('rd.audioPause')}`;
     });
   }
 
@@ -1317,6 +1343,9 @@
     document.getElementById('gpbLangSelect')?.addEventListener('change', (e) => {
       state.langMode = e.target.value;
       savePrefs();
+      if (state.langMode === 'id' || state.langMode === 'ar' || state.langMode === 'en') {
+        window.AryalaylI18n?.setLanguage?.(state.langMode, { toast: false, syncReader: false });
+      }
       populateVoiceSelect();
       renderBookSpread(true);
     });
@@ -1502,10 +1531,26 @@
     });
   }
 
+  function setLanguage(lang) {
+    if (lang !== 'id' && lang !== 'ar' && lang !== 'en') return;
+    state.langMode = lang;
+    savePrefs();
+    const sel = document.getElementById('gpbLangSelect');
+    if (sel) sel.value = lang;
+    populateVoiceSelect();
+    const modal = document.getElementById('kitabReaderModal');
+    if (modal && modal.classList.contains('open')) {
+      renderBookSpread(true);
+    } else {
+      syncAudioUI();
+    }
+  }
+
   window.AryalaylReader = {
     init,
     open,
     close,
+    setLanguage,
     toggleFullscreen,
     toggleZenMode,
     isFileLoaded

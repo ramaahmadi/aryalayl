@@ -39,13 +39,21 @@
 
     document.querySelectorAll('[data-toggle-theme]').forEach((btn) => {
       btn.setAttribute('aria-pressed', String(isNight));
-      btn.setAttribute(
-        'title',
-        isNight ? 'Ganti ke Tema Manuskrip Terang' : 'Ganti ke Tema Malam @aryalayl'
-      );
+      const tipNight = window.AryalaylI18n?.pick('Ganti ke Tema Manuskrip Terang', 'التبديل إلى سمة المخطوطة المضيئة', 'Switch to Light Manuscript Theme');
+      const tipDay = window.AryalaylI18n?.pick('Ganti ke Tema Malam @aryalayl', 'التبديل إلى سمة ليل @aryalayl', 'Switch to Night @aryalayl Theme');
+      btn.setAttribute('title', isNight ? tipNight : tipDay);
       const label = btn.querySelector('.theme-btn-label');
-      if (label) label.textContent = isNight ? 'Tema: Malam @aryalayl' : 'Tema: Manuskrip';
+      if (label) {
+        label.textContent = isNight
+          ? (window.AryalaylI18n?.t('ft.themeNight') || 'Tema: Malam @aryalayl')
+          : (window.AryalaylI18n?.t('ft.themeDay') || 'Tema: Manuskrip');
+      }
     });
+  }
+
+  function refreshLabels() {
+    const current = document.documentElement.getAttribute('data-theme') || 'night';
+    applyTheme(current);
   }
 
   function toggleTheme() {
@@ -53,11 +61,19 @@
     const next = current === 'night' ? 'parchment' : 'night';
     applyTheme(next);
     if (window.AryalaylToast) {
-      window.AryalaylToast(
+      const msg =
         next === 'night'
-          ? 'Tema Malam @aryalayl aktif — nyaman untuk OLED, Mobile & Desktop.'
-          : 'Tema Manuskrip Klasik aktif dengan latar halaman pagi.'
-      );
+          ? window.AryalaylI18n?.pick(
+              'Tema Malam @aryalayl aktif — nyaman untuk OLED, Mobile & Desktop.',
+              'تم تفعيل سمة ليل @aryalayl المريحة للعين.',
+              'Night @aryalayl theme active — comfortable on OLED, Mobile & Desktop.'
+            )
+          : window.AryalaylI18n?.pick(
+              'Tema Manuskrip Klasik aktif dengan latar halaman pagi.',
+              'تم تفعيل سمة المخطوطة المضيئة مع خلفية الصباح.',
+              'Light Manuscript theme active with sunlit courtyard background.'
+            );
+      window.AryalaylToast(msg);
     }
   }
 
@@ -109,6 +125,7 @@
   document.addEventListener('DOMContentLoaded', init);
 
   window.AryalaylDeviceUX = {
-    toggleTheme
+    toggleTheme,
+    refreshLabels
   };
 })();

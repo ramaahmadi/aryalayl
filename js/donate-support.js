@@ -41,10 +41,62 @@
     return `≈ US$${usd}`;
   }
 
+  function localizedPurpose(purpose) {
+    const map = {
+      'Operasional Server & Pustaka 25 Kitab': {
+        ar: 'تشغيل الخوادم ومكتبة الـ25 كتاباً',
+        en: 'Server Operations & 25-Volume Library'
+      },
+      'Riset Terjemahan 3 Bahasa': {
+        ar: 'أبحاث الترجمة ثلاثية اللغات',
+        en: 'Trilingual Translation Research'
+      },
+      'Ilustrasi & Peta Sejarah': {
+        ar: 'الرسوم التوضيحية وخرائط التاريخ',
+        en: 'Illustrations & Historical Maps'
+      },
+      'Pengembangan Umum Aryalayl': {
+        ar: 'التطوير العام لمنصة أرياليل',
+        en: 'General Aryalayl Development'
+      }
+    };
+    const lang = window.AryalaylI18n?.getLang?.() || 'id';
+    return map[purpose]?.[lang] || purpose;
+  }
+
   function buildConfirmationText() {
+    const lang = window.AryalaylI18n?.getLang?.() || 'id';
+    const purp = localizedPurpose(state.purpose);
+    const note = state.donorNote.trim();
+    if (lang === 'ar') {
+      const freqLabel = state.frequency === 'monthly' ? 'دعم شهري (صديق العلم)' : 'مساهمة لمرة واحدة';
+      const sender = state.donorName.trim() || 'فاعل خير';
+      const noteLine = note ? `\nالدعاء / الرسالة: "${note}"` : '';
+      return (
+        `السلام عليكم ورحمة الله إدارة أرياليل،\n` +
+        `أرغب (${sender}) في دعم وتطوير موقع أرياليل (ارياليل):\n` +
+        `• النوع: ${freqLabel}\n` +
+        `• القيمة: ${formatIdr(state.amountIdr)} (${formatUsdApprox(state.amountIdr)})\n` +
+        `• التخصيص: ${purp}${noteLine}\n\n` +
+        `يرجى تزويدي بوسيلة التحويل الرسمية. جزاكم الله خيراً كثيراً.`
+      );
+    }
+    if (lang === 'en') {
+      const freqLabel = state.frequency === 'monthly' ? 'Monthly Support (Patron of Knowledge)' : 'One-Time Contribution';
+      const sender = state.donorName.trim() || 'Servant of Allah';
+      const noteLine = note ? `\nPrayer / Note: "${note}"` : '';
+      return (
+        `Assalamu'alaikum Aryalayl Admin,\n` +
+        `I (${sender}) would like to support the development of Aryalayl (ارياليل):\n` +
+        `• Type: ${freqLabel}\n` +
+        `• Amount: ${formatIdr(state.amountIdr)} (${formatUsdApprox(state.amountIdr)})\n` +
+        `• Focus: ${purp}${noteLine}\n\n` +
+        `Please share the official transfer / QRIS details. Jazakumullahu khairan katsiran.`
+      );
+    }
     const freqLabel = state.frequency === 'monthly' ? 'Dukungan Bulanan (Sahabat Ilmu)' : 'Dukungan Sekali (Infaq)';
     const sender = state.donorName.trim() || 'Hamba Allah';
-    const noteLine = state.donorNote.trim() ? `\nDoa / Pesan: "${state.donorNote.trim()}"` : '';
+    const noteLine = note ? `\nDoa / Pesan: "${note}"` : '';
     return (
       `Assalamu'alaikum Admin Aryalayl,\n` +
       `Saya (${sender}) ingin mendukung / berdonasi untuk pengembangan website Aryalayl (ارياليل):\n` +
@@ -62,6 +114,8 @@
   function renderExternalChannels() {
     const box = document.getElementById('donateChannelsBox');
     if (!box) return;
+    const t = window.AryalaylI18n?.t || ((k) => k);
+    const pick = window.AryalaylI18n?.pick || ((a) => a);
 
     const links = [];
     if (ARYALAYL_DONATE_CONFIG.saweriaUrl) {
@@ -78,7 +132,7 @@
       ? `
         <div class="donate-qris-wrap">
           <img src="${ARYALAYL_DONATE_CONFIG.qrisImageUrl}" alt="QRIS Resmi Aryalayl" />
-          <small>Pindai QRIS Resmi ${ARYALAYL_DONATE_CONFIG.instagramHandle}</small>
+          <small>QRIS ${ARYALAYL_DONATE_CONFIG.instagramHandle}</small>
         </div>
       `
       : '';
@@ -94,7 +148,7 @@
                 <strong>${b.bank}</strong>
                 <span>${b.number} · a.n. ${b.holder}</span>
               </div>
-              <button type="button" class="btn-ghost-gold" data-copy-bank="${b.number}">Salin</button>
+              <button type="button" class="btn-ghost-gold" data-copy-bank="${b.number}">${t('qt.copy')}</button>
             </div>
           `
             )
@@ -107,27 +161,25 @@
       ${qrisHtml}
       ${banksHtml}
       <div class="donate-direct-ig-note">
-        <strong>Saluran Donasi &amp; Konfirmasi Resmi Aryalayl</strong>
-        <p style="margin-bottom:0.65rem;">
-          Donasi dan konfirmasi dukungan dapat dikirim langsung melalui <strong>WhatsApp</strong> atau <strong>DM Instagram</strong> resmi berikut:
-        </p>
+        <strong>${t('dn.chTitle')}</strong>
+        <p style="margin-bottom:0.65rem;">${t('dn.chDescHtml')}</p>
         <div class="donate-bank-list">
           <div class="donate-bank-item">
             <div>
-              <strong>WhatsApp Resmi Aryalayl</strong>
+              <strong>${t('dn.waTitle')}</strong>
               <span>${ARYALAYL_DONATE_CONFIG.whatsappNumber} (${ARYALAYL_DONATE_CONFIG.whatsappDisplay})</span>
             </div>
             <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-              <button type="button" class="btn-ghost-gold" data-copy-bank="${ARYALAYL_DONATE_CONFIG.whatsappNumber}">Salin No. WA</button>
-              <a href="${buildWhatsappConfirmUrl()}" id="donateWaQuickLink" target="_blank" rel="noopener noreferrer" class="btn-ghost-gold">Chat WA ↗</a>
+              <button type="button" class="btn-ghost-gold" data-copy-bank="${ARYALAYL_DONATE_CONFIG.whatsappNumber}">${t('dn.copyWa')}</button>
+              <a href="${buildWhatsappConfirmUrl()}" id="donateWaQuickLink" target="_blank" rel="noopener noreferrer" class="btn-ghost-gold">${t('dn.chatWa')}</a>
             </div>
           </div>
           <div class="donate-bank-item">
             <div>
-              <strong>DM Instagram Resmi</strong>
+              <strong>${t('dn.igTitle')}</strong>
               <span>${ARYALAYL_DONATE_CONFIG.instagramHandle} · instagram.com/aryalayl</span>
             </div>
-            <a href="${ARYALAYL_DONATE_CONFIG.instagramUrl}" target="_blank" rel="noopener noreferrer" class="btn-ghost-gold">Buka DM IG ↗</a>
+            <a href="${ARYALAYL_DONATE_CONFIG.instagramUrl}" target="_blank" rel="noopener noreferrer" class="btn-ghost-gold">${t('dn.openDm')}</a>
           </div>
         </div>
       </div>
@@ -137,13 +189,14 @@
     box.querySelectorAll('[data-copy-bank]').forEach((btn) => {
       btn.addEventListener('click', () => {
         navigator.clipboard?.writeText(btn.dataset.copyBank).then(() => {
-          if (window.AryalaylToast) window.AryalaylToast(`Disalin: ${btn.dataset.copyBank}`);
+          if (window.AryalaylToast) window.AryalaylToast(`${pick('Disalin', 'تم النسخ', 'Copied')}: ${btn.dataset.copyBank}`);
         });
       });
     });
   }
 
   function syncDonateUI() {
+    const pick = window.AryalaylI18n?.pick || ((a) => a);
     document.querySelectorAll('[data-donate-freq]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.donateFreq === state.frequency);
     });
@@ -169,8 +222,12 @@
 
     const summaryEl = document.getElementById('donateSummaryLive');
     if (summaryEl) {
+      const freqShort =
+        state.frequency === 'monthly'
+          ? pick('Bulanan · Sahabat Ilmu', 'شهري · صديق العلم', 'Monthly · Patron')
+          : pick('Sekali · Infaq Ilmu', 'مساهمة لمرة واحدة', 'One-Time Contribution');
       summaryEl.innerHTML = `
-        <span>${state.frequency === 'monthly' ? 'Bulanan · Sahabat Ilmu' : 'Sekali · Infaq Ilmu'}</span>
+        <span>${freqShort}</span>
         <strong>${formatIdr(state.amountIdr)} <small>(${formatUsdApprox(state.amountIdr)})</small></strong>
       `;
     }
@@ -370,9 +427,15 @@
 
   document.addEventListener('DOMContentLoaded', init);
 
+  function rerender() {
+    renderExternalChannels();
+    syncDonateUI();
+  }
+
   window.AryalaylDonate = {
     open,
     close,
+    rerender,
     config: ARYALAYL_DONATE_CONFIG
   };
 })();

@@ -389,24 +389,27 @@
     }
   }
 
-  function init() {
-    const modal = document.getElementById('shareStudioModal');
-    const closeBtn = document.getElementById('shareCloseBtn');
-    if (closeBtn) closeBtn.addEventListener('click', close);
-    if (modal) {
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) close();
-      });
-    }
+  function renderFormatAndThemePills() {
+    const pick = window.AryalaylI18n?.pick || ((a) => a);
+    const fmtLabels = {
+      story: pick('IG Story (9:16)', 'ستوري إنستغرام (9:16)', 'IG Story (9:16)'),
+      portrait: pick('IG Feed (4:5)', 'منشور إنستغرام (4:5)', 'IG Feed (4:5)'),
+      square: pick('IG Square (1:1)', 'مربع إنستغرام (1:1)', 'IG Square (1:1)')
+    };
+    const themeLabels = {
+      layl: pick('Layl Indigo', 'ليل أرياليل', 'Layl Indigo'),
+      manuskrip: pick('Manuskrip', 'مخطوطة', 'Manuscript'),
+      zamrud: pick('Zamrud Cordoba', 'زمرد قرطبة', 'Cordoba Emerald'),
+      senja: pick('Senja Hijaz', 'شفق الحجاز', 'Hijaz Dusk')
+    };
 
-    // Format selector buttons
     const fmtWrap = document.getElementById('igFormatPills');
     if (fmtWrap) {
       fmtWrap.innerHTML = Object.entries(FORMATS)
         .map(
           ([key, val]) => `
         <button type="button" class="pill-option ${key === state.format ? 'active' : ''}" data-format="${key}">
-          ${val.label}
+          ${fmtLabels[key] || val.label}
         </button>
       `
         )
@@ -420,14 +423,13 @@
       });
     }
 
-    // Theme selector buttons
     const themeWrap = document.getElementById('igThemePills');
     if (themeWrap) {
       themeWrap.innerHTML = Object.entries(THEMES)
         .map(
           ([key, val]) => `
         <button type="button" class="pill-option ${key === state.theme ? 'active' : ''}" data-theme="${key}">
-          ${val.label}
+          ${themeLabels[key] || val.label}
         </button>
       `
         )
@@ -440,6 +442,19 @@
         });
       });
     }
+  }
+
+  function init() {
+    const modal = document.getElementById('shareStudioModal');
+    const closeBtn = document.getElementById('shareCloseBtn');
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) close();
+      });
+    }
+
+    renderFormatAndThemePills();
 
     // Primary IG buttons
     const dlBtn = document.getElementById('igDownloadPngBtn');
@@ -461,9 +476,17 @@
     });
   }
 
+  function rerender() {
+    renderFormatAndThemePills();
+    if (state.quote) {
+      renderInstagramCanvas();
+    }
+  }
+
   window.AryalaylShare = {
     init,
     open,
-    close
+    close,
+    rerender
   };
 })();
