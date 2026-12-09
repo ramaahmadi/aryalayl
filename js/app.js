@@ -187,6 +187,14 @@
         if (k && window.AryalaylShare) window.AryalaylShare.open(k.quote);
       });
     });
+
+    const openFeaturedBtn = document.getElementById('openFeaturedEbookBtn');
+    if (openFeaturedBtn && !openFeaturedBtn.dataset.bound) {
+      openFeaturedBtn.dataset.bound = '1';
+      openFeaturedBtn.addEventListener('click', () => {
+        if (window.AryalaylReader) window.AryalaylReader.open('al-bidayah', 'bn-1');
+      });
+    }
   }
 
   /* ---------- Pemahaman Islam Tabs & 4-Madzhab Comparator ---------- */
