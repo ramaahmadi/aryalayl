@@ -33,7 +33,7 @@
       'hero.igConnected': 'Terhubung dengan akun resmi',
       'hero.igLink': '@aryalayl di Instagram ↗',
       'hero.leadHtml':
-        'Aryalayl menghimpun peta perjalanan sejarah Islam lintas benua, pembaca kitab klasik lengkap—dari <em>Al-Bidayah wa an-Nihayah</em>, <em>Bada’i az-Zuhur</em>, <em>Fikih Empat Madzhab</em>, hingga <em>Sirah Nabawiyah</em>—serta studio kutipan Islami yang selaras dengan nuansa malam <strong>@aryalayl</strong>, adaptif di Mobile, Tablet, dan Desktop.',
+        'ارياليل menghimpun peta perjalanan sejarah Islam lintas benua, pembaca kitab klasik lengkap—dari <em>Al-Bidayah wa an-Nihayah</em>, <em>Bada’i az-Zuhur</em>, <em>Fikih Empat Madzhab</em>, hingga <em>Sirah Nabawiyah</em>—serta studio kutipan Islami yang selaras dengan nuansa malam <strong>@aryalayl</strong>, adaptif di Mobile, Tablet, dan Desktop.',
       'hero.ctaMap': 'Buka Halaman Peta Sejarah',
       'hero.ctaLibrary': 'Buka Halaman Kitab (25 Jilid)',
       'hero.m1': 'Berkas & Jilid Kitab',
@@ -47,7 +47,7 @@
       'hero.quoteWatermark': 'Watermark @aryalayl · 9:16 & 4:5',
       'hero.quoteShare': 'Bagikan ke Instagram',
       'dir.eyebrow': 'Jelajahi Bagian Website',
-      'dir.title': 'Direktori Halaman Aryalayl',
+      'dir.title': 'Direktori Halaman ارياليل',
       'dir.subtitle': 'Pilih ruang baca atau topik yang ingin Anda kunjungi secara fokus pada halaman tersendiri.',
       'dir.c2num': 'Halaman 02 · Atlas Kartografi',
       'dir.c2title': 'Peta Perjalanan Sejarah',
@@ -68,7 +68,7 @@
 
       // Support Banner
       'support.eyebrow': 'Wakaf & Dukungan Komunitas',
-      'support.title': 'Dukung Keberlanjutan Aryalayl (ارياليل)',
+      'support.title': 'Dukung Keberlanjutan ارياليل',
       'support.descHtml':
         'Seluruh kitab klasik (25 jilid), peta sejarah, dan studio kutipan ini disediakan gratis tanpa iklan. Donasi dukungan dapat dikirim melalui <strong>WhatsApp 08999700096</strong> atau <strong>DM Instagram @aryalayl</strong>.',
       'support.p25': 'Rp 25rb',
@@ -139,7 +139,7 @@
       'qt.eyebrow': 'Studio Kutipan & Media Sosial',
       'qt.title': 'Quotes Islami Siap Bagikan ke Instagram',
       'qt.subtitleHtml':
-        'Setiap komponen Aryalayl—Sejarah, Peta Perjalanan, Kitab Klasik, Fikih 4 Madzhab, dan Sirah—hadir bersama kutipan Islami yang dapat langsung diubah menjadi kartu Instagram Story (9:16), Feed (4:5), atau Square (1:1) beresolusi tinggi dengan identitas <strong>@aryalayl</strong>.',
+        'Setiap komponen ارياليل—Sejarah, Peta Perjalanan, Kitab Klasik, Fikih 4 Madzhab, dan Sirah—hadir bersama kutipan Islami yang dapat langsung diubah menjadi kartu Instagram Story (9:16), Feed (4:5), atau Square (1:1) beresolusi tinggi dengan identitas <strong>@aryalayl</strong>.',
       'qt.igBadge': 'Akun Instagram Resmi',
       'qt.igDescHtml':
         'Ikuti akun resmi Instagram <strong>@aryalayl</strong> untuk kajian visual sejarah Islam, kutipan kitab klasik, dan bagikan ulang kartu kutipan Anda dengan menandai <strong>@aryalayl</strong>.',
@@ -161,7 +161,7 @@
       'qt.dailyUpdatedToast': 'Quote Harian Remaja Islami telah diperbarui untuk hari ini!',
       'qt.interludeTitle': 'Sebarkan Ilmu dengan Estetika yang Bermartabat',
       'qt.interludeDescHtml':
-        'Seluruh kartu kutipan Aryalayl hadir dalam tema Layl Indigo, Manuskrip Kuno, Zamrud Cordoba, dan Senja Hijaz—siap diunduh sebagai PNG 1080p, dilengkapi caption &amp; tag <strong>@aryalayl</strong>, atau dibagikan langsung ke WhatsApp, X, Telegram, Facebook, dan Threads.',
+        'Seluruh kartu kutipan ارياليل hadir dalam tema Layl Indigo, Manuskrip Kuno, Zamrud Cordoba, dan Senja Hijaz—siap diunduh sebagai PNG 1080p, dilengkapi caption &amp; tag <strong>@aryalayl</strong>, atau dibagikan langsung ke WhatsApp, X, Telegram, Facebook, dan Threads.',
       'qt.visitIg': 'Kunjungi Instagram @aryalayl ↗',
 
       // Footer
@@ -183,7 +183,7 @@
       'ft.themeNight': 'Tema: Malam @aryalayl',
       'ft.themeDay': 'Tema: Manuskrip',
       'ft.donateBtn': '♥ Dukung & Donasi',
-      'ft.copy': '© 2026 Aryalayl (ارياليل · @aryalayl). Khazanah Sejarah, Kitab & Pemahaman Islam.',
+      'ft.copy': '© 2026 ارياليل (@aryalayl). Khazanah Sejarah, Kitab & Pemahaman Islam.',
       'ft.devices': 'Adaptif untuk Mobile, Tablet, Laptop & Desktop.',
 
       // Page Stepper & Titles
@@ -201,11 +201,11 @@
       'page.studio-kutipan.label': '6. Quotes IG',
       'page.firstPage': 'Halaman Awal',
       'page.backHome': 'Kembali ke Beranda',
-      'doc.homeTitle': 'Aryalayl (ارياليل) — Atlas Sejarah, Khazanah Kitab Klasik & Pemahaman Islam',
+      'doc.homeTitle': 'ارياليل — Atlas Sejarah, Khazanah Kitab Klasik & Pemahaman Islam',
 
       // Share Studio Modal
       'sh.title': 'Studio Kutipan & Share Instagram',
-      'sh.sub': 'Aryalayl (ارياليل · @aryalayl) · Export 1080p PNG untuk Story, Feed & Media Sosial',
+      'sh.sub': 'ارياليل · @aryalayl · Export 1080p PNG untuk Story, Feed & Media Sosial',
       'sh.previewNote': 'Pratinjau langsung beresolusi penuh (1080px) dengan watermark @aryalayl',
       'sh.s1': '1. Pilih Rasio Instagram',
       'sh.s2': '2. Pilih Tema Visual Islami',
@@ -219,7 +219,7 @@
       'sh.copyLink': 'Salin Tautan',
 
       // Donate Modal
-      'dn.title': 'Dukung & Wakaf Pengembangan Aryalayl',
+      'dn.title': 'Dukung & Wakaf Pengembangan ارياليل',
       'dn.sub': 'Jariyah Ilmu · Menjaga 25 Kitab Klasik, Atlas Sejarah & Konten Gratis Tanpa Iklan',
       'dn.s2': '1. Pilih Nominal Donasi',
       'dn.otherAmount': 'Nominal Lain',
@@ -240,17 +240,17 @@
       'dn.copyMsg': 'Salin Pesan',
       'dn.dlBadge': 'Unduh Kartu Sahabat Ilmu (PNG)',
       'dn.backBtn': '← Ubah Nominal',
-      'dn.chTitle': 'Saluran Donasi & Konfirmasi Resmi Aryalayl',
+      'dn.chTitle': 'Saluran Donasi & Konfirmasi Resmi ارياليل',
       'dn.chDescHtml':
         'Donasi dan konfirmasi dukungan dapat dikirim langsung melalui <strong>WhatsApp</strong> atau <strong>DM Instagram</strong> resmi berikut:',
-      'dn.waTitle': 'WhatsApp Resmi Aryalayl',
+      'dn.waTitle': 'WhatsApp Resmi ارياليل',
       'dn.copyWa': 'Salin No. WA',
       'dn.chatWa': 'Chat WA ↗',
       'dn.igTitle': 'DM Instagram Resmi',
       'dn.openDm': 'Buka DM IG ↗',
 
       // Reader UI
-      'rd.title': 'Pembaca E-Book Aryalayl',
+      'rd.title': 'Pembaca E-Book ارياليل',
       'rd.granP': 'Paragraf',
       'rd.granS': 'Kalimat',
       'rd.granW': 'Per Kata',
@@ -448,7 +448,7 @@
       'ft.themeNight': 'السمة: ليل @aryalayl',
       'ft.themeDay': 'السمة: مخطوطة مضيئة',
       'ft.donateBtn': '♥ ادعم وتبرع',
-      'ft.copy': '© 2026 أرياليل (Aryalayl · @aryalayl). خزانة التاريخ والكتب والعلوم الإسلامية.',
+      'ft.copy': '© 2026 أرياليل (@aryalayl). خزانة التاريخ والكتب والعلوم الإسلامية.',
       'ft.devices': 'متجاوب مع الجوال والتابلت واللابتوب وسطح المكتب.',
 
       // Page Stepper & Titles
@@ -466,7 +466,7 @@
       'page.studio-kutipan.label': '6. اقتباسات',
       'page.firstPage': 'البداية',
       'page.backHome': 'العودة للرئيسية',
-      'doc.homeTitle': 'أرياليل (Aryalayl) — أطلس التاريخ الإسلامي ومكتبة الكتب التراثية والعلوم الشرعية',
+      'doc.homeTitle': 'أرياليل — أطلس التاريخ الإسلامي ومكتبة الكتب التراثية والعلوم الشرعية',
 
       // Share Studio Modal
       'sh.title': 'استوديو الاقتباسات ومشاركة إنستغرام',
@@ -563,7 +563,7 @@
       'hero.igConnected': 'Connected to official account',
       'hero.igLink': '@aryalayl on Instagram ↗',
       'hero.leadHtml':
-        'Aryalayl brings together transcontinental Islamic historical journey maps, a complete digital classical library—from <em>Al-Bidayah wa an-Nihayah</em>, <em>Bada’i az-Zuhur</em>, and <em>Fiqh of the Four Madhabs</em> to the complete <em>Sirah Nabawiyah</em>—and an Islamic quote card studio styled in the nocturnal theme of <strong>@aryalayl</strong> across Mobile, Tablet, and Desktop.',
+        'ارياليل brings together transcontinental Islamic historical journey maps, a complete digital classical library—from <em>Al-Bidayah wa an-Nihayah</em>, <em>Bada’i az-Zuhur</em>, and <em>Fiqh of the Four Madhabs</em> to the complete <em>Sirah Nabawiyah</em>—and an Islamic quote card studio styled in the nocturnal theme of <strong>@aryalayl</strong> across Mobile, Tablet, and Desktop.',
       'hero.ctaMap': 'Open Historical Atlas',
       'hero.ctaLibrary': 'Open Library (25 Volumes)',
       'hero.m1': 'Files & Classical Volumes',
@@ -577,7 +577,7 @@
       'hero.quoteWatermark': 'Watermark @aryalayl · 9:16 & 4:5',
       'hero.quoteShare': 'Share to Instagram',
       'dir.eyebrow': 'Explore Website Sections',
-      'dir.title': 'Aryalayl Page Directory',
+      'dir.title': 'ارياليل Page Directory',
       'dir.subtitle': 'Choose a reading room or discipline to explore in dedicated full-page focus.',
       'dir.c2num': 'Page 02 · Interactive Cartography',
       'dir.c2title': 'Historical Journey Map',
@@ -598,7 +598,7 @@
 
       // Support Banner
       'support.eyebrow': 'Community Endowment & Support',
-      'support.title': 'Support Aryalayl (ارياليل) Sustainability',
+      'support.title': 'Support ارياليل Sustainability',
       'support.descHtml':
         'All 25 classical volumes, interactive historical maps, and quote studio tools are free and ad-free. Support donations may be sent via <strong>WhatsApp 08999700096</strong> or <strong>Instagram DM @aryalayl</strong>.',
       'support.p25': 'Rp 25k',
@@ -669,7 +669,7 @@
       'qt.eyebrow': 'Quote & Social Media Studio',
       'qt.title': 'Islamic Quotes Ready for Instagram',
       'qt.subtitleHtml':
-        'Every Aryalayl section includes curated Islamic quotes you can turn into high-resolution Instagram Story (9:16), Feed (4:5), or Square (1:1) cards branded with <strong>@aryalayl</strong>.',
+        'Every ارياليل section includes curated Islamic quotes you can turn into high-resolution Instagram Story (9:16), Feed (4:5), or Square (1:1) cards branded with <strong>@aryalayl</strong>.',
       'qt.igBadge': 'Official Instagram Account',
       'qt.igDescHtml':
         'Follow our official Instagram <strong>@aryalayl</strong> for visual Islamic history studies and classical excerpts, and tag <strong>@aryalayl</strong> when sharing your cards.',
@@ -691,7 +691,7 @@
       'qt.dailyUpdatedToast': 'Today’s Islamic youth quote has been refreshed!',
       'qt.interludeTitle': 'Share Knowledge with Dignified Aesthetics',
       'qt.interludeDescHtml':
-        'Every Aryalayl quote card comes in Layl Indigo, Ancient Manuscript, Cordoba Emerald, and Hijaz Dusk themes—ready to download as 1080p PNG or share via WhatsApp, X, Telegram, Facebook, and Threads.',
+        'Every ارياليل quote card comes in Layl Indigo, Ancient Manuscript, Cordoba Emerald, and Hijaz Dusk themes—ready to download as 1080p PNG or share via WhatsApp, X, Telegram, Facebook, and Threads.',
       'qt.visitIg': 'Visit @aryalayl on Instagram ↗',
 
       // Footer
@@ -713,7 +713,7 @@
       'ft.themeNight': 'Theme: Night @aryalayl',
       'ft.themeDay': 'Theme: Manuscript',
       'ft.donateBtn': '♥ Support & Donate',
-      'ft.copy': '© 2026 Aryalayl (ارياليل · @aryalayl). History, Classical Books & Islamic Studies.',
+      'ft.copy': '© 2026 ارياليل (@aryalayl). History, Classical Books & Islamic Studies.',
       'ft.devices': 'Adaptive across Mobile, Tablet, Laptop & Desktop.',
 
       // Page Stepper & Titles
@@ -731,11 +731,11 @@
       'page.studio-kutipan.label': '6. Quotes IG',
       'page.firstPage': 'First Page',
       'page.backHome': 'Back to Home',
-      'doc.homeTitle': 'Aryalayl (ارياليل) — Islamic History Atlas, Classical Books & Sacred Studies',
+      'doc.homeTitle': 'ارياليل — Islamic History Atlas, Classical Books & Sacred Studies',
 
       // Share Studio Modal
       'sh.title': 'Quote Card & Instagram Share Studio',
-      'sh.sub': 'Aryalayl (ارياليل · @aryalayl) · Export 1080p PNG for Story, Feed & Social Media',
+      'sh.sub': 'ارياليل · @aryalayl · Export 1080p PNG for Story, Feed & Social Media',
       'sh.previewNote': 'Live full-resolution preview (1080px) with @aryalayl watermark',
       'sh.s1': '1. Choose Instagram Aspect Ratio',
       'sh.s2': '2. Choose Visual Theme',
@@ -749,7 +749,7 @@
       'sh.copyLink': 'Copy Link',
 
       // Donate Modal
-      'dn.title': 'Support & Endow Aryalayl Development',
+      'dn.title': 'Support & Endow ارياليل Development',
       'dn.sub': 'Sadaqah Jariyah · Sustaining 25 Classical Volumes & Historical Atlas Ad-Free',
       'dn.s2': '1. Choose Donation Amount',
       'dn.otherAmount': 'Custom Amount',
@@ -770,17 +770,17 @@
       'dn.copyMsg': 'Copy Message',
       'dn.dlBadge': 'Download Patron Card (PNG)',
       'dn.backBtn': '← Change Amount',
-      'dn.chTitle': 'Official Aryalayl Donation & Confirmation Channels',
+      'dn.chTitle': 'Official ارياليل Donation & Confirmation Channels',
       'dn.chDescHtml':
         'Contributions and confirmations can be sent directly via official <strong>WhatsApp</strong> or <strong>Instagram DM</strong>:',
-      'dn.waTitle': 'Official Aryalayl WhatsApp',
+      'dn.waTitle': 'Official ارياليل WhatsApp',
       'dn.copyWa': 'Copy Number',
       'dn.chatWa': 'Chat on WA ↗',
       'dn.igTitle': 'Official Instagram DM',
       'dn.openDm': 'Open IG DM ↗',
 
       // Reader UI
-      'rd.title': 'Aryalayl E-Book Reader',
+      'rd.title': 'ارياليل E-Book Reader',
       'rd.granP': 'Paragraph',
       'rd.granS': 'Sentence',
       'rd.granW': 'Word-by-Word',

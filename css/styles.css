@@ -213,19 +213,12 @@ button {
   gap: 0.55rem;
 }
 
-.brand-name {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #ffffff;
-}
-
 .brand-arabic {
   font-family: var(--font-arabic);
-  font-size: 1.25rem;
+  font-size: 1.65rem;
+  font-weight: 700;
   color: var(--gold-300);
-  line-height: 1;
+  line-height: 1.05;
 }
 
 .brand-tagline {

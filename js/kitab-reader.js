@@ -632,14 +632,14 @@
           ? `End of Complete Book · ${bookTitle}`
           : `Akhir Kitab Lengkap · ${bookTitle}`;
       return `
-        <div class="gpb-page-running-head" ${dirAttr}><span>${escapeHtml(bookTitle)}</span><span>Aryalayl</span></div>
+        <div class="gpb-page-running-head" ${dirAttr}><span>${escapeHtml(bookTitle)}</span><span class="arabic">ارياليل</span></div>
         <div class="gpb-page-content" style="display:grid;place-items:center;opacity:0.55;text-align:center;">
           <div>
             <div class="arabic" style="font-size:2.1rem;color:var(--gpb-accent);">ارياليل</div>
             <p style="font-size:0.88rem;margin-top:0.5rem;">${escapeHtml(endText)}</p>
           </div>
         </div>
-        <div class="gpb-page-footer" ${dirAttr}><span>Aryalayl Digital Books</span><span>${pageNumber}</span></div>
+        <div class="gpb-page-footer" ${dirAttr}><span>${state.langMode === 'ar' ? 'مكتبة ارياليل الرقمية' : state.langMode === 'en' ? 'ارياليل Digital Books' : 'Buku Digital ارياليل'}</span><span>${pageNumber}</span></div>
       `;
     }
 
@@ -669,10 +669,10 @@
         window.ARYALAYL_DATA_I18N?.getLocalizedKitabList?.(coverLang)?.find((k) => k.id === kitab.id) || kitab;
       const editionFooter =
         state.langMode === 'ar'
-          ? 'أرياليل · طبعة الموسوعة الرقمية'
+          ? 'ارياليل · طبعة الموسوعة الرقمية'
           : state.langMode === 'en'
-          ? 'Aryalayl · Digital Encyclopedia Edition'
-          : 'Aryalayl · Edisi Ensiklopedia Digital';
+          ? 'ارياليل · Digital Encyclopedia Edition'
+          : 'ارياليل · Edisi Ensiklopedia Digital';
 
       return `
         <div class="gpb-page-running-head" ${dirAttr}><span>${escapeHtml(editionNote)}</span><span>@aryalayl</span></div>

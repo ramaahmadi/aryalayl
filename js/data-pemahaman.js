@@ -361,15 +361,15 @@ window.ARYALAYL_MADZHAB_TOPICS = [
   }
 ];
 
-/* Koleksi Kurasi Quotes Islami dari seluruh komponen Aryalayl */
+/* Koleksi Kurasi Quotes Islami dari seluruh komponen ارياليل */
 window.ARYALAYL_QUOTES = [
   {
     id: 'q-aryalayl-1',
     component: 'umum',
-    category: 'Filosofi Aryalayl · Malam & Cahaya',
+    category: 'Filosofi ارياليل · Malam & Cahaya',
     arabic: 'قُمِ اللَّيْلَ إِلَّا قَلِيلًا — وَفِي سُكُونِ اللَّيْلِ تَسْتَنِيرُ الْبَصَائِرُ',
     text: 'Di keheningan malam (Layl), hati yang letih kembali menemukan cahaya ilmu, doa, dan arah perjalanan hidupnya.',
-    source: 'Inspirasi QS. Al-Muzzammil: 2 · Identitas Aryalayl (ارياليل)',
+    source: 'Inspirasi QS. Al-Muzzammil: 2 · Identitas ارياليل',
     hashtags: '#Aryalayl #Tahajud #RefleksiMalam #CahayaIslam #QuotesIslami'
   },
   {

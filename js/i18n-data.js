@@ -215,7 +215,7 @@
         kitabRef: 'Al-Bidayah wa an-Nihayah Vol. 10–11',
         qCat: 'Historical Atlas · Baghdad',
         qText: 'The ink of scholars in the House of Wisdom illuminated humanity far longer than the palaces that sheltered them.',
-        qSrc: 'Reflections on Baghdad’s Golden Age · Aryalayl'
+        qSrc: 'Reflections on Baghdad’s Golden Age · ارياليل'
       }
     },
     'kairo': {
@@ -287,7 +287,7 @@
         kitabRef: 'Al-Bidayah wa an-Nihayah Vol. 9–11',
         qCat: 'Historical Atlas · Andalusia',
         qText: 'Andalusia taught the world that steadfast faith never stands at odds with artistic beauty, gardens, and intellectual depth.',
-        qSrc: 'Reflections on Cordoba & Granada · Aryalayl'
+        qSrc: 'Reflections on Cordoba & Granada · ارياليل'
       }
     },
     'konstantinopel': {
@@ -527,7 +527,7 @@
         kitabRef: 'Classical Archipelago Manuscript Tradition',
         qCat: 'Archipelago Route · Malacca',
         qText: 'Jawi script and scholarly treatises bound island nations separated by seas into a single language of faith and civilization.',
-        qSrc: 'Southeast Asian Islamic Literary Heritage · Aryalayl'
+        qSrc: 'Southeast Asian Islamic Literary Heritage · ارياليل'
       }
     },
     'demak-walisongo': {
@@ -686,7 +686,7 @@
         kitabRef: 'Bada’i az-Zuhur Vol. 5 & Four Schools Fiqh',
         qCat: 'Timeline · Ottomans & Archipelago',
         qText: 'From the shores of the Bosphorus to the Indonesian islands, tawhid unites hearts while honoring the beauty of every culture.',
-        qSrc: 'Ottoman & Archipelago Heritage · Aryalayl'
+        qSrc: 'Ottoman & Archipelago Heritage · ارياليل'
       }
     }
   };
@@ -1081,7 +1081,7 @@
   const QUOTES_I18N = {
     'q-aryalayl-1': {
       ar: { category: 'فلسفة أرياليل · الليل والنور', text: 'في سكون الليل تستنير البصائر، ويستعيد القلب المتعب نور العلم والدعاء وبوصلة الحياة.', source: 'مستلهم من سورة المزمل: 2 · هوية أرياليل' },
-      en: { category: 'Aryalayl Philosophy · Night & Light', text: 'In the stillness of the night (Layl), a weary heart rediscovers the light of sacred knowledge, prayer, and life’s direction.', source: 'Inspired by Qur’an 73:2 · Identity of Aryalayl (ارياليل)' }
+      en: { category: 'ارياليل Philosophy · Night & Light', text: 'In the stillness of the night (Layl), a weary heart rediscovers the light of sacred knowledge, prayer, and life’s direction.', source: 'Inspired by Qur’an 73:2 · Identity of ارياليل' }
     },
     'q-sirah-1': {
       ar: { category: 'السيرة النبوية · الهجرة', text: 'لا تحزن إن الله معنا — يقينٌ حوّل ضيق غار ثور إلى بوابة حضارة المدينة المنورة.', source: 'سورة التوبة: 40 · السيرة النبوية' },

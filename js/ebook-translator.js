@@ -622,7 +622,7 @@
 </head>
 <body>
   <header>
-    <p class="meta">ARYALAYL (ارياليل · @aryalayl) · E-BOOK 3 BAHASA (ARAB · INDONESIA · ENGLISH)</p>
+    <p class="meta">ارياليل · @aryalayl · E-BOOK 3 BAHASA (ARAB · INDONESIA · ENGLISH)</p>
     <h1>${escapeXml(title)}</h1>
     <p class="ar" dir="rtl">${escapeXml(kitab.arabicTitle)}</p>
     <p><strong>Pengarang:</strong> ${escapeXml(kitab.author)} · <strong>Cakupan:</strong> ${escapeXml(vol.subtitle)}</p>
@@ -649,7 +649,7 @@
     <dc:identifier id="bookid">${escapeXml(uid)}</dc:identifier>
     <dc:title>${escapeXml(title)} (E-Book 3 Bahasa)</dc:title>
     <dc:creator>${escapeXml(kitab.author)}</dc:creator>
-    <dc:publisher>Aryalayl (@aryalayl)</dc:publisher>
+    <dc:publisher>ارياليل (@aryalayl)</dc:publisher>
     <dc:language>id</dc:language>
     <dc:language>ar</dc:language>
     <dc:language>en</dc:language>
@@ -703,7 +703,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeXml(title)} · E-Book 3 Bahasa Aryalayl</title>
+  <title>${escapeXml(title)} · E-Book 3 Bahasa ارياليل</title>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; background: #09161b; color: #f4efe4; max-width: 920px; margin: 0 auto; padding: 2.5rem 1.4rem; line-height: 1.75; }
@@ -725,7 +725,7 @@
 </head>
 <body>
   <header>
-    <div class="meta">ARYALAYL (ارياليل · @aryalayl) · E-BOOK 3 BAHASA (ARAB · INDONESIA · ENGLISH)</div>
+    <div class="meta">ارياليل · @aryalayl · E-BOOK 3 BAHASA (ARAB · INDONESIA · ENGLISH)</div>
     <h1>${escapeXml(title)}</h1>
     <div class="ar" dir="rtl">${escapeXml(kitab.arabicTitle)}</div>
     <p><strong>Pengarang:</strong> ${escapeXml(kitab.author)} · <strong>Berkas:</strong> ${escapeXml(vol.cleanFileName || vol.fileName)}</p>

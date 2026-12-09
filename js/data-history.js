@@ -222,7 +222,7 @@ window.ARYALAYL_JOURNEYS = [
           category: 'Peta Sejarah · Baghdad',
           arabic: 'مِدَادُ الْعُلَمَاءِ يَبْقَى بَعْدَ فَنَاءِ الْعُرُوشِ',
           text: 'Tinta para ulama dan ilmuwan di Baitul Hikmah menerangi dunia jauh melampaui usia istana yang menaunginya.',
-          source: 'Refleksi Zaman Keemasan Baghdad · Aryalayl',
+          source: 'Refleksi Zaman Keemasan Baghdad · ارياليل',
           hashtags: '#Aryalayl #Baghdad #BaitulHikmah #GoldenAgeOfIslam'
         }
       },
@@ -294,7 +294,7 @@ window.ARYALAYL_JOURNEYS = [
           category: 'Peta Sejarah · Andalusia',
           arabic: 'الْأَنْدَلُسُ نُورٌ سَطَعَ فِي لَيْلِ أُورُوبَّا بِالْعِلْمِ وَالْجَمَالِ',
           text: 'Andalusia mengajarkan dunia bahwa iman yang kokoh tidak pernah memusuhi keindahan seni, taman air, dan kedalaman akal.',
-          source: 'Refleksi Peradaban Cordoba & Granada · Aryalayl',
+          source: 'Refleksi Peradaban Cordoba & Granada · ارياليل',
           hashtags: '#Aryalayl #Andalusia #Cordoba #Granada #SejarahIslam'
         }
       },
@@ -540,7 +540,7 @@ window.ARYALAYL_JOURNEYS = [
           category: 'Jalur Nusantara · Malaka',
           arabic: 'الْعِلْمُ يَصِلُ الْقُلُوبَ وَإِنْ تَبَاعَدَتِ الْبِحَارُ',
           text: 'Aksara Jawi dan kitab-kitab ulama menyatukan kepulauan yang terpisah lautan dalam satu bahasa iman dan peradaban.',
-          source: 'Khazanah Literasi Islam Asia Tenggara · Aryalayl',
+          source: 'Khazanah Literasi Islam Asia Tenggara · ارياليل',
           hashtags: '#Aryalayl #KesultananMalaka #AksaraJawi #SejarahNusantara'
         }
       },
@@ -712,7 +712,7 @@ window.ARYALAYL_TIMELINE = [
       category: 'Lini Masa · Utsmaniyah & Nusantara',
       arabic: 'الْإِسْلَامُ يَجْمَعُ الشُّعُوبَ عَلَى الْإِيمَانِ وَيَحْفَظُ جَمَالَ كُلِّ لِسَانٍ وَثَقَافَةٍ',
       text: 'Dari tepian Bosporus hingga kepulauan Nusantara, tauhid menyatukan hati umat sambil memuliakan keindahan setiap budaya.',
-      source: 'Khazanah Sejarah Utsmaniyah & Nusantara · Aryalayl',
+      source: 'Khazanah Sejarah Utsmaniyah & Nusantara · ارياليل',
       hashtags: '#Aryalayl #Utsmaniyah #IslamNusantara #SejarahPeradaban'
     }
   }

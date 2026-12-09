@@ -153,7 +153,7 @@
     ctx.textAlign = 'center';
     ctx.fillStyle = th.accent;
     ctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText((state.quote.category || 'ARYALAYL · KHAZANAH ISLAM').toUpperCase(), W / 2, topY + 14);
+    ctx.fillText((state.quote.category || 'ارياليل · KHAZANAH ISLAM').toUpperCase(), W / 2, topY + 14);
 
     // Thin divider
     ctx.strokeStyle = th.accentSoft;
@@ -222,21 +222,17 @@
       cursorY += sourceLH;
     }
 
-    // Bottom Brand Footer (Aryalayl — ارياليل · @aryalayl) safely inside inner frame
+    // Bottom Brand Footer (ارياليل · @aryalayl) safely inside inner frame
     const footerY = H - (isStory ? 242 : 216);
     drawGeometricOrnament(ctx, W / 2, footerY - 34, 7, th.accent);
 
-    ctx.fillStyle = th.accent;
-    ctx.font = '600 35px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('ARYALAYL · @aryalayl', W / 2, footerY + 14);
-
     ctx.fillStyle = th.textArabic;
-    ctx.font = '30px "Amiri", serif';
-    ctx.fillText('ارياليل', W / 2, footerY + 50);
+    ctx.font = '700 44px "Amiri", serif';
+    ctx.fillText('ارياليل', W / 2, footerY + 26);
 
     ctx.fillStyle = th.textMuted;
     ctx.font = '500 18px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('instagram.com/aryalayl · Sejarah & Khazanah Islam', W / 2, footerY + 82);
+    ctx.fillText('@aryalayl · instagram.com/aryalayl · Sejarah & Khazanah Islam', W / 2, footerY + 72);
   }
 
   const CAPTION_REFLECTIONS = {
@@ -340,7 +336,7 @@
     },
     malam: {
       id: [
-        'Nama Aryalayl (ارياليل) terinspirasi dari keheningan malam—waktu ketika hiruk-pikuk dunia mereda dan doa terasa begitu dekat ke langit. Di saat mata dunia terpejam, sujud serta munajat yang lirih sering kali menjadi awal ketenangan jiwa.',
+        'Nama ارياليل terinspirasi dari keheningan malam—waktu ketika hiruk-pikuk dunia mereda dan doa terasa begitu dekat ke langit. Di saat mata dunia terpejam, sujud serta munajat yang lirih sering kali menjadi awal ketenangan jiwa.',
         'Simpan catatan kecil malam ini untuk berbincang dengan Allah tanpa perlu merangkai kata yang indah, cukup sampaikan seluruh harap dan lelahmu dengan tulus.'
       ],
       ar: [
@@ -348,14 +344,14 @@
         'اجعل لك خلوةً قصيرة مع الله هذه الليلة، وابثث فيها دعاءك بصدق؛ فالدعوات الصامتة في جوف الليل تفتح أبواب الفرج.'
       ],
       en: [
-        'The name Aryalayl draws from the quiet stillness of night—the hour when worldly noise fades and heartfelt prayer rises unobstructed. In those peaceful moments, weary hearts rediscover clarity and strength.',
+        'The name ارياليل draws from the quiet stillness of night—the hour when worldly noise fades and heartfelt prayer rises unobstructed. In those peaceful moments, weary hearts rediscover clarity and strength.',
         'Set aside a few unhurried minutes tonight to speak candidly with Allah; sincere whispers in the dark often become tomorrow’s answered light.'
       ]
     },
     sirah: {
       id: [
         'Perjalanan Sirah Nabawiyah mengajarkan bahwa keteguhan iman bukan berarti bebas dari rintangan, melainkan keberanian melangkah bersama keyakinan penuh kepada pertolongan Allah. Dari lembah Makkah hingga cahaya Madinah, setiap fase penuh dengan keteladanan strategis sekaligus kelembutan akhlak.',
-        'Pelajari kronologi lengkap hijrah dan perjalanan dakwah Nabi ﷺ pada peta interaktif dan ensiklopedia kitab di Aryalayl agar sejarah tidak sekadar terbaca, tetapi hidup di hati kita.'
+        'Pelajari kronologi lengkap hijrah dan perjalanan dakwah Nabi ﷺ pada peta interaktif dan ensiklopedia kitab di ارياليل agar sejarah tidak sekadar terbaca, tetapi hidup di hati kita.'
       ],
       ar: [
         'تعلّمنا السيرة النبوية أن الثبات على الحق لا يعني غياب التحديات، بل يعني اليقين بمعية الله ولطفه في أشد الساعات، كما ظهر في رحلة الهجرة من مكة إلى المدينة.',
@@ -363,7 +359,7 @@
       ],
       en: [
         'The Prophetic Sirah shows us that steadfast faith is not the absence of hardship, but unwavering trust in Allah’s company through every narrow pass—from Makkah to the flourishing society of Madinah.',
-        'Explore the full journey across our interactive historical atlas and multi-volume Sirah library on Aryalayl.'
+        'Explore the full journey across our interactive historical atlas and multi-volume Sirah library on ارياليل.'
       ]
     },
     sejarah: {
@@ -377,7 +373,7 @@
       ],
       en: [
         'Studying Islamic history widens our perspective beyond fleeting headlines, letting us trace patterns of rise, resilience, and renewal recorded by masters like Ibn Kathir and Ibn Iyas.',
-        'Browse complete historical chronicles and route maps on Aryalayl so past wisdom becomes clarity for the road ahead.'
+        'Browse complete historical chronicles and route maps on ارياليل so past wisdom becomes clarity for the road ahead.'
       ]
     },
     fikih: {
@@ -391,7 +387,7 @@
       ],
       en: [
         'Exploring Comparative Fiqh across the four classical schools reveals the intellectual rigor and deep humility of our scholars. Respectful difference in legal details is a legacy of breadth and mercy, never division.',
-        'Read the full 6-volume Jurisprudence of the Four Madhhabs on Aryalayl to worship with deeper understanding and grace.'
+        'Read the full 6-volume Jurisprudence of the Four Madhhabs on ارياليل to worship with deeper understanding and grace.'
       ]
     },
     ilmu: {
@@ -502,8 +498,8 @@
     const themeKey = resolveCaptionThemeKey(state.quote);
     const themePack = CAPTION_REFLECTIONS[themeKey] || CAPTION_REFLECTIONS.ilmu;
     const paras = themePack[lang] || themePack.id;
-    const cleanCat = (state.quote.category || 'Aryalayl · Renungan Islami').trim();
-    const sourceLine = state.quote.source ? state.quote.source.trim() : 'Aryalayl (ارياليل)';
+    const cleanCat = (state.quote.category || 'ارياليل · Renungan Islami').trim();
+    const sourceLine = state.quote.source ? state.quote.source.trim() : 'ارياليل';
 
     const parts = [];
     if (lang === 'ar') {
@@ -514,27 +510,27 @@
       parts.push(paras[1]);
       parts.push('');
       parts.push(`📖 المرجع الملهم: ${sourceLine}`);
-      parts.push('🌙 اكتشف الخرائط التاريخية وموسوعة الـ 25 كتاباً عبر أرياليل (ارياليل) · @aryalayl');
+      parts.push('🌙 اكتشف الخرائط التاريخية وموسوعة الـ 25 كتاباً عبر أرياليل · @aryalayl');
       parts.push('🔗 https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA==');
     } else if (lang === 'en') {
-      parts.push(`✨ Aryalayl Evening Reflection | ${cleanCat}`);
+      parts.push(`✨ ارياليل Evening Reflection | ${cleanCat}`);
       parts.push('');
       parts.push(paras[0]);
       parts.push('');
       parts.push(paras[1]);
       parts.push('');
       parts.push(`📖 Inspired by: ${sourceLine}`);
-      parts.push('🌙 Explore the interactive Islamic atlas & 25-volume classic library on Aryalayl (ارياليل) · @aryalayl');
+      parts.push('🌙 Explore the interactive Islamic atlas & 25-volume classic library on ارياليل · @aryalayl');
       parts.push('🔗 https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA==');
     } else {
-      parts.push(`✨ Renungan Malam Aryalayl | ${cleanCat}`);
+      parts.push(`✨ Renungan Malam ارياليل | ${cleanCat}`);
       parts.push('');
       parts.push(paras[0]);
       parts.push('');
       parts.push(paras[1]);
       parts.push('');
       parts.push(`📖 Terinspirasi dari: ${sourceLine}`);
-      parts.push('🌙 Simpan, amalkan & jelajahi peta sejarah serta 25 jilid kitab klasik lengkap di Aryalayl (ارياليل) · @aryalayl');
+      parts.push('🌙 Simpan, amalkan & jelajahi peta sejarah serta 25 jilid kitab klasik lengkap di ارياليل · @aryalayl');
       parts.push('🔗 https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA==');
     }
 
@@ -570,14 +566,14 @@
         const file = new File([blob], `aryalayl-quote-${state.format}.png`, { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({
-            title: 'Aryalayl (ارياليل) — Kutipan Islami',
+            title: 'ارياليل — Kutipan Islami',
             text: caption,
             files: [file]
           });
           return;
         }
         await navigator.share({
-          title: 'Aryalayl (ارياليل) — Kutipan Islami',
+          title: 'ارياليل — Kutipan Islami',
           text: caption,
           url: window.location.href
         });
@@ -653,10 +649,10 @@
     state.quote = {
       id: quoteObj.id || quoteObj.quoteId || '',
       component: quoteObj.component || '',
-      category: quoteObj.category || 'Aryalayl · Kutipan Islami',
+      category: quoteObj.category || 'ارياليل · Kutipan Islami',
       arabic: quoteObj.arabic || '',
       text: quoteObj.text || '',
-      source: quoteObj.source || 'Aryalayl (ارياليل)',
+      source: quoteObj.source || 'ارياليل',
       hashtags: quoteObj.hashtags || '#Aryalayl #QuotesIslami #SejarahIslam'
     };
 

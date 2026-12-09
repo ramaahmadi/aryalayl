@@ -55,9 +55,9 @@
         ar: 'الرسوم التوضيحية وخرائط التاريخ',
         en: 'Illustrations & Historical Maps'
       },
-      'Pengembangan Umum Aryalayl': {
+      'Pengembangan Umum ارياليل': {
         ar: 'التطوير العام لمنصة أرياليل',
-        en: 'General Aryalayl Development'
+        en: 'General ارياليل Development'
       }
     };
     const lang = window.AryalaylI18n?.getLang?.() || 'id';
@@ -73,7 +73,7 @@
       const noteLine = note ? `\nالدعاء / الرسالة: "${note}"` : '';
       return (
         `السلام عليكم ورحمة الله إدارة أرياليل،\n` +
-        `أرغب (${sender}) في التبرع لدعم تطوير موقع أرياليل (ارياليل):\n` +
+        `أرغب (${sender}) في التبرع لدعم تطوير موقع أرياليل:\n` +
         `• القيمة: ${formatIdr(state.amountIdr)} (${formatUsdApprox(state.amountIdr)})\n` +
         `• التخصيص: ${purp}${noteLine}\n\n` +
         `يرجى تزويدي بوسيلة التحويل الرسمية. جزاكم الله خيراً كثيراً.`
@@ -83,8 +83,8 @@
       const sender = state.donorName.trim() || 'Servant of Allah';
       const noteLine = note ? `\nPrayer / Note: "${note}"` : '';
       return (
-        `Assalamu'alaikum Aryalayl Admin,\n` +
-        `I (${sender}) would like to make a donation to support Aryalayl (ارياليل):\n` +
+        `Assalamu'alaikum ارياليل Admin,\n` +
+        `I (${sender}) would like to make a donation to support ارياليل:\n` +
         `• Amount: ${formatIdr(state.amountIdr)} (${formatUsdApprox(state.amountIdr)})\n` +
         `• Focus: ${purp}${noteLine}\n\n` +
         `Please share the official transfer / QRIS details. Jazakumullahu khairan katsiran.`
@@ -93,8 +93,8 @@
     const sender = state.donorName.trim() || 'Hamba Allah';
     const noteLine = note ? `\nDoa / Pesan: "${note}"` : '';
     return (
-      `Assalamu'alaikum Admin Aryalayl,\n` +
-      `Saya (${sender}) ingin berdonasi untuk pengembangan website Aryalayl (ارياليل):\n` +
+      `Assalamu'alaikum Admin ارياليل,\n` +
+      `Saya (${sender}) ingin berdonasi untuk pengembangan website ارياليل:\n` +
       `• Nominal: ${formatIdr(state.amountIdr)} (${formatUsdApprox(state.amountIdr)})\n` +
       `• Fokus: ${state.purpose}${noteLine}\n\n` +
       `Mohon info metode transfer/QRIS tujuan resminya. Jazakumullahu khairan katsiran.`
@@ -125,7 +125,7 @@
     const qrisHtml = ARYALAYL_DONATE_CONFIG.qrisImageUrl
       ? `
         <div class="donate-qris-wrap">
-          <img src="${ARYALAYL_DONATE_CONFIG.qrisImageUrl}" alt="QRIS Resmi Aryalayl" />
+          <img src="${ARYALAYL_DONATE_CONFIG.qrisImageUrl}" alt="QRIS Resmi ارياليل" />
           <small>QRIS ${ARYALAYL_DONATE_CONFIG.instagramHandle}</small>
         </div>
       `
@@ -232,7 +232,7 @@
 
     const summaryEl = document.getElementById('donateSummaryLive');
     if (summaryEl) {
-      const donateShort = pick('Donasi Aryalayl', 'تبرع أرياليل', 'Aryalayl Donation');
+      const donateShort = pick('Donasi ارياليل', 'تبرع أرياليل', 'ارياليل Donation');
       summaryEl.innerHTML = `
         <span>${donateShort}</span>
         <strong>${formatIdr(state.amountIdr)} <small>(${formatUsdApprox(state.amountIdr)})</small></strong>
@@ -301,13 +301,13 @@
 
     ctx.fillStyle = '#c4d0d1';
     ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('KARTU APRESIASI · SAHABAT ILMU ARYALAYL', 540, 265);
+    ctx.fillText('KARTU APRESIASI · SAHABAT ILMU', 540, 265);
 
     ctx.fillStyle = '#ffffff';
     ctx.font = '700 54px "Cormorant Garamond", Georgia, serif';
     ctx.fillText('Jazakumullahu Khairan Katsiran', 540, 395);
 
-    const supporter = state.donorName.trim() || 'Sahabat Ilmu Aryalayl';
+    const supporter = state.donorName.trim() || 'Sahabat Ilmu ارياليل';
     ctx.fillStyle = '#e5c98f';
     ctx.font = '700 44px "Cormorant Garamond", Georgia, serif';
     ctx.fillText(supporter, 540, 480);

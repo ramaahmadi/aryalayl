@@ -525,12 +525,9 @@ body.keyboard-nav :focus-visible {
     height: 34px;
   }
 
-  .brand-name {
-    font-size: 1.15rem;
-  }
-
   .brand-arabic {
-    font-size: 1rem;
+    font-size: 1.38rem;
+    font-weight: 700;
   }
 
   .brand-tagline {
@@ -1157,10 +1154,6 @@ html[data-theme="parchment"] .site-header.scrolled {
   box-shadow: 0 8px 26px rgba(24, 36, 40, 0.08);
 }
 
-html[data-theme="parchment"] .brand-name {
-  color: #182428;
-}
-
 html[data-theme="parchment"] .brand-arabic {
   color: #8c5e19;
 }
@@ -1739,12 +1732,9 @@ html[dir="rtl"] .dossier-card {
     height: 30px;
   }
 
-  .brand-name {
-    font-size: 1.04rem;
-  }
-
   .brand-arabic {
-    font-size: 0.92rem;
+    font-size: 1.24rem;
+    font-weight: 700;
   }
 
   .site-lang-select {

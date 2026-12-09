@@ -173,7 +173,7 @@
       id: {
         category: 'Quote Harian · Curhat di Sepertiga Malam',
         text: 'Ada beban yang tak sanggup dipahami sahabat terdekat sekali pun. Lipat masalahmu, gelar sajadah di hening malam, dan ceritakan semuanya kepada Yang Maha Mendengar.',
-        source: 'QS. Al-Isra’: 79 · Identitas Malam Aryalayl'
+        source: 'QS. Al-Isra’: 79 · Identitas Malam ارياليل'
       },
       ar: {
         category: 'اقتباس اليوم · مناجاة الليل',
@@ -183,7 +183,7 @@
       en: {
         category: 'Daily Quote · Midnight Confiding',
         text: 'There are burdens even your closest friend cannot fully grasp. Roll out your prayer mat in the quiet night and whisper everything to the All-Hearing.',
-        source: 'Qur’an 17:79 · Night Stillness of Aryalayl'
+        source: 'Qur’an 17:79 · Night Stillness of ارياليل'
       }
     },
     {

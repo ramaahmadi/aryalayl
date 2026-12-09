@@ -556,7 +556,7 @@
     document.title =
       validPageId === 'beranda' || !pageShort
         ? t('doc.homeTitle')
-        : `${pageShort} — Aryalayl (ارياليل)`;
+        : `${pageShort} — ارياليل`;
   }
 
   function navigateToPage(pageId, updateHash = true) {
