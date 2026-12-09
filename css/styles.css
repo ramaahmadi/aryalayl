@@ -2487,3 +2487,298 @@ html[data-theme="night"] .portal-card-cta {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   Aryalayl Arabic Calligraphy Logo Crest & Donate / Support System
+   ========================================================================== */
+.brand-mark-crest {
+  width: 48px;
+  height: 48px;
+  padding: 2px;
+  background: transparent;
+  border: none;
+}
+
+.brand-logo-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+}
+
+.hero-crest-logo {
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
+}
+
+.header-donate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(229, 201, 143, 0.42);
+  background: rgba(198, 151, 73, 0.14);
+  color: var(--gold-300);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.header-donate-btn:hover {
+  background: rgba(198, 151, 73, 0.28);
+  color: #ffffff;
+  border-color: var(--gold-300);
+}
+
+.header-donate-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* Support & Donate Banner inside Beranda Directory */
+.support-banner {
+  margin-top: 2rem;
+  padding: 1.65rem 1.85rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #0d222a 0%, #14323d 100%);
+  border: 1px solid rgba(229, 201, 143, 0.3);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.support-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex: 1;
+  min-width: 280px;
+}
+
+.support-logo-emblem {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.38));
+}
+
+.support-banner-left h3 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.35rem;
+}
+
+.support-banner-left p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-on-dark-muted);
+  max-width: 58ch;
+  margin: 0;
+}
+
+.support-banner-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.7rem;
+}
+
+.support-quick-pills {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.support-banner .filter-chip {
+  background: rgba(9, 22, 27, 0.72);
+  color: var(--gold-300);
+  border-color: rgba(229, 201, 143, 0.3);
+}
+
+.support-banner .filter-chip:hover {
+  background: var(--gold-500);
+  color: #09161b;
+}
+
+/* Donate & Support Modal */
+.donate-modal-dialog {
+  width: min(680px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.donate-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.donate-modal-logo {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.donate-modal-body {
+  padding: 1.4rem 1.6rem 1.75rem;
+}
+
+.donate-form-stage,
+.donate-confirm-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.donate-custom-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.donate-currency-prefix {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--gold-600);
+}
+
+html[data-theme="night"] .donate-currency-prefix {
+  color: var(--gold-300);
+}
+
+.donate-summary-pill {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(198, 151, 73, 0.14);
+  border: 1px solid rgba(198, 151, 73, 0.3);
+  font-size: 0.78rem;
+}
+
+.donate-summary-pill strong {
+  color: var(--gold-300);
+  font-size: 0.96rem;
+}
+
+.donate-inputs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.donate-direct-ig-note {
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: rgba(198, 151, 73, 0.1);
+  border: 1px solid rgba(198, 151, 73, 0.28);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.donate-direct-ig-note strong {
+  display: block;
+  color: var(--gold-300);
+  margin-bottom: 0.3rem;
+}
+
+.donate-direct-ig-note p {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
+.donate-qris-wrap {
+  text-align: center;
+  padding: 0.75rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+}
+
+.donate-qris-wrap img {
+  max-width: 210px;
+  margin: 0 auto 0.4rem;
+  border-radius: 6px;
+}
+
+.donate-bank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.donate-bank-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+}
+
+.donate-bank-item span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.donate-ext-links,
+.donate-submit-row,
+.donate-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.donate-blessing-head {
+  text-align: center;
+  padding: 0.75rem 0.5rem 0.25rem;
+}
+
+.donate-blessing-head h4 {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  margin: 0.25rem 0 0.4rem;
+}
+
+.donate-blessing-head p {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  margin: 0 auto;
+  max-width: 52ch;
+}
+
+@media (max-width: 760px) {
+  .header-donate-btn span {
+    display: none;
+  }
+
+  .support-banner-actions {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .donate-inputs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-crest-logo {
+    width: 60px;
+    height: 60px;
+  }
+}

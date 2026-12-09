@@ -24,7 +24,8 @@
     href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/styles.css?v=11" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/aryalayl-logo.svg" />
+  <link rel="stylesheet" href="css/styles.css?v=12" />
   <link rel="stylesheet" href="css/devices-theme.css?v=8" />
   <link rel="stylesheet" href="css/playbooks-reader.css?v=9" />
 </head>
@@ -33,12 +34,8 @@
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="#beranda" class="brand" data-page-link="beranda" aria-label="Aryalayl Beranda">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="6" y="6" width="16" height="16" rx="1.5" />
-            <rect x="6" y="6" width="16" height="16" rx="1.5" transform="rotate(45 14 14)" />
-            <circle cx="14" cy="14" r="3.2" fill="currentColor" stroke="none" />
-          </svg>
+        <span class="brand-mark brand-mark-crest" aria-hidden="true">
+          <img src="assets/images/aryalayl-logo.svg" alt="Logo Kaligrafi Arab Aryalayl (ارياليل)" class="brand-logo-svg" />
         </span>
         <span class="brand-text">
           <span class="brand-title-row">
@@ -100,6 +97,13 @@
           </svg>
         </button>
 
+        <button type="button" class="header-donate-btn" id="headerDonateBtn" data-open-donate aria-label="Dukung dan Donasi untuk Aryalayl">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span>Donasi</span>
+        </button>
+
         <button type="button" class="btn btn-primary" id="headerShareStudioBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="18" cy="5" r="3" />
@@ -151,8 +155,11 @@
             </h1>
 
             <div class="hero-arabic-calligraphy">
-              <span class="arabic">ارياليل</span>
-              <span class="hero-letters-breakdown">Alif · Ra · Ya · Alif · Lam · Ya · Lam</span>
+              <img src="assets/images/aryalayl-logo.svg" alt="Lambang Kaligrafi Arab Aryalayl (ارياليل)" class="hero-crest-logo" />
+              <div>
+                <span class="arabic">ارياليل</span>
+                <span class="hero-letters-breakdown">Alif · Ra · Ya · Alif · Lam · Ya · Lam</span>
+              </div>
             </div>
 
             <div class="hero-ig-strip">
@@ -283,6 +290,31 @@
               <p>Galeri kutipan Islami pilihan &amp; generator kartu 1080p untuk Story, Feed, dan media sosial.</p>
               <span class="portal-card-cta">Buka Halaman →</span>
             </a>
+          </div>
+
+          <!-- Support & Donate Card on Beranda -->
+          <div class="support-banner">
+            <div class="support-banner-left">
+              <img src="assets/images/aryalayl-logo.svg" alt="Logo Aryalayl (ارياليل)" class="support-logo-emblem" />
+              <div>
+                <span class="section-eyebrow" style="margin-bottom:0.35rem;">Wakaf &amp; Dukungan Komunitas</span>
+                <h3>Dukung Keberlanjutan Aryalayl (ارياليل)</h3>
+                <p>
+                  Seluruh kitab klasik (25 jilid), peta sejarah, dan studio kutipan ini disediakan gratis tanpa iklan.
+                  Dukungan Anda membantu biaya server, riset terjemahan 3 bahasa, dan pelestarian pustaka digital.
+                </p>
+              </div>
+            </div>
+            <div class="support-banner-actions">
+              <div class="support-quick-pills">
+                <button type="button" class="filter-chip" data-open-donate="25000">Rp 25rb</button>
+                <button type="button" class="filter-chip" data-open-donate="50000">Rp 50rb</button>
+                <button type="button" class="filter-chip" data-open-donate="100000">Rp 100rb</button>
+              </div>
+              <button type="button" class="btn btn-primary" data-open-donate>
+                ♥ Donasi &amp; Support Web
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -581,6 +613,9 @@
       <div class="footer-grid">
         <div class="footer-col">
           <div class="brand" style="margin-bottom:0.85rem;">
+            <span class="brand-mark brand-mark-crest" aria-hidden="true">
+              <img src="assets/images/aryalayl-logo.svg" alt="Logo Kaligrafi Arab Aryalayl (ارياليل)" class="brand-logo-svg" />
+            </span>
             <span class="brand-text">
               <span class="brand-title-row">
                 <span class="brand-name">Aryalayl</span>
@@ -643,6 +678,9 @@
             </button>
             <button type="button" class="btn-ghost-light" data-toggle-tv>
               <span class="tv-btn-label">Mode Smart TV</span>
+            </button>
+            <button type="button" class="btn-ghost-gold" data-open-donate>
+              ♥ Dukung &amp; Donasi
             </button>
           </div>
         </div>
@@ -958,6 +996,110 @@
     </div>
   </div>
 
+  <!-- ======================== MODAL 3: DUKUNG & DONASI ARYALAYL ======================== -->
+  <div class="modal-backdrop" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="donateModalTitle">
+    <div class="modal-dialog donate-modal-dialog">
+      <div class="modal-header">
+        <div class="donate-header-brand">
+          <img src="assets/images/aryalayl-logo.svg" alt="Logo Kaligrafi Arab Aryalayl (ارياليل)" class="donate-modal-logo" />
+          <div class="modal-title-wrap">
+            <h3 id="donateModalTitle">Dukung &amp; Wakaf Pengembangan Aryalayl</h3>
+            <span>Jariyah Ilmu · Menjaga 25 Kitab Klasik, Atlas Sejarah &amp; Konten Gratis Tanpa Iklan</span>
+          </div>
+        </div>
+        <button type="button" class="modal-close" id="donateCloseBtn" aria-label="Tutup jendela donasi">✕</button>
+      </div>
+
+      <div class="donate-modal-body">
+        <div class="donate-form-stage" id="donateFormStage">
+          <div class="control-block">
+            <label>1. Pilih Jenis Dukungan</label>
+            <div class="pill-selector">
+              <button type="button" class="pill-option active" data-donate-freq="once">Sekali (Infaq Ilmu)</button>
+              <button type="button" class="pill-option" data-donate-freq="monthly">Bulanan (Sahabat Ilmu)</button>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <label>2. Pilih Nominal Dukungan</label>
+            <div class="pill-selector">
+              <button type="button" class="pill-option" data-donate-amount="25000">Rp 25.000</button>
+              <button type="button" class="pill-option active" data-donate-amount="50000">Rp 50.000</button>
+              <button type="button" class="pill-option" data-donate-amount="100000">Rp 100.000</button>
+              <button type="button" class="pill-option" data-donate-amount="250000">Rp 250.000</button>
+              <button type="button" class="pill-option" data-donate-amount="500000">Rp 500.000</button>
+              <button type="button" class="pill-option" id="donateCustomTrigger">Nominal Lain</button>
+            </div>
+            <div class="donate-custom-row">
+              <span class="donate-currency-prefix">Rp</span>
+              <input type="number" id="donateCustomInput" class="reader-search-input" min="5000" step="5000" value="50000" aria-label="Nominal donasi custom dalam Rupiah" />
+              <div class="donate-summary-pill" id="donateSummaryLive"></div>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <label>3. Fokus Alokasi Dukungan</label>
+            <div class="pill-selector">
+              <button type="button" class="pill-option active" data-donate-purpose="Operasional Server & Pustaka 25 Kitab">Server &amp; 25 Kitab</button>
+              <button type="button" class="pill-option" data-donate-purpose="Riset Terjemahan 3 Bahasa">Riset &amp; Terjemahan</button>
+              <button type="button" class="pill-option" data-donate-purpose="Ilustrasi & Peta Sejarah">Ilustrasi &amp; Peta</button>
+              <button type="button" class="pill-option" data-donate-purpose="Pengembangan Umum Aryalayl">Pengembangan Umum</button>
+            </div>
+          </div>
+
+          <div class="donate-inputs-grid">
+            <div class="control-block">
+              <label for="donateNameInput">Nama / Inisial (Opsional)</label>
+              <input type="text" id="donateNameInput" class="reader-search-input" style="width:100%;" placeholder="Contoh: Hamba Allah / Ahmad" />
+            </div>
+            <div class="control-block">
+              <label for="donateNoteInput">Doa atau Pesan Dukungan (Opsional)</label>
+              <input type="text" id="donateNoteInput" class="reader-search-input" style="width:100%;" placeholder="Semoga bermanfaat bagi umat..." />
+            </div>
+          </div>
+
+          <div id="donateChannelsBox"></div>
+
+          <div class="donate-submit-row">
+            <button type="button" class="btn btn-primary" id="donateProceedBtn" style="flex:1;">
+              Lanjutkan &amp; Buat Konfirmasi Donasi →
+            </button>
+          </div>
+        </div>
+
+        <div class="donate-confirm-stage" id="donateConfirmStage" style="display:none;">
+          <div class="donate-blessing-head">
+            <div class="arabic" style="font-size:1.75rem;color:var(--gold-300);">جَزَاكُمُ اللَّهُ خَيْرًا كَثِيرًا</div>
+            <h4>Terima Kasih atas Niat Mulia Anda</h4>
+            <p>Salin pesan konfirmasi di bawah ini dan kirimkan ke pesan resmi Instagram <strong>@aryalayl</strong> untuk menerima rincian QRIS/rekening resmi, serta unduh Kartu Apresiasi Sahabat Ilmu Anda.</p>
+          </div>
+
+          <textarea id="donateConfirmMessage" class="share-textarea" readonly style="min-height:135px;"></textarea>
+
+          <div class="donate-confirm-actions">
+            <button type="button" class="btn btn-primary" id="donateCopyConfirmBtn">
+              Salin Pesan Konfirmasi
+            </button>
+            <a
+              href="https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA=="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              Kirim ke DM @aryalayl ↗
+            </a>
+            <button type="button" class="btn-ghost-gold" id="donateDownloadBadgeBtn">
+              Unduh Kartu Sahabat Ilmu (PNG)
+            </button>
+            <button type="button" class="btn btn-outline" id="donateEditBackBtn">
+              ← Ubah Nominal
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div class="toast" id="aryalaylToast" role="status" aria-live="polite"></div>
 
@@ -978,6 +1120,7 @@
   <script src="js/ebook-translator.js?v=8"></script>
   <script src="js/kitab-reader.js?v=10"></script>
   <script src="js/share-studio.js?v=8"></script>
+  <script src="js/donate-support.js?v=12"></script>
   <script src="js/device-ux.js?v=11"></script>
   <script src="js/app.js?v=11"></script>
 </body>

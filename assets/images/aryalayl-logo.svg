@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Logo Kaligrafi Arab Aryalayl (ارياليل)">
+  <defs>
+    <linearGradient id="aryGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faebc4" />
+      <stop offset="45%" stop-color="#dfb462" />
+      <stop offset="100%" stop-color="#9b6d27" />
+    </linearGradient>
+    <linearGradient id="aryGoldSoft" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b8883c" />
+      <stop offset="100%" stop-color="#fae9be" />
+    </linearGradient>
+    <radialGradient id="aryNight" cx="50%" cy="40%" r="62%">
+      <stop offset="0%" stop-color="#173845" />
+      <stop offset="62%" stop-color="#0b1f27" />
+      <stop offset="100%" stop-color="#061014" />
+    </radialGradient>
+    <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Rub al-Hizb 8-Pointed Illuminated Islamic Medallion -->
+  <g transform="translate(120,120)">
+    <rect x="-86" y="-86" width="172" height="172" rx="18" fill="url(#aryNight)" stroke="url(#aryGold)" stroke-width="3.6" />
+    <rect x="-86" y="-86" width="172" height="172" rx="18" transform="rotate(45)" fill="url(#aryNight)" stroke="url(#aryGold)" stroke-width="3.6" />
+    <circle cx="0" cy="0" r="89" fill="url(#aryNight)" stroke="url(#aryGoldSoft)" stroke-width="2" />
+    <circle cx="0" cy="0" r="81" fill="none" stroke="url(#aryGold)" stroke-opacity="0.38" stroke-width="1" stroke-dasharray="3 4" />
+  </g>
+
+  <!-- Nocturnal Hilal Crescent & Celestial Stars (Layl / Malam) -->
+  <path
+    d="M140,44 A20,20 0 1,0 162,70 A15.5,15.5 0 1,1 140,44 Z"
+    fill="url(#aryGold)"
+    opacity="0.94"
+  />
+  <path d="M86,51 L88.3,57 L94.3,59.3 L88.3,61.6 L86,67.6 L83.7,61.6 L77.7,59.3 L83.7,57 Z" fill="#faebc4" opacity="0.9" />
+  <circle cx="107" cy="49" r="1.9" fill="#e5c98f" opacity="0.72" />
+  <circle cx="171" cy="79" r="1.6" fill="#e5c98f" opacity="0.65" />
+
+  <!-- Authentic Right-to-Left Arabic Calligraphy: ا ر ي ا ل ي ل (Aryalayl) -->
+  <g transform="translate(5.5, 0)">
+    <g fill="none" stroke="url(#aryGold)" stroke-linecap="round" stroke-linejoin="round" filter="url(#goldGlow)">
+      <!-- 1. Alif Awal (ا) -->
+      <path d="M185,84 C186,102 186,118 184,135" stroke-width="7.4" />
+      <path d="M181,87 L186,83" stroke-width="4.2" />
+
+      <!-- 2. Ra (ر) curving smoothly downward and left -->
+      <path d="M168,118 C168,133 161,146 147,153" stroke-width="7.2" />
+
+      <!-- 3 & 4. Ya + Alif Ligature (يا) sweeping left then rising into tall Alif -->
+      <path d="M147,121 C146,131 139,135 131,135 C124,135 123,128 123,115 L123,84" stroke-width="7.4" />
+      <path d="M119,87 L124,83" stroke-width="4.2" />
+
+      <!-- 5, 6, 7. Lam + Ya + Final Lam (ليل - "Layl") with authentic left-sweeping bowl -->
+      <path d="M108,84 L108,125 C108,132 104,135 97,135 C92,135 90,130 90,122 C90,130 85,135 76,135 L69,135 L69,84 L69,138 C69,153 57,160 47,155 C42,152 40,147 41,142" stroke-width="7.4" />
+      <path d="M104,87 L109,83" stroke-width="4.2" />
+      <path d="M65,87 L70,83" stroke-width="4.2" />
+    </g>
+
+    <!-- Diamond Calligraphic Dots (Nuqath) & Subtle Diacritics -->
+    <g fill="#faebc4">
+      <!-- Dots under first Ya (يا) -->
+      <polygon points="141,145 144.4,148.4 141,151.8 137.6,148.4" />
+      <polygon points="132,145 135.4,148.4 132,151.8 128.6,148.4" />
+      <!-- Dots under second Ya (ليل) -->
+      <polygon points="93,145 96.4,148.4 93,151.8 89.6,148.4" />
+      <polygon points="84,145 87.4,148.4 84,151.8 80.6,148.4" />
+      <!-- Ornamental Sukun & Fathah calligrapher accents -->
+      <circle cx="89" cy="108" r="2.8" fill="none" stroke="#e5c98f" stroke-width="1.6" />
+      <path d="M163,106 L171,101" stroke="#e5c98f" stroke-width="2" stroke-linecap="round" />
+      <path d="M98,98 L104,94" stroke="#e5c98f" stroke-width="1.8" stroke-linecap="round" />
+    </g>
+  </g>
+
+  <!-- Bottom Illuminated Ribbon Arc & Latin Wordmark -->
+  <path d="M70,183 Q120,195 170,183" fill="none" stroke="url(#aryGold)" stroke-width="1.4" opacity="0.68" />
+  <text x="120" y="201" text-anchor="middle" fill="#e5c98f" font-family="Georgia, serif" font-size="11.5" font-weight="700" letter-spacing="3.8">ARYALAYL</text>
+</svg>
