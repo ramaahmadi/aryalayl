@@ -26,7 +26,7 @@
   />
   <link rel="icon" type="image/svg+xml" href="assets/images/aryalayl-logo.svg" />
   <link rel="stylesheet" href="css/styles.css?v=12" />
-  <link rel="stylesheet" href="css/devices-theme.css?v=13" />
+  <link rel="stylesheet" href="css/devices-theme.css?v=16" />
   <link rel="stylesheet" href="css/playbooks-reader.css?v=15" />
 </head>
 <body id="aryalayl-app-root">
@@ -84,19 +84,6 @@
           </svg>
         </button>
 
-        <button
-          type="button"
-          class="header-util-btn"
-          data-toggle-tv
-          aria-label="Aktifkan Mode Smart TV (Layar Besar & Remote D-Pad)"
-          title="Mode Smart TV & Remote D-Pad"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="7" width="20" height="15" rx="2" ry="2" />
-            <polyline points="17 2 12 7 7 2" />
-          </svg>
-        </button>
-
         <button type="button" class="header-donate-btn" id="headerDonateBtn" data-open-donate aria-label="Dukung dan Donasi untuk Aryalayl">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
@@ -138,8 +125,9 @@
       <div class="hero">
         <div class="hero-bg" aria-hidden="true">
           <img
+            id="heroBgImage"
             src="assets/images/hero-aryalayl.jpg"
-            alt="Pelataran arsitektur Islam klasik pada malam hari bermandikan cahaya lentera dan bulan sabit"
+            alt="Perpustakaan dan pelataran arsitektur Islam klasik Aryalayl di bawah langit malam bertabur bintang dan bulan sabit"
           />
         </div>
 
@@ -182,7 +170,7 @@
               Aryalayl menghimpun peta perjalanan sejarah Islam lintas benua, pembaca kitab klasik lengkap—dari
               <em>Al-Bidayah wa an-Nihayah</em>, <em>Bada’i az-Zuhur</em>, <em>Fikih Empat Madzhab</em>, hingga
               <em>Sirah Nabawiyah</em>—serta studio kutipan Islami yang selaras dengan nuansa malam <strong>@aryalayl</strong>,
-              adaptif di Mobile, Tablet, Desktop, hingga Smart TV.
+              adaptif di Mobile, Tablet, dan Desktop.
             </p>
 
             <div class="hero-actions">
@@ -580,8 +568,9 @@
 
         <div class="courtyard-interlude reveal">
           <img
-            src="assets/images/scholarly-courtyard.jpg"
-            alt="Pelataran madrasah klasik Islam bermandikan cahaya matahari pagi"
+            id="courtyardInterludeImage"
+            src="assets/images/hero-aryalayl.jpg"
+            alt="Pelataran perpustakaan klasik Islam Aryalayl bermandikan cahaya lentera malam"
           />
           <div class="courtyard-interlude-content">
             <h3>Sebarkan Ilmu dengan Estetika yang Bermartabat</h3>
@@ -676,9 +665,6 @@
             <button type="button" class="btn-ghost-light" data-toggle-theme>
               <span class="theme-btn-label">Tema: Malam @aryalayl</span>
             </button>
-            <button type="button" class="btn-ghost-light" data-toggle-tv>
-              <span class="tv-btn-label">Mode Smart TV</span>
-            </button>
             <button type="button" class="btn-ghost-gold" data-open-donate>
               ♥ Dukung &amp; Donasi
             </button>
@@ -688,7 +674,7 @@
 
       <div class="footer-bottom">
         <span>© 2026 Aryalayl (ارياليل · @aryalayl). Khazanah Sejarah, Kitab &amp; Pemahaman Islam.</span>
-        <span>Adaptif untuk Mobile, Tablet, Desktop, 4K &amp; Smart TV (Remote D-Pad).</span>
+        <span>Adaptif untuk Mobile, Tablet, Laptop &amp; Desktop.</span>
       </div>
     </div>
   </footer>
@@ -730,12 +716,6 @@
       <span>Quotes IG</span>
     </a>
   </nav>
-
-  <!-- Smart TV Remote Control Guide Pill -->
-  <div class="tv-remote-hint" aria-hidden="true">
-    <span>Mode Smart TV:</span>
-    <span>▲▼◄► Arahkan · OK/Enter Pilih · Back Tutup</span>
-  </div>
 
   <!-- ======================== MODAL 1: GOOGLE PLAY BOOKS–STYLE E-BOOK READER ======================== -->
   <div
@@ -1130,7 +1110,7 @@
   <script src="js/kitab-reader.js?v=10"></script>
   <script src="js/share-studio.js?v=8"></script>
   <script src="js/donate-support.js?v=14"></script>
-  <script src="js/device-ux.js?v=11"></script>
+  <script src="js/device-ux.js?v=16"></script>
   <script src="js/app.js?v=11"></script>
 </body>
 </html>

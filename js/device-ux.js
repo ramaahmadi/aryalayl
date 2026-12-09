@@ -1,25 +1,18 @@
 /* ==========================================================================
-   ARYALAYL — Multi-Device Adaptation Engine
+   ARYALAYL — Multi-Device & Theme Adaptation Engine
    - Harmonized Theme Toggle (Malam @aryalayl <-> Manuskrip Klasik)
-   - Smart TV Auto-Detection (Tizen, WebOS, Android TV, Fire TV, SmartTV)
-   - Smart TV Remote / D-Pad Spatial Arrow-Key Focus Navigation
-   - Mobile Bottom Navigation Scrollspy
+   - Theme-Aware Background Images (Hero & Courtyard match Malam / Terang)
+   - Keyboard Navigation Focus Accessibility
+   - Mobile Bottom Navigation Multi-Page Sync
    ========================================================================== */
 
 (function () {
   const THEME_KEY = 'aryalayl_theme_v2';
-  const TV_MODE_KEY = 'aryalayl_tv_mode_v1';
-
-  function detectSmartTvUA() {
-    const ua = navigator.userAgent || '';
-    return /(SMART-TV|SmartTV|Tizen|Web0S|WebOS|Android TV|BRAVIA|AFTB|AFTT|AFTS|AFTM|CrKey|AppleTV|Xbox|PlayStation|HbbTV|NetCast|Viera)/i.test(
-      ua
-    );
-  }
 
   /* ---------- Theme Management ---------- */
   function applyTheme(theme) {
     const valid = theme === 'parchment' ? 'parchment' : 'night';
+    const isNight = valid === 'night';
     document.documentElement.setAttribute('data-theme', valid);
     try {
       localStorage.setItem(THEME_KEY, valid);
@@ -27,11 +20,24 @@
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', valid === 'night' ? '#09161b' : '#f7f3ea');
+      metaTheme.setAttribute('content', isNight ? '#09161b' : '#f7f3ea');
+    }
+
+    // Swap Hero & Courtyard background images to match active Aryalayl theme
+    const heroImg = document.getElementById('heroBgImage');
+    if (heroImg) {
+      heroImg.src = isNight ? 'assets/images/hero-aryalayl.jpg' : 'assets/images/hero-aryalayl-day.jpg';
+      heroImg.alt = isNight
+        ? 'Perpustakaan dan pelataran arsitektur Islam klasik Aryalayl di bawah langit malam bertabur bintang dan bulan sabit'
+        : 'Perpustakaan manuskrip klasik Islam Aryalayl bermandikan cahaya pagi dan halaman lengkung Andalusia';
+    }
+
+    const courtyardImg = document.getElementById('courtyardInterludeImage');
+    if (courtyardImg) {
+      courtyardImg.src = isNight ? 'assets/images/hero-aryalayl.jpg' : 'assets/images/scholarly-courtyard.jpg';
     }
 
     document.querySelectorAll('[data-toggle-theme]').forEach((btn) => {
-      const isNight = valid === 'night';
       btn.setAttribute('aria-pressed', String(isNight));
       btn.setAttribute(
         'title',
@@ -49,143 +55,17 @@
     if (window.AryalaylToast) {
       window.AryalaylToast(
         next === 'night'
-          ? 'Tema Malam @aryalayl aktif — nyaman untuk OLED, Desktop & Smart TV.'
-          : 'Tema Manuskrip Klasik aktif.'
+          ? 'Tema Malam @aryalayl aktif — nyaman untuk OLED, Mobile & Desktop.'
+          : 'Tema Manuskrip Klasik aktif dengan latar halaman pagi.'
       );
     }
   }
 
-  /* ---------- Smart TV 10-Foot UI Mode ---------- */
-  function applyTvMode(enabled, notify = false) {
-    document.body.classList.toggle('tv-mode', enabled);
-    try {
-      localStorage.setItem(TV_MODE_KEY, enabled ? '1' : '0');
-    } catch {}
-
-    if (enabled) {
-      // Ensure dark living-room theme in TV mode for glare-free viewing
-      applyTheme('night');
-    }
-
-    document.querySelectorAll('[data-toggle-tv]').forEach((btn) => {
-      btn.classList.toggle('active', enabled);
-      btn.setAttribute('aria-pressed', String(enabled));
-      const label = btn.querySelector('.tv-btn-label');
-      if (label) label.textContent = enabled ? 'Mode Smart TV: Aktif' : 'Mode Smart TV';
-    });
-
-    if (notify && window.AryalaylToast) {
-      window.AryalaylToast(
-        enabled
-          ? 'Mode Smart TV aktif — gunakan tombol panah remote/D-Pad & Enter untuk bernavigasi.'
-          : 'Mode Smart TV dinonaktifkan.'
-      );
-    }
-  }
-
-  /* ---------- Spatial D-Pad / Arrow-Key Navigation for Smart TVs ---------- */
-  function getFocusableElements() {
-    const openModal = document.querySelector('.modal-backdrop.open');
-    const root = openModal || document.body;
-    const selector =
-      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
-    return Array.from(root.querySelectorAll(selector)).filter((el) => {
-      const rect = el.getBoundingClientRect();
-      const style = window.getComputedStyle(el);
-      return (
-        rect.width > 0 &&
-        rect.height > 0 &&
-        style.visibility !== 'hidden' &&
-        style.display !== 'none'
-      );
-    });
-  }
-
-  function findNextSpatialTarget(current, direction) {
-    const candidates = getFocusableElements().filter((el) => el !== current);
-    if (!candidates.length) return null;
-
-    const curRect = current.getBoundingClientRect();
-    const cx = curRect.left + curRect.width / 2;
-    const cy = curRect.top + curRect.height / 2;
-
-    let best = null;
-    let bestScore = Infinity;
-
-    for (const el of candidates) {
-      const r = el.getBoundingClientRect();
-      const tx = r.left + r.width / 2;
-      const ty = r.top + r.height / 2;
-      const dx = tx - cx;
-      const dy = ty - cy;
-
-      let primary = 0;
-      let orthogonal = 0;
-
-      if (direction === 'ArrowRight') {
-        if (dx <= 10) continue;
-        primary = dx;
-        orthogonal = Math.abs(dy);
-      } else if (direction === 'ArrowLeft') {
-        if (dx >= -10) continue;
-        primary = -dx;
-        orthogonal = Math.abs(dy);
-      } else if (direction === 'ArrowDown') {
-        if (dy <= 10) continue;
-        primary = dy;
-        orthogonal = Math.abs(dx);
-      } else if (direction === 'ArrowUp') {
-        if (dy >= -10) continue;
-        primary = -dy;
-        orthogonal = Math.abs(dx);
-      }
-
-      // Strongly prefer aligned elements along the movement axis
-      const score = primary + orthogonal * 2.4;
-      if (score < bestScore) {
-        bestScore = score;
-        best = el;
-      }
-    }
-
-    return best;
-  }
-
-  function initSpatialNavigation() {
+  /* ---------- Keyboard Navigation Focus Accessibility ---------- */
+  function initFocusAccessibility() {
     document.addEventListener('keydown', (e) => {
-      const activeTag = document.activeElement?.tagName?.toLowerCase();
-      const isTyping = activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select';
-
-      // Track keyboard/remote navigation for enhanced focus rings
-      if (e.key === 'Tab' || e.key.startsWith('Arrow')) {
+      if (e.key === 'Tab') {
         document.body.classList.add('keyboard-nav');
-      }
-
-      // Handle Smart TV Back keys (XF86Back / GoBack / BrowserBack / Backspace outside input)
-      if (
-        !isTyping &&
-        (e.key === 'GoBack' || e.key === 'BrowserBack' || e.key === 'XF86Back')
-      ) {
-        if (window.AryalaylReader) window.AryalaylReader.close();
-        if (window.AryalaylShare) window.AryalaylShare.close();
-        return;
-      }
-
-      // Spatial D-Pad arrow navigation active in TV mode (or Alt+Arrow on desktop)
-      const isTvActive = document.body.classList.contains('tv-mode');
-      if (!isTyping && (isTvActive || e.altKey) && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
-        const current = document.activeElement && document.activeElement !== document.body
-          ? document.activeElement
-          : getFocusableElements()[0];
-        if (!current) return;
-
-        const next = findNextSpatialTarget(current, e.key);
-        if (next) {
-          e.preventDefault();
-          next.focus({ preventScroll: true });
-          next.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
-        }
       }
     });
 
@@ -210,39 +90,25 @@
   }
 
   function init() {
-    // Default to harmonized nocturnal @aryalayl theme unless user saved 'parchment'
+    document.body.classList.remove('tv-mode');
+
     let savedTheme = 'night';
     try {
       savedTheme = localStorage.getItem(THEME_KEY) || 'night';
     } catch {}
     applyTheme(savedTheme);
 
-    // Auto-detect Smart TVs or restore saved TV mode
-    let savedTv = null;
-    try {
-      savedTv = localStorage.getItem(TV_MODE_KEY);
-    } catch {}
-    const shouldEnableTv = savedTv === '1' || (savedTv === null && detectSmartTvUA());
-    applyTvMode(shouldEnableTv, false);
-
     document.querySelectorAll('[data-toggle-theme]').forEach((btn) => {
       btn.addEventListener('click', toggleTheme);
     });
 
-    document.querySelectorAll('[data-toggle-tv]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        applyTvMode(!document.body.classList.contains('tv-mode'), true);
-      });
-    });
-
-    initSpatialNavigation();
+    initFocusAccessibility();
     initMobileBottomNav();
   }
 
   document.addEventListener('DOMContentLoaded', init);
 
   window.AryalaylDeviceUX = {
-    toggleTheme,
-    applyTvMode
+    toggleTheme
   };
 })();

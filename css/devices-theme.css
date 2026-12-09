@@ -1,13 +1,13 @@
 /* ==========================================================================
-   ARYALAYL (@aryalayl) — Harmonized Nocturnal Brand Theme & Multi-Device UI
+   ARYALAYL (@aryalayl) — Harmonized Brand Theme & Multi-Device UI
    Covers: Mobile (iOS/Android + Safe Area + Bottom Nav), Tablet/Foldable,
-   Desktop/Laptop, Ultrawide/4K, and Smart TV 10-Foot D-Pad UI.
+   Laptop, Desktop & Widescreen 4K Displays.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
    1. Harmonized Nocturnal @aryalayl Theme (Default: data-theme="night")
    Matches the deep twilight indigo-teal, lantern gold, and warm ivory mood
-   of @aryalayl while preserving full legibility on OLED mobile & Smart TVs.
+   of @aryalayl while preserving full legibility on OLED mobile & desktop.
    -------------------------------------------------------------------------- */
 html[data-theme="night"] {
   --bg-parchment: #09161b;
@@ -330,18 +330,17 @@ html[data-theme="night"] .reader-dropzone code {
 }
 
 /* --------------------------------------------------------------------------
-   3. High-Visibility Focus Rings (Keyboard + Smart TV Remote D-Pad)
+   3. High-Visibility Focus Rings (Keyboard Accessibility)
    -------------------------------------------------------------------------- */
 :focus-visible {
   outline: 2.5px solid var(--gold-300);
   outline-offset: 3px;
 }
 
-body.tv-mode :focus-visible,
 body.keyboard-nav :focus-visible {
-  outline: 3.5px solid #f5dfb0 !important;
+  outline: 3px solid #f5dfb0 !important;
   outline-offset: 4px !important;
-  box-shadow: 0 0 0 8px rgba(229, 201, 143, 0.25) !important;
+  box-shadow: 0 0 0 6px rgba(229, 201, 143, 0.22) !important;
   border-radius: var(--radius-sm);
 }
 
@@ -436,10 +435,6 @@ body.keyboard-nav :focus-visible {
 
   .header-actions {
     gap: 0.35rem;
-  }
-
-  .site-header [data-toggle-tv] {
-    display: none;
   }
 
   .header-ig-link,
@@ -701,8 +696,7 @@ body.keyboard-nav :focus-visible {
 }
 
 /* --------------------------------------------------------------------------
-   6. Smart TV (10-Foot UI), 4K & Ultrawide Displays
-   Triggered automatically at >= 1840px OR when user enables TV Mode (body.tv-mode)
+   6. Large Desktop, Widescreen & 4K Fluid Scaling (>= 1840px)
    -------------------------------------------------------------------------- */
 @media (min-width: 1840px) {
   :root {
@@ -721,87 +715,6 @@ body.keyboard-nav :focus-visible {
   .map-viewport {
     min-height: 540px;
   }
-}
-
-body.tv-mode {
-  --container-max: 1640px;
-  --header-height: 92px;
-  font-size: 1.18rem;
-}
-
-body.tv-mode .container {
-  width: min(100% - 8vw, var(--container-max)); /* TV overscan safe-zone */
-}
-
-body.tv-mode .section {
-  padding: 5rem 0;
-}
-
-body.tv-mode .btn:not(.site-header .btn),
-body.tv-mode .journey-tab,
-body.tv-mode .filter-chip,
-body.tv-mode .volume-chip,
-body.tv-mode .pemahaman-tab,
-body.tv-mode .pill-option,
-body.tv-mode .social-btn {
-  padding: 0.78rem 1.35rem;
-  font-size: 1.02rem;
-}
-
-body.tv-mode .site-header .nav-link {
-  padding: 0.5rem 0.75rem;
-  font-size: 0.92rem;
-}
-
-body.tv-mode .site-header .btn {
-  padding: 0.55rem 0.95rem;
-  font-size: 0.9rem;
-}
-
-body.tv-mode .map-stage {
-  min-height: 640px;
-}
-
-body.tv-mode .map-viewport {
-  min-height: 560px;
-}
-
-body.tv-mode .era-card,
-body.tv-mode .kitab-card,
-body.tv-mode .quote-card,
-body.tv-mode .madzhab-col {
-  transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
-}
-
-body.tv-mode .era-card:focus-within,
-body.tv-mode .kitab-card:focus-within,
-body.tv-mode .quote-card:focus-within,
-body.tv-mode .madzhab-col:focus-within {
-  transform: translateY(-4px) scale(1.012);
-  border-color: var(--gold-300);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
-}
-
-body.tv-mode .tv-remote-hint {
-  display: inline-flex;
-}
-
-.tv-remote-hint {
-  display: none;
-  align-items: center;
-  gap: 0.5rem;
-  position: fixed;
-  bottom: 1.25rem;
-  left: 1.5rem;
-  z-index: 250;
-  padding: 0.55rem 1rem;
-  border-radius: 999px;
-  background: rgba(8, 21, 26, 0.92);
-  border: 1px solid rgba(229, 201, 143, 0.35);
-  color: var(--gold-300);
-  font-size: 0.82rem;
-  font-weight: 600;
-  box-shadow: var(--shadow-md);
 }
 
 /* Reduced Motion Respect */
@@ -1530,4 +1443,103 @@ html[data-theme="parchment"] .toast {
   background: #faf6ec;
   color: #182428;
   border-color: rgba(156, 110, 38, 0.45);
+}
+
+/* Light Mode Hero & Courtyard Background Adaptation (with hero-aryalayl-day.jpg) */
+html[data-theme="parchment"] .hero {
+  background: #ede4cf;
+  color: #182428;
+}
+
+html[data-theme="parchment"] .hero-bg img {
+  opacity: 0.92;
+  filter: saturate(0.95) contrast(1.02);
+}
+
+html[data-theme="parchment"] .hero-bg::after {
+  background:
+    radial-gradient(ellipse at 72% 38%, rgba(198, 151, 73, 0.12) 0%, transparent 60%),
+    linear-gradient(108deg, rgba(247, 243, 234, 0.92) 0%, rgba(247, 243, 234, 0.78) 54%, rgba(241, 233, 214, 0.62) 100%);
+}
+
+html[data-theme="parchment"] .hero-kicker {
+  color: #8c5e19;
+}
+
+html[data-theme="parchment"] .hero-title {
+  color: #142226;
+}
+
+html[data-theme="parchment"] .hero-arabic-calligraphy {
+  color: #8c5e19;
+}
+
+html[data-theme="parchment"] .hero-letters-breakdown,
+html[data-theme="parchment"] .hero-lead,
+html[data-theme="parchment"] .metric-item span {
+  color: #3a484c;
+}
+
+html[data-theme="parchment"] .metric-item strong {
+  color: #8c5e19;
+}
+
+html[data-theme="parchment"] .hero-metrics {
+  border-top-color: rgba(24, 36, 40, 0.14);
+}
+
+html[data-theme="parchment"] .hero-ig-strip {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(156, 110, 38, 0.34);
+  color: #435054;
+}
+
+html[data-theme="parchment"] .hero-ig-strip a {
+  color: #8c5e19;
+}
+
+html[data-theme="parchment"] .hero .btn-secondary {
+  background: rgba(255, 255, 255, 0.88);
+  color: #182428;
+  border-color: rgba(156, 110, 38, 0.36);
+}
+
+html[data-theme="parchment"] .hero-quote-panel {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(156, 110, 38, 0.36);
+  box-shadow: 0 20px 44px rgba(24, 36, 40, 0.12);
+}
+
+html[data-theme="parchment"] .quote-panel-arabic,
+html[data-theme="parchment"] .quote-panel-translation {
+  color: #182428;
+}
+
+html[data-theme="parchment"] .quote-panel-source,
+html[data-theme="parchment"] .quote-panel-footer span {
+  color: #5d686c !important;
+}
+
+html[data-theme="parchment"] .quote-panel-footer {
+  border-top-color: rgba(24, 36, 40, 0.12);
+}
+
+html[data-theme="parchment"] .courtyard-interlude {
+  border-color: rgba(156, 110, 38, 0.34);
+}
+
+html[data-theme="parchment"] .courtyard-interlude img {
+  opacity: 0.42;
+}
+
+html[data-theme="parchment"] .courtyard-interlude::after {
+  background: linear-gradient(90deg, rgba(247, 243, 234, 0.94) 0%, rgba(241, 233, 214, 0.72) 100%);
+}
+
+html[data-theme="parchment"] .courtyard-interlude-content h3 {
+  color: #182428;
+}
+
+html[data-theme="parchment"] .courtyard-interlude-content p {
+  color: #435054;
 }
