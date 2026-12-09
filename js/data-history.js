@@ -25,7 +25,7 @@ window.ARYALAYL_JOURNEYS = [
         description:
           'Di puncak Jabal Nur, Malaikat Jibril menyampaikan lima ayat pertama Surah Al-‘Alaq ("Iqra’"). Selama 13 tahun di Makkah, Rasulullah ﷺ membina fondasi tauhid, keteguhan akhlak, dan pembebasan martabat manusia meski menghadapi boikot berat.',
         figures: 'Nabi Muhammad ﷺ, Khadijah RA, Abu Bakar RA, Ali RA',
-        kitabRef: 'Sirah Nabawiyah & Al-Bidayah Jilid 3',
+        kitabRef: 'Sirah Nabawiyah & Al-Bidayah Bagian 3',
         kitabId: 'sirah-nabawiyah',
         volId: 'sn-full',
         quote: {
@@ -51,7 +51,7 @@ window.ARYALAYL_JOURNEYS = [
         description:
           'Menghindari penyiksaan Quraisy, Rasulullah ﷺ mengarahkan para sahabat menyeberangi Laut Merah menuju Habasyah—negeri raja yang adil. Di hadapan Najasyi, Ja’far bin Abi Thalib menyampaikan pidato indah tentang hakikat Islam dan keagungan Maryam.',
         figures: 'Ja’far bin Abi Thalib, Utsman bin Affan, Raja Najasyi',
-        kitabRef: 'Al-Bidayah wa an-Nihayah Jilid 3',
+        kitabRef: 'Al-Bidayah wa an-Nihayah Bagian 3',
         kitabId: 'al-bidayah',
         volId: 'bn-3',
         quote: {
@@ -77,7 +77,7 @@ window.ARYALAYL_JOURNEYS = [
         description:
           'Perjalanan penuh siasat dari Gua Tsur menuju Quba dan Yatsrib menandai awal penanggalan Hijriah. Di Madinah, Nabi ﷺ mendirikan Masjid Nabawi, mempersaudarakan Muhajirin dan Anshar, serta merumuskan Piagam Madinah sebagai konstitusi masyarakat majemuk.',
         figures: 'Nabi Muhammad ﷺ, Abu Bakar RA, Kaum Muhajirin & Anshar',
-        kitabRef: 'Sirah Nabawiyah & Al-Bidayah Jilid 3–4',
+        kitabRef: 'Sirah Nabawiyah & Al-Bidayah Bagian 3–4',
         kitabId: 'al-bidayah',
         volId: 'bn-3',
         quote: {
@@ -103,7 +103,7 @@ window.ARYALAYL_JOURNEYS = [
         description:
           'Dengan 313 sahabat berhadapan dengan lebih dari seribu pasukan Quraisy, Lembah Badar menjadi saksi pertolongan Allah dan keunggulan strategi musyawarah. Pasca Badar, tawanan yang terpelajar dibebaskan dengan syarat mengajarkan baca-tulis kepada anak-anak Madinah.',
         figures: 'Nabi Muhammad ﷺ, Hamzah RA, Hubab bin Al-Mundzir',
-        kitabRef: 'Al-Bidayah wa an-Nihayah Jilid 4',
+        kitabRef: 'Al-Bidayah wa an-Nihayah Bagian 4',
         kitabId: 'al-bidayah',
         volId: 'bn-4',
         quote: {
@@ -129,7 +129,7 @@ window.ARYALAYL_JOURNEYS = [
         description:
           'Kota suci para nabi yang menjadi persinggahan malam Isra’ Nabi ﷺ sebelum naik ke Sidratul Muntaha menerima perintah shalat lima waktu. Enam belas tahun kemudian, Khalifah Umar bin Khattab menerima kunci kota ini dengan jaminan damai (Al-‘Uhda Al-‘Umariyyah).',
         figures: 'Nabi Muhammad ﷺ, Khalifah Umar bin Khattab RA',
-        kitabRef: 'Al-Bidayah Jilid 3 & Jilid 7',
+        kitabRef: 'Al-Bidayah Bagian 3 & Bagian 7',
         kitabId: 'al-bidayah',
         volId: 'bn-7',
         quote: {
@@ -155,7 +155,7 @@ window.ARYALAYL_JOURNEYS = [
         description:
           'Rasulullah ﷺ memasuki Makkah dengan kepala tertunduk penuh syukur, membersihkan Ka’bah dari berhala, dan memberi amnesti umum ("Pergilah, kalian bebas"). Dua tahun kemudian di Arafah, beliau menegaskan kesetaraan manusia tanpa sekat ras dan warna kulit.',
         figures: 'Nabi Muhammad ﷺ, Bilal bin Rabah RA, 100.000+ Sahabat',
-        kitabRef: 'Sirah Nabawiyah & Al-Bidayah Jilid 4–5',
+        kitabRef: 'Sirah Nabawiyah & Al-Bidayah Bagian 4–5',
         kitabId: 'al-bidayah',
         volId: 'bn-5',
         quote: {
@@ -189,7 +189,7 @@ window.ARYALAYL_JOURNEYS = [
         description:
           'Damaskus menjadi pusat pemerintahan Islam lintas benua dari Spanyol hingga Sungai Indus. Di kota ini pula berdiri Masjid Agung Damaskus, sistem mata uang dinar Islam dicetak pertama kali, dan berabad kemudian Imam Ibnu Katsir menulis Al-Bidayah wa an-Nihayah.',
         figures: 'Khalifah Umar bin Abdul Aziz, Imam Ibnu Katsir',
-        kitabRef: 'Al-Bidayah wa an-Nihayah Jilid 8–9',
+        kitabRef: 'Al-Bidayah wa an-Nihayah Bagian 8–9',
         kitabId: 'al-bidayah',
         volId: 'bn-9',
         quote: {
@@ -215,7 +215,7 @@ window.ARYALAYL_JOURNEYS = [
         description:
           'Dirancang melingkar sebagai Kota Perdamaian, Baghdad melahirkan Baitul Hikmah—pusat penerjemahan, astronomi, matematika (Al-Khwarizmi), kedokteran, serta majelis besar Imam Abu Hanifah, Imam Syafi’i, dan Imam Ahmad bin Hanbal.',
         figures: 'Harun Ar-Rasyid, Al-Khwarizmi, Imam Ahmad, Imam Al-Ghazali',
-        kitabRef: 'Al-Bidayah wa an-Nihayah Jilid 10–11',
+        kitabRef: 'Al-Bidayah wa an-Nihayah Bagian 10–11',
         kitabId: 'al-bidayah',
         volId: 'bn-10',
         quote: {
@@ -241,7 +241,7 @@ window.ARYALAYL_JOURNEYS = [
         description:
           'Kairo menjadi jantung keilmuan dan pertahanan dunia Islam pasca kejatuhan Baghdad. Dari Al-Azhar hingga kompleks Sultan Qalawun dan Qaitbay, seluruh dinamika kotanya direkam hari demi hari oleh Imam Ibnu Iyas dalam Bada’i az-Zuhur.',
         figures: 'Shalahuddin Al-Ayyubi, Sultan Qutuz, Ibnu Hajar, Ibnu Iyas',
-        kitabRef: "Bada'i az-Zuhur Jilid 1–5 Lengkap",
+        kitabRef: "Bada'i az-Zuhur Bagian 1–5 Lengkap",
         kitabId: 'badai-az-zuhur',
         volId: 'bz-05',
         quote: {
@@ -264,7 +264,7 @@ window.ARYALAYL_JOURNEYS = [
         description:
           'Dari Masjid Agung Qairawan di Tunisia hingga Universitas Al-Qarawiyyin di Fez yang didirikan oleh Fatimah Al-Fihri pada 859 M, Afrika Utara menjadi jembatan emas madzhab Maliki dan sains Islam menuju Eropa.',
         figures: 'Uqbah bin Nafi’, Fatimah Al-Fihri, Imam Sahnun, Ibnu Khaldun',
-        kitabRef: 'Al-Bidayah Jilid 8–10 & Fikih Madzhab Maliki',
+        kitabRef: 'Al-Bidayah Bagian 8–10 & Fikih Madzhab Maliki',
         kitabId: 'fikih-empat-madzhab',
         volId: 'fm-1',
         quote: {
@@ -287,7 +287,7 @@ window.ARYALAYL_JOURNEYS = [
         description:
           'Di tepi Sungai Guadalquivir, Cordoba bersinar dengan jalanan berlampu malam, rumah sakit publik, dan perpustakaan raksasa Al-Hakam II. Dari Andalusia lahir karya bedah Az-Zahrawi, tafsir Al-Qurthubi, hingga arsitektur Alhambra di Granada.',
         figures: 'Abdurrahman Ad-Dakhil, Az-Zahrawi, Ibnu Rusyd, Al-Qurthubi',
-        kitabRef: 'Al-Bidayah Jilid 9–11',
+        kitabRef: 'Al-Bidayah Bagian 9–11',
         kitabId: 'al-bidayah',
         volId: 'bn-9',
         quote: {
@@ -310,7 +310,7 @@ window.ARYALAYL_JOURNEYS = [
         description:
           'Pada usia 21 tahun, Sultan Muhammad Al-Fatih mewujudkan bisyarah Nabi ﷺ dan menjadikan kota dua benua ini pusat arsitektur Mimar Sinan, kaligrafi, serta pelindung Haramain setelah 1517 M sebagaimana dicatat Ibnu Iyas.',
         figures: 'Sultan Muhammad Al-Fatih, Sultan Selim I, Mimar Sinan',
-        kitabRef: "Bada'i az-Zuhur Jilid 5",
+        kitabRef: "Bada'i az-Zuhur Bagian 5",
         kitabId: 'badai-az-zuhur',
         volId: 'bz-05',
         quote: {
@@ -341,7 +341,7 @@ window.ARYALAYL_JOURNEYS = [
         description:
           'Di dekat mimbar Rasulullah ﷺ, Imam Malik menyusun Al-Muwaththa’ selama 40 tahun dan merumuskan kaidah amal penduduk Madinah yang menjadi fondasi Madzhab Maliki.',
         figures: 'Imam Malik bin Anas, Imam Nafi’',
-        kitabRef: 'Fikih Empat Madzhab Jilid 1–6',
+        kitabRef: 'Fikih Empat Madzhab Bagian 1–6',
         kitabId: 'fikih-empat-madzhab',
         volId: 'fm-1',
         quote: {
@@ -364,7 +364,7 @@ window.ARYALAYL_JOURNEYS = [
         description:
           'Kufah melahirkan Imam Abu Hanifah dengan majelis syura fikih yang cemerlang, sementara Baghdad menyaksikan keteguhan Imam Ahmad bin Hanbal yang merangkum lebih dari 27.000 hadits dalam Al-Musnad.',
         figures: 'Imam Abu Hanifah, Imam Abu Yusuf, Imam Ahmad bin Hanbal',
-        kitabRef: 'Al-Bidayah Jilid 10 & Fikih 4 Madzhab',
+        kitabRef: 'Al-Bidayah Bagian 10 & Fikih 4 Madzhab',
         kitabId: 'al-bidayah',
         volId: 'bn-10',
         quote: {
@@ -387,7 +387,7 @@ window.ARYALAYL_JOURNEYS = [
         description:
           'Setelah berguru kepada Imam Malik di Madinah dan murid Abu Hanifah di Irak, Imam Asy-Syafi’i menetap di Mesir, menyempurnakan ilmu Ushul Fikih (Ar-Risalah) dan mendiktekan Al-Umm.',
         figures: 'Imam Muhammad bin Idris Asy-Syafi’i, Ar-Rabi’ Al-Muradi',
-        kitabRef: 'Fikih Empat Madzhab Jilid 1–6',
+        kitabRef: 'Fikih Empat Madzhab Bagian 1–6',
         kitabId: 'fikih-empat-madzhab',
         volId: 'fm-1',
         quote: {
@@ -410,7 +410,7 @@ window.ARYALAYL_JOURNEYS = [
         description:
           'Permata Khurasan tempat Imam Muslim menyusun Shahih Muslim, Imam Al-Juwaini mengajar, dan Hujjatul Islam Imam Al-Ghazali menimba ilmu sebelum melahirkan Ihya’ Ulumuddin.',
         figures: 'Imam Muslim, Imam Al-Juwaini, Imam Al-Ghazali',
-        kitabRef: 'Al-Bidayah wa an-Nihayah Jilid 11',
+        kitabRef: 'Al-Bidayah wa an-Nihayah Bagian 11',
         kitabId: 'al-bidayah',
         volId: 'bn-11',
         quote: {
@@ -433,7 +433,7 @@ window.ARYALAYL_JOURNEYS = [
         description:
           'Di jantung Asia Tengah lahir Imam Al-Bukhari yang melakukan perjalanan ribuan kilometer demi memverifikasi setiap sanad hadits, serta Ibnu Sina yang kitab Al-Qanun fi ath-Thibb-nya menjadi rujukan kedokteran dunia selama berabad-abad.',
         figures: 'Imam Al-Bukhari, Imam At-Tirmidzi, Ibnu Sina, Al-Biruni',
-        kitabRef: 'Al-Bidayah wa an-Nihayah Jilid 11',
+        kitabRef: 'Al-Bidayah wa an-Nihayah Bagian 11',
         kitabId: 'al-bidayah',
         volId: 'bn-11',
         quote: {
@@ -487,7 +487,7 @@ window.ARYALAYL_JOURNEYS = [
         description:
           'Pelabuhan Cambay di Gujarat dan Calicut di Malabar menjadi persinggahan penting para saudagar Muslim Arab, Persia, dan India sebelum melayari Selat Malaka menuju kepulauan rempah.',
         figures: 'Saudagar & Ulama Pesisir Gujarat–Malabar',
-        kitabRef: 'Kronik Samudra Hindia & Bada’i az-Zuhur Jilid 4',
+        kitabRef: 'Kronik Samudra Hindia & Bada’i az-Zuhur Bagian 4',
         kitabId: 'badai-az-zuhur',
         volId: 'bz-04',
         quote: {
@@ -585,7 +585,7 @@ window.ARYALAYL_TIMELINE = [
       'Hijrah ke Madinah (1 H) & pendirian Masjid Nabawi',
       'Fathu Makkah tanpa pertumpahan darah (8 H)'
     ],
-    kitabRef: 'Sirah Nabawiyah & Al-Bidayah Jilid 3–5',
+    kitabRef: 'Sirah Nabawiyah & Al-Bidayah Bagian 3–5',
     kitabId: 'sirah-nabawiyah',
     volId: 'sn-full',
     quote: {
@@ -609,7 +609,7 @@ window.ARYALAYL_TIMELINE = [
       'Penetapan kalender Hijriah & Baitul Mal (Umar bin Khattab)',
       'Pembebasan Damaskus, Al-Quds, Mesir, dan Persia'
     ],
-    kitabRef: 'Al-Bidayah wa an-Nihayah Jilid 6–7',
+    kitabRef: 'Al-Bidayah wa an-Nihayah Bagian 6–7',
     kitabId: 'al-bidayah',
     volId: 'bn-7',
     quote: {
@@ -633,7 +633,7 @@ window.ARYALAYL_TIMELINE = [
       'Arabisasi administrasi & pencetakan dinar Islam perdana',
       'Keadilan sosial & kodifikasi hadits resmi Umar bin Abdul Aziz'
     ],
-    kitabRef: 'Al-Bidayah wa an-Nihayah Jilid 8–9',
+    kitabRef: 'Al-Bidayah wa an-Nihayah Bagian 8–9',
     kitabId: 'al-bidayah',
     volId: 'bn-9',
     quote: {
@@ -657,7 +657,7 @@ window.ARYALAYL_TIMELINE = [
       'Kodifikasi 4 Madzhab Fikih & Shahih Bukhari–Muslim',
       'Kedokteran Ibnu Sina, Optik Ibnu Al-Haitsam & Al-Qarawiyyin'
     ],
-    kitabRef: 'Al-Bidayah Jilid 10–11 & Fikih 4 Madzhab',
+    kitabRef: 'Al-Bidayah Bagian 10–11 & Fikih 4 Madzhab',
     kitabId: 'al-bidayah',
     volId: 'bn-10',
     quote: {
@@ -681,7 +681,7 @@ window.ARYALAYL_TIMELINE = [
       'Karya besar Ibnu Katsir, Ibnu Hajar, As-Suyuthi & Ibnu Khaldun',
       'Kronik saksi mata lengkap dalam Bada’i az-Zuhur oleh Ibnu Iyas'
     ],
-    kitabRef: "Bada'i az-Zuhur Jilid 1–5 Lengkap",
+    kitabRef: "Bada'i az-Zuhur Bagian 1–5 Lengkap",
     kitabId: 'badai-az-zuhur',
     volId: 'bz-01b',
     quote: {
@@ -705,7 +705,7 @@ window.ARYALAYL_TIMELINE = [
       'Kesultanan Samudra Pasai, Aceh, Demak, Ternate & Gowa',
       'Jaringan ulama Haramain–Nusantara (Al-Raniri, As-Singkili, Al-Banjari)'
     ],
-    kitabRef: "Bada'i az-Zuhur Jilid 5 & Fikih 4 Madzhab",
+    kitabRef: "Bada'i az-Zuhur Bagian 5 & Fikih 4 Madzhab",
     kitabId: 'badai-az-zuhur',
     volId: 'bz-05',
     quote: {

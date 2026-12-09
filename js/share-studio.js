@@ -535,7 +535,7 @@
       parts.push(paras[1]);
       parts.push('');
       parts.push(`📖 Terinspirasi dari: ${sourceLine}`);
-      parts.push('🌙 Simpan, amalkan & jelajahi peta sejarah serta 25 jilid kitab klasik lengkap di ارياليل · @aryalayl');
+      parts.push('🌙 Simpan, amalkan & jelajahi peta sejarah serta khazanah kitab klasik lengkap di ارياليل · @aryalayl');
       parts.push(`🔗 ${siteUrl}`);
     }
 

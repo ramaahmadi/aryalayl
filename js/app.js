@@ -168,7 +168,7 @@
               window.AryalaylReader &&
               window.AryalaylReader.isFileLoaded(v.cleanFileName || v.fileName, v.sourceFileName);
             return `
-            <button type="button" class="volume-chip" data-kitab="${kitab.id}" data-vol="${v.id}" title="${v.subtitle} (${v.cleanFileName || v.fileName})">
+            <button type="button" class="volume-chip" data-kitab="${kitab.id}" data-vol="${v.id}" title="${v.subtitle}">
               ${loaded ? '<span class="loaded-dot" aria-hidden="true"></span>' : ''}
               ${v.label}
             </button>

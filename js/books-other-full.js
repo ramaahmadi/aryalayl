@@ -1,7 +1,7 @@
 /* ==========================================================================
    ARYALAYL — Edisi Panjang Lengkap:
    1. Bada'i az-Zuhur fi Waqa'i ad-Duhur (7 Berkas) — Imam Ibnu Iyas
-   2. Fikih Empat Madzhab (6 Jilid) — Syaikh Abdurrahman Al-Juzairi
+   2. Fikih Empat Madzhab (6 Bagian) — Syaikh Abdurrahman Al-Juzairi
    3. Sirah Nabawiyah Lengkap — Rujukan Sirah Ibnu Hisyam & Ar-Rahiq al-Makhtum
    ========================================================================== */
 
@@ -68,7 +68,7 @@
         en: 'Chapter 2: Sultan Qalawun’s Mansuri Hospital & 8th-Century Cairo'
       },
       id: [
-        'Salah satu permata sejarah peradaban yang dicatat Ibnu Iyas dalam jilid kesatu bagian kedua adalah pendirian Bimaristan Al-Manshuri oleh Sultan Al-Manshur Qalawun pada 683 H di jantung Jalan Al-Mu’izz, Kairo. Rumah sakit wakaf raksasa itu memiliki bangsal terpisah untuk penyakit dalam, bedah, mata, dan pemulihan jiwa, dilengkapi kebun obat, perpustakaan medis, dan pelayanan gratis bagi setiap penduduk tanpa memandang status sosial—bahkan pasien yang sembuh diberi santunan uang saku saat pulang agar dapat beristirahat sebelum kembali bekerja.',
+        'Salah satu permata sejarah peradaban yang dicatat Ibnu Iyas dalam bagian kesatu bagian kedua adalah pendirian Bimaristan Al-Manshuri oleh Sultan Al-Manshur Qalawun pada 683 H di jantung Jalan Al-Mu’izz, Kairo. Rumah sakit wakaf raksasa itu memiliki bangsal terpisah untuk penyakit dalam, bedah, mata, dan pemulihan jiwa, dilengkapi kebun obat, perpustakaan medis, dan pelayanan gratis bagi setiap penduduk tanpa memandang status sosial—bahkan pasien yang sembuh diberi santunan uang saku saat pulang agar dapat beristirahat sebelum kembali bekerja.',
         'Pada masa putranya, Sultan An-Nashir Muhammad bin Qalawun, Kairo tumbuh menjadi kota paling kosmopolitan di dunia dengan ratusan masjid, madrasah, kanal pengairan, dan jalur dagang rempah dari Samudra Hindia hingga Mediterania.'
       ],
       ar: [
@@ -88,14 +88,14 @@
         en: 'Chapter 2: Cairo’s Markets, Nile Floods & 9th-Century Luminaries'
       },
       id: [
-        'Kelebihan luar biasa Ibnu Iyas tampak jelas di Jilid 2: ia mencatat secara teliti upacara tahunan pengukuran tinggi air Sungai Nil (Wafa’ an-Nil) di Pulau Roda yang menentukan panen gandum dan stabilitas harga roti di pasar Kairo. Bila air Nil surut dan wabah melanda, Ibnu Iyas melukiskan doa istisqa’ berjamaah yang dipimpin para qadhi dan ulama di padang terbuka bersama rakyat jelata.',
-        'Di tengah semua itu, jilid ini mengabadikan peran intelektual luar biasa para ulama agung yang hidup di Kairo abad ke-9 H: Al-Hafizh Ibnu Hajar Al-Asqalani yang menjabat Qadhi Agung dan menyelesaikan syarah Shahih Al-Bukhari (Fathul Bari) selama 25 tahun, serta sejarawan sosial besar Abdurrahman bin Khaldun.'
+        'Kelebihan luar biasa Ibnu Iyas tampak jelas di Bagian 2: ia mencatat secara teliti upacara tahunan pengukuran tinggi air Sungai Nil (Wafa’ an-Nil) di Pulau Roda yang menentukan panen gandum dan stabilitas harga roti di pasar Kairo. Bila air Nil surut dan wabah melanda, Ibnu Iyas melukiskan doa istisqa’ berjamaah yang dipimpin para qadhi dan ulama di padang terbuka bersama rakyat jelata.',
+        'Di tengah semua itu, bagian ini mengabadikan peran intelektual luar biasa para ulama agung yang hidup di Kairo abad ke-9 H: Al-Hafizh Ibnu Hajar Al-Asqalani yang menjabat Qadhi Agung dan menyelesaikan syarah Shahih Al-Bukhari (Fathul Bari) selama 25 tahun, serta sejarawan sosial besar Abdurrahman bin Khaldun.'
       ],
       ar: [
         'يمتاز الجزء الثاني بتوثيق مراسم وفاء النيل وأسعار الغلال وأحوال الأسواق القاهرية، إلى جانب تراجم عظماء القرن التاسع كالحافظ ابن حجر العسقلاني الذي أنجز فتح الباري في ربع قرن، والعلامة ابن خلدون قاضي المالكية بالقاهرة.'
       ],
       en: [
-        'Volume 2 shines with vivid socio-economic reporting—recording the annual Nile flood ceremony (Wafa’ al-Nil) governing Cairo’s grain supply alongside towering 9th-century scholars including Chief Judge Ibn Hajar al-Asqalani (author of Fath al-Bari) and sociologist-historian Ibn Khaldun.'
+        'Part  shines with vivid socio-economic reporting—recording the annual Nile flood ceremony (Wafa’ al-Nil) governing Cairo’s grain supply alongside towering 9th-century scholars including Chief Judge Ibn Hajar al-Asqalani (author of Fath al-Bari) and sociologist-historian Ibn Khaldun.'
       ]
     }
   ]);
@@ -108,14 +108,14 @@
         en: 'Chapter 2: The 886 AH Mosque Fire & Sultan Qaitbay’s Restoration of Medina'
       },
       id: [
-        'Salah satu kisah paling mengharukan di Jilid 3 adalah catatan Ibnu Iyas tentang sambaran petir yang memicu kebakaran besar di Masjid Nabawi pada Ramadhan 886 H (1481 M). Begitu kabar duka itu tiba di Kairo, Sultan Al-Asyraf Qaitbay segera menangguhkan berbagai urusan istana dan mengirimkan ratusan arsitek, tukang batu, tukang kayu, serta puluhan kapal bahan bangunan terbaik menuju Hijaz.',
+        'Salah satu kisah paling mengharukan di Bagian 3 adalah catatan Ibnu Iyas tentang sambaran petir yang memicu kebakaran besar di Masjid Nabawi pada Ramadhan 886 H (1481 M). Begitu kabar duka itu tiba di Kairo, Sultan Al-Asyraf Qaitbay segera menangguhkan berbagai urusan istana dan mengirimkan ratusan arsitek, tukang batu, tukang kayu, serta puluhan kapal bahan bangunan terbaik menuju Hijaz.',
         'Dalam waktu singkat, Masjid Nabawi dibangun kembali dengan kubah batu yang kokoh di atas kamar suci Rasulullah ﷺ, mimbar marmer yang indah, dan madrasah wakaf di sisi barat masjid—menjadi salah satu peninggalan arsitektur paling agung yang terus dikenang umat Islam hingga berabad kemudian.'
       ],
       ar: [
         'يروي ابن إياس بتأثر بالغ نبأ حريق المسجد النبوي في رمضان 886 هـ، وكيف بادر السلطان قايتباي فور وصول الخبر بإرسال أمهر المهندسين والبنّائين ومواد العمارة من مصر إلى المدينة المنورة لإعادة إعمار المسجد الشريف وتشييد القبة الحجرية والمنبر الرخامي.'
       ],
       en: [
-        'One of Volume 3’s most moving chronicles is the 886 AH lightning fire at the Prophetic Mosque in Medina. Upon receiving word in Cairo, Sultan Qaitbay dispatched Egypt’s finest master architects, masons, and materials, rebuilding the sanctuary with a resilient stone dome and marble minbar celebrated for centuries.'
+        'One of Part ’s most moving chronicles is the 886 AH lightning fire at the Prophetic Mosque in Medina. Upon receiving word in Cairo, Sultan Qaitbay dispatched Egypt’s finest master architects, masons, and materials, rebuilding the sanctuary with a resilient stone dome and marble minbar celebrated for centuries.'
       ]
     }
   ]);
@@ -128,14 +128,14 @@
         en: 'Chapter 2: Indian Ocean Geopolitics, Defense of Jeddah & Diplomacy'
       },
       id: [
-        'Jilid 4 memperlihatkan betapa terhubungnya dunia Islam awal abad ke-16 dengan Samudra Hindia dan Nusantara. Ketika armada Portugis memblokade jalur rempah dan mengancam pelayaran haji di Laut Merah, Sultan Al-Ghuri bekerja sama dengan Kesultanan Gujarat dan para ahli kapal membangun benteng kokoh di Jeddah serta mengerahkan armada laut ke Diu (India).',
+        'Bagian 4 memperlihatkan betapa terhubungnya dunia Islam awal abad ke-16 dengan Samudra Hindia dan Nusantara. Ketika armada Portugis memblokade jalur rempah dan mengancam pelayaran haji di Laut Merah, Sultan Al-Ghuri bekerja sama dengan Kesultanan Gujarat dan para ahli kapal membangun benteng kokoh di Jeddah serta mengerahkan armada laut ke Diu (India).',
         'Di saat yang sama, Ibnu Iyas merekam secara detail surat-menyurat diplomatik yang semakin tegang antara Kairo dan Istanbul, hingga tibanya kabar pergerakan pasukan Sultan Selim I yang memaksa Sultan Al-Ghuri yang telah berusia lanjut memimpin langsung ekspedisi ke Syam.'
       ],
       ar: [
         'يكشف الجزء الرابع ترابط العالم الإسلامي في مطلع القرن السادس عشر؛ حيث بنى الغوري أسوار جدة وأرسل الأسطول إلى المحيط الهندي لحماية طرق الحج والتجارة من البرتغاليين، بالتزامن مع تصاعد الرسائل المتوترة بين القاهرة وإسطنبول قبيل المسير إلى الشام.'
       ],
       en: [
-        'Volume 4 illuminates the interconnected 16th-century Islamic world: Sultan al-Ghuri fortified Jeddah and sent naval fleets into the Indian Ocean alongside Gujarat to protect pilgrimage and spice routes, even as diplomatic letters between Cairo and Istanbul grew increasingly tense.'
+        'Part  illuminates the interconnected 16th-century Islamic world: Sultan al-Ghuri fortified Jeddah and sent naval fleets into the Indian Ocean alongside Gujarat to protect pilgrimage and spice routes, even as diplomatic letters between Cairo and Istanbul grew increasingly tense.'
       ]
     }
   ]);
@@ -189,14 +189,14 @@
         en: 'Chapter 3: Wisdom of Fasting, Laylat al-Qadr & Hajj Expiatory Rulings'
       },
       id: [
-        'Selain rincian hukum lahiriah, Jilid 2 menguraikan rahasia ibadah puasa sebagai latihan takwa dan kepekaan sosial, keutamaan i’tikaf di masjid jami’ pada sepuluh malam terakhir Ramadhan untuk meraih Lailatul Qadar, serta perbandingan terperinci mengenai zakat profesi/harta dan tata cara qadha bagi ibu hamil dan menyusui menurut keempat madzhab.',
+        'Selain rincian hukum lahiriah, Bagian 2 menguraikan rahasia ibadah puasa sebagai latihan takwa dan kepekaan sosial, keutamaan i’tikaf di masjid jami’ pada sepuluh malam terakhir Ramadhan untuk meraih Lailatul Qadar, serta perbandingan terperinci mengenai zakat profesi/harta dan tata cara qadha bagi ibu hamil dan menyusui menurut keempat madzhab.',
         'Pada bagian akhir Kitab Haji, dibahas tabel lengkap pelanggaran ihram dan konsekuensi fidyah atau dam (Dam Tamattu’/Qiran, Dam Tartib, dan Dam Takhyir) sehingga jamaah haji dapat menunaikan manasik dengan tenang dan sesuai tuntunan ulama.'
       ],
       ar: [
-        'يتناول المجلد الثاني أسرار الصيام والاعتكاف في العشر الأواخر، وتفصيل قضاء الحامل والمرضع والفدية، ثم يختم بأحكام الفدية والدماء في الحج والعمرة (دم التمتع والقران ودم الجبران) وفق المذاهب الأربعة.'
+        'يتناول القسم الثاني أسرار الصيام والاعتكاف في العشر الأواخر، وتفصيل قضاء الحامل والمرضع والفدية، ثم يختم بأحكام الفدية والدماء في الحج والعمرة (دم التمتع والقران ودم الجبران) وفق المذاهب الأربعة.'
       ],
       en: [
-        'Volume 2 also examines the spiritual discipline of fasting, i’tikaf during the last ten nights of Ramadan, rulings for pregnant and nursing mothers, and a systematic breakdown of Hajj compensatory offerings (dam) across all four schools.'
+        'Part  also examines the spiritual discipline of fasting, i’tikaf during the last ten nights of Ramadan, rulings for pregnant and nursing mothers, and a systematic breakdown of Hajj compensatory offerings (dam) across all four schools.'
       ]
     }
   ]);
@@ -209,7 +209,7 @@
         en: 'Chapter 2: Partnerships (Shirkah & Mudarabah), Leasing & Market Ethics'
       },
       id: [
-        'Bagian kedua Jilid 3 mengupas instrumen ekonomi produktif Islam yang hari ini menjadi tulang punggung keuangan syariah modern: akad Mudharabah (kerja sama pemilik modal dan pengelola usaha dengan bagi hasil sesuai kesepakatan, di mana kerugian finansial tanpa kelalaian ditanggung pemilik modal dan pengelola menanggung kehilangan tenaga), berbagai bentuk Syirkah (Inan, Abdan, Wujuh), serta Ijarah (sewa aset dan jasa profesional).',
+        'Bagian kedua Bagian 3 mengupas instrumen ekonomi produktif Islam yang hari ini menjadi tulang punggung keuangan syariah modern: akad Mudharabah (kerja sama pemilik modal dan pengelola usaha dengan bagi hasil sesuai kesepakatan, di mana kerugian finansial tanpa kelalaian ditanggung pemilik modal dan pengelola menanggung kehilangan tenaga), berbagai bentuk Syirkah (Inan, Abdan, Wujuh), serta Ijarah (sewa aset dan jasa profesional).',
         'Keempat madzhab sepakat melarang praktik penimbunan kebutuhan pokok (ihtikar), manipulasi harga (najasy), serta menyembunyikan cacat barang—menjadikan kejujuran dan transparansi sebagai pilar utama pasar Islami.'
       ],
       ar: [
@@ -229,14 +229,14 @@
         en: 'Chapter 2: Family Mediation, Maintenance, Khul’ & Child Welfare'
       },
       id: [
-        'Jilid 4 menegaskan bahwa perceraian adalah pintu darurat terakhir setelah upaya ishlah dan pengutusan juru damai dari kedua belah pihak keluarga (Hakamain, QS. An-Nisa: 35). Apabila keutuhan rumah tangga tak lagi dapat dipertahankan, syariat menyediakan jalan terhormat melalui talak yang beradab maupun khulu’ (gugatan tebusan dari pihak istri) dengan tetap menjamin hak nafkah iddah dan mut’ah.',
+        'Bagian 4 menegaskan bahwa perceraian adalah pintu darurat terakhir setelah upaya ishlah dan pengutusan juru damai dari kedua belah pihak keluarga (Hakamain, QS. An-Nisa: 35). Apabila keutuhan rumah tangga tak lagi dapat dipertahankan, syariat menyediakan jalan terhormat melalui talak yang beradab maupun khulu’ (gugatan tebusan dari pihak istri) dengan tetap menjamin hak nafkah iddah dan mut’ah.',
         'Dalam bab pengasuhan anak (Hadhanah), seluruh madzhab mendahulukan kemaslahatan dan ketenangan psikologis anak: ibu memiliki hak utama mengasuh anak kecil sementara ayah tetap berkewajiban penuh menanggung nafkah hidup, tempat tinggal, dan pendidikannya.'
       ],
       ar: [
-        'يؤكد المجلد الرابع أن الشريعة تقدم الإصلاح وبعث الحكمين قبل الطلاق، وعند تعذر العشرة تشرع الفراق بالمعروف أو الخلع مع صون حقوق النفقة والعدة، وتقديم مصلحة الطفل في باب الحضانة.'
+        'يؤكد القسم الرابع أن الشريعة تقدم الإصلاح وبعث الحكمين قبل الطلاق، وعند تعذر العشرة تشرع الفراق بالمعروف أو الخلع مع صون حقوق النفقة والعدة، وتقديم مصلحة الطفل في باب الحضانة.'
       ],
       en: [
-        'Volume 4 stresses family reconciliation and arbitration (hakamain) prior to separation, outlining dignified procedures for divorce and khul’ while safeguarding waiting-period support and prioritizing the child’s welfare in custody (hadhanah).'
+        'Part  stresses family reconciliation and arbitration (hakamain) prior to separation, outlining dignified procedures for divorce and khul’ while safeguarding waiting-period support and prioritizing the child’s welfare in custody (hadhanah).'
       ]
     }
   ]);
@@ -249,7 +249,7 @@
         en: 'Chapter 2: Islamic Judiciary, Judicial Independence & Evidentiary Standards'
       },
       id: [
-        'Pada paruh kedua Jilid 5, Al-Juzairi menguraikan sistem peradilan Islam yang melarang seorang hakim memutus perkara saat marah, lapar berat, atau letih, serta mewajibkan perlakuan duduk, pandangan, dan kesempatan berbicara yang setara antara penggugat dan tergugat meskipun salah satunya pejabat tinggi.',
+        'Pada paruh kedua Bagian 5, Al-Juzairi menguraikan sistem peradilan Islam yang melarang seorang hakim memutus perkara saat marah, lapar berat, atau letih, serta mewajibkan perlakuan duduk, pandangan, dan kesempatan berbicara yang setara antara penggugat dan tergugat meskipun salah satunya pejabat tinggi.',
         'Syarat persaksian (‘adalah) menuntut integritas moral yang terbukti, larangan kesaksian palsu, serta asas beban pembuktian: "Bukti wajib dihadirkan oleh penggugat, dan sumpah bagi pihak yang mengingkari" (HR. Al-Baihaqi & At-Tirmidzi)—sebuah prinsip keadilan universal yang menjaga masyarakat dari tuduhan tanpa dasar.'
       ],
       ar: [
@@ -269,14 +269,14 @@
         en: 'Chapter 2: Practical Inheritance Calculations & Endowments (Waqf)'
       },
       id: [
-        'Dalam Jilid 6, pembaca dibimbing memahami urutan hak yang diselesaikan sebelum pembagian warisan: biaya pengurusan jenazah yang wajar, pelunasan seluruh utang pewaris, pelaksanaan wasiat (maksimal sepertiga harta untuk selain ahli waris), barulah pembagian waris sesuai bagian pasti Al-Qur’an (1/2, 1/4, 1/8, 2/3, 1/3, 1/6) sebagaimana termaktub dalam Surah An-Nisa ayat 11–12.',
+        'Dalam Bagian 6, pembaca dibimbing memahami urutan hak yang diselesaikan sebelum pembagian warisan: biaya pengurusan jenazah yang wajar, pelunasan seluruh utang pewaris, pelaksanaan wasiat (maksimal sepertiga harta untuk selain ahli waris), barulah pembagian waris sesuai bagian pasti Al-Qur’an (1/2, 1/4, 1/8, 2/3, 1/3, 1/6) sebagaimana termaktub dalam Surah An-Nisa ayat 11–12.',
         'Ditutup dengan bab wakaf yang selama berabad-abad membiayai masjid, universitas Al-Azhar dan Al-Qarawiyyin, rumah sakit gratis, hingga sumur-sumur musafir—membuktikan betapa fikih Islam membangun peradaban yang saling menopang.'
       ],
       ar: [
-        'يشرح المجلد السادس الحقوق المتعلقة بالتركة بالترتيب: التجهيز، ثم قضاء الديون، ثم تنفيذ الوصية في حدود الثلث، ثم توزيع الفروض المقدرة في سورة النساء، ويختم بمقاصد الوقف الذي موّل المساجد والجامعات والمستشفيات عبر القرون.'
+        'يشرح القسم السادس الحقوق المتعلقة بالتركة بالترتيب: التجهيز، ثم قضاء الديون، ثم تنفيذ الوصية في حدود الثلث، ثم توزيع الفروض المقدرة في سورة النساء، ويختم بمقاصد الوقف الذي موّل المساجد والجامعات والمستشفيات عبر القرون.'
       ],
       en: [
-        'Volume 6 walks readers step by step through estate settlement—funeral expenses, debts, wills (capped at one-third), and Qur’anic inheritance shares (Surah al-Nisa 4:11–12)—closing with waqf endowments that funded mosques, universities, and hospitals across Islamic history.'
+        'Part  walks readers step by step through estate settlement—funeral expenses, debts, wills (capped at one-third), and Qur’anic inheritance shares (Surah al-Nisa 4:11–12)—closing with waqf endowments that funded mosques, universities, and hospitals across Islamic history.'
       ]
     }
   ]);

@@ -2,7 +2,7 @@
    ARYALAYL — Pengayaan Narasi Panjang Seperti Buku Asli & Ilustrasi Kitab
    Menambahkan penuturan kisah lengkap (multi-paragraf mendalam) serta
    ilustrasi manuskrip klasik berbingkai (pure ID · AR · EN, tanpa campuran)
-   untuk seluruh 4 kitab & 25 jilid agar mengalir lintas banyak halaman buku.
+   untuk seluruh 4 kitab & 25 bagian agar mengalir lintas banyak halaman buku.
    ========================================================================== */
 
 (function () {

@@ -689,7 +689,7 @@
     setTimeout(() => URL.revokeObjectURL(url), 4000);
 
     if (window.AryalaylToast) {
-      window.AryalaylToast(`E-Book EPUB (${baseName}-Ebook-3-Bahasa.epub) berhasil diunduh! Siap dibuka di Apple Books / Kindle / Play Books.`);
+      window.AryalaylToast(`Buku digital "${title}" berhasil diunduh ke perangkat Anda.`);
     }
   }
 
@@ -728,7 +728,7 @@
     <div class="meta">ارياليل · @aryalayl · E-BOOK 3 BAHASA (ARAB · INDONESIA · ENGLISH)</div>
     <h1>${escapeXml(title)}</h1>
     <div class="ar" dir="rtl">${escapeXml(kitab.arabicTitle)}</div>
-    <p><strong>Pengarang:</strong> ${escapeXml(kitab.author)} · <strong>Berkas:</strong> ${escapeXml(vol.cleanFileName || vol.fileName)}</p>
+    <p><strong>Pengarang:</strong> ${escapeXml(kitab.author)} · <strong>Cakupan:</strong> ${escapeXml(vol.subtitle)}</p>
   </header>
   ${bodyMarkup}
 </body>
@@ -743,7 +743,7 @@
     setTimeout(() => URL.revokeObjectURL(url), 4000);
 
     if (window.AryalaylToast) {
-      window.AryalaylToast(`E-Book HTML (${baseName}-Ebook-3-Bahasa.html) berhasil diunduh!`);
+      window.AryalaylToast(`Edisi bacaan "${title}" berhasil diunduh!`);
     }
   }
 

@@ -1,14 +1,14 @@
 /* ==========================================================================
    ARYALAYL — Konten Bab Mendalam & Panjang (3 Bahasa Murni: ID · AR · EN)
    Kitab: Al-Bidayah wa an-Nihayah (البداية والنهاية) — Imam Ibnu Katsir
-   Jilid 1 hingga Jilid 11 Lengkap — Tanpa Pencampuran Bahasa
+   Bagian 1 hingga Bagian 11 Lengkap — Tanpa Pencampuran Bahasa
    ========================================================================== */
 
 window.ARYALAYL_CHAPTERS = window.ARYALAYL_CHAPTERS || {};
 
 Object.assign(window.ARYALAYL_CHAPTERS, {
   'bn-1': {
-    volLabel: { id: 'Jilid 1', ar: 'المجلد الأول', en: 'Volume 1' },
+    volLabel: { id: 'Bagian 1', ar: 'القسم الأول', en: 'Part 1' },
     period: { id: 'Awal Penciptaan hingga Nabi Ibrahim AS', ar: 'بدء الخلق إلى عهد نبي الله إبراهيم عليه السلام', en: 'Beginning of Creation to Prophet Ibrahim (AS)' },
     subtitle: { id: 'Penciptaan Semesta & Kisah Para Nabi Awal', ar: 'بدء الخلق وقصص الأنبياء الأوائل', en: 'Creation of the Universe & Stories of the Early Prophets' },
     chapters: [
@@ -104,7 +104,7 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
   },
 
   'bn-2': {
-    volLabel: { id: 'Jilid 2', ar: 'المجلد الثاني', en: 'Volume 2' },
+    volLabel: { id: 'Bagian 2', ar: 'القسم الثاني', en: 'Part 2' },
     period: { id: 'Nabi Yusuf AS hingga Tahun Gajah', ar: 'من قصة يوسف عليه السلام إلى عام الفيل', en: 'From Prophet Yusuf (AS) to the Year of the Elephant' },
     subtitle: { id: 'Para Nabi Bani Israil & Sejarah Bangsa Arab Pra-Islam', ar: 'أنبياء بني إسرائيل وتاريخ العرب قبل الإسلام', en: 'Prophets of the Children of Israel & Pre-Islamic Arabia' },
     chapters: [
@@ -115,15 +115,15 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
           en: 'Chapter 1: Prophet Yusuf in Egypt, Prophet Ayyub, and Prophet Shu’ayb'
         },
         ar: [
-          'يعرض هذا المجلد أحسن القصص في سيرة يوسف بن يعقوب عليهما السلام، من رؤيا الأحد عشر كوكباً، وإلقائه في الجب، ثم بيعه في مصر، وصبره العفيف في بيت العزيز ودخوله السجن مظلوماً، حتى مكنه الله على خزائن الأرض فأنقذ مصر وما حولها من سنين القحط.',
+          'يعرض هذا القسم أحسن القصص في سيرة يوسف بن يعقوب عليهما السلام، من رؤيا الأحد عشر كوكباً، وإلقائه في الجب، ثم بيعه في مصر، وصبره العفيف في بيت العزيز ودخوله السجن مظلوماً، حتى مكنه الله على خزائن الأرض فأنقذ مصر وما حولها من سنين القحط.',
           'كما يروي سيرة نبي الله أيوب عليه السلام الذي ضرب أروع المثل في الصبر على فقد المال والولد والبلاء في الجسد مع دوام الشكر والذكر حتى كشف الله ضره وأخلفه خيراً، ثم قصة شعيب خطيب الأنبياء مع أهل مدين في إصلاح الموازين والمعاملات المالية.'
         ],
         id: [
-          'Jilid kedua ini menguraikan kisah terbaik (Ahsanul Qashash) tentang Nabi Yusuf bin Ya’qub AS: mulai dari mimpi sebelas bintang, matahari dan bulan yang bersujud kepadanya, kedengkian saudara-saudaranya yang memasukkannya ke dalam sumur, keteguhannya menjaga kehormatan di rumah Al-Aziz hingga memilih penjara demi menjaga iman, sampai akhirnya Allah mengangkatnya menjadi bendahara negara Mesir yang menyelamatkan negeri dari tujuh tahun paceklik.',
+          'Bagian kedua ini menguraikan kisah terbaik (Ahsanul Qashash) tentang Nabi Yusuf bin Ya’qub AS: mulai dari mimpi sebelas bintang, matahari dan bulan yang bersujud kepadanya, kedengkian saudara-saudaranya yang memasukkannya ke dalam sumur, keteguhannya menjaga kehormatan di rumah Al-Aziz hingga memilih penjara demi menjaga iman, sampai akhirnya Allah mengangkatnya menjadi bendahara negara Mesir yang menyelamatkan negeri dari tujuh tahun paceklik.',
           'Diikuti pula kisah ketabahan luar biasa Nabi Ayyub AS yang kehilangan harta, anak, dan kesehatan namun lisannya tak pernah berhenti berzikir hingga Allah menyembuhkannya dan melipatgandakan nikmatnya, serta dakwah Nabi Syu’aib AS—sang orator para nabi—yang menegakkan kejujuran timbangan dan etika ekonomi di tengah penduduk Madyan.'
         ],
         en: [
-          'This second volume opens with the finest of narratives: Prophet Yusuf (AS), from his childhood vision of eleven stars, the sun, and the moon, through his betrayal into the well, his moral steadfastness in the household of the Aziz and unjust imprisonment, until Allah elevated him over Egypt’s treasuries to save the region from seven years of famine.',
+          'This second part opens with the finest of narratives: Prophet Yusuf (AS), from his childhood vision of eleven stars, the sun, and the moon, through his betrayal into the well, his moral steadfastness in the household of the Aziz and unjust imprisonment, until Allah elevated him over Egypt’s treasuries to save the region from seven years of famine.',
           'It further relates the legendary patience of Prophet Ayyub (AS) amid loss of wealth, family, and health until divine relief restored him manifold, alongside Prophet Shu’ayb (AS), whose eloquent mission in Midian championed economic integrity and honest weights and measures.'
         ]
       },
@@ -173,22 +173,22 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
         },
         ar: [
           'يمهد ابن كثير للسيرة النبوية بعرض تاريخ القبائل العربية وممالك اليمن والحيرة والغساسنة، وتاريخ ولاية البيت الحرام من جرهم وخزاعة حتى اجتمعت السيادة في قريش على يد قصي بن كلاب وهاشم وعبد المطلب.',
-          'ويختم المجلد بحادثة حفر بئر زمزم ونذر عبد المطلب وفداء عبد الله والد النبي صلى الله عليه وسلم، ثم حملة أبرهة الأشرم بجيش الفيل لهدم الكعبة فحماها الله بطير أبابيل، ليكون عام الفيل فاتحة لعصر النبوة الخاتمة.'
+          'ويختم القسم بحادثة حفر بئر زمزم ونذر عبد المطلب وفداء عبد الله والد النبي صلى الله عليه وسلم، ثم حملة أبرهة الأشرم بجيش الفيل لهدم الكعبة فحماها الله بطير أبابيل، ليكون عام الفيل فاتحة لعصر النبوة الخاتمة.'
         ],
         id: [
           'Menjelang masuknya Sirah Nabawiyah, Ibnu Katsir memetakan sejarah kabilah-kabilah Arab (Arab Ba’idah, Aribah, dan Musta’ribah), kerajaan-kerajaan Yaman, Hirah, dan Ghassan, serta kepengurusan Ka’bah dari suku Jurhum dan Khuza’ah hingga dipegang oleh Qushay bin Kilab, Hasyim, dan Abdul Muthalib.',
-          'Jilid ini ditutup dengan kisah penggalian kembali sumur Zamzam, nazar Abdul Muthalib yang menebus Abdullah (ayahanda Nabi ﷺ) dengan seratus ekor unta, serta serbuan pasukan bergajah Abrahah dari Yaman yang hendak menghancurkan Ka’bah lalu dihancurkan oleh burung Ababil—peristiwa besar di Tahun Gajah (571 M) yang menjadi gerbang kelahiran Rasulullah ﷺ.'
+          'Bagian ini ditutup dengan kisah penggalian kembali sumur Zamzam, nazar Abdul Muthalib yang menebus Abdullah (ayahanda Nabi ﷺ) dengan seratus ekor unta, serta serbuan pasukan bergajah Abrahah dari Yaman yang hendak menghancurkan Ka’bah lalu dihancurkan oleh burung Ababil—peristiwa besar di Tahun Gajah (571 M) yang menjadi gerbang kelahiran Rasulullah ﷺ.'
         ],
         en: [
           'Preparing the ground for the Prophetic biography, Ibn Kathir surveys the ancient Arabian tribes, the kingdoms of Yemen, al-Hirah, and the Ghassanids, and the custodianship of the Ka’bah passing through Jurhum and Khuza’ah to Qusayy ibn Kilab, Hashim, and Abd al-Muttalib.',
-          'The volume concludes with the rediscovery of Zamzam, Abd al-Muttalib’s vow and ransom of Abdullah (the Prophet’s father), and Abraha’s ill-fated elephant expedition against the Ka’bah thwarted by flocks of birds—marking the Year of the Elephant (571 CE) as the prelude to the final Prophet’s birth.'
+          'The part concludes with the rediscovery of Zamzam, Abd al-Muttalib’s vow and ransom of Abdullah (the Prophet’s father), and Abraha’s ill-fated elephant expedition against the Ka’bah thwarted by flocks of birds—marking the Year of the Elephant (571 CE) as the prelude to the final Prophet’s birth.'
         ]
       }
     ]
   },
 
   'bn-3': {
-    volLabel: { id: 'Jilid 3', ar: 'المجلد الثالث', en: 'Volume 3' },
+    volLabel: { id: 'Bagian 3', ar: 'القسم الثالث', en: 'Part 3' },
     period: { id: '571 M – 2 H (Fase Makkah hingga Hijrah)', ar: 'من المولد النبوي الشريف إلى الهجرة للمدينة', en: '571 CE – 2 AH (Meccan Era to the Hijrah)' },
     subtitle: { id: 'Kelahiran Nabi ﷺ, Wahyu Pertama & Hijrah ke Madinah', ar: 'المولد والبعثة والإسراء والمعراج والهجرة', en: 'Birth of the Prophet ﷺ, First Revelation & Migration to Medina' },
     chapters: [
@@ -253,7 +253,7 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
   },
 
   'bn-4': {
-    volLabel: { id: 'Jilid 4', ar: 'المجلد الرابع', en: 'Volume 4' },
+    volLabel: { id: 'Bagian 4', ar: 'القسم الرابع', en: 'Part 4' },
     period: { id: '2 H – 8 H (Perang Badar hingga Fathu Makkah)', ar: 'من غزوة بدر الكبرى إلى فتح مكة المكرمة', en: '2 AH – 8 AH (Battle of Badr to the Opening of Mecca)' },
     subtitle: { id: 'Badar, Uhud, Khandaq, Hudaibiyah hingga Fathu Makkah', ar: 'غزوات بدر وأحد والخندق والحديبية وفتح مكة', en: 'Badr, Uhud, Trench, Hudaybiyyah & the Peaceful Opening of Mecca' },
     chapters: [
@@ -264,15 +264,15 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
           en: 'Chapter 1: The Battle of Badr (Day of Criterion) & Battle of Uhud'
         },
         ar: [
-          'يرصد المجلد الرابع تحول ميزان القوى في الجزيرة العربية يوم بدر الكبرى في السابع عشر من رمضان سنة اثنتين للهجرة، حيث التقى ثلاثمائة وبضعة عشر مؤمناً بألف من قريش، فأنزل الله السكينة وأمدهم بالملائكة، وجعل النبي صلى الله عليه وسلم فداء الأسرى المتعلمين تعليم عشرة من أبناء المدينة القراءة والكتابة.',
+          'يرصد القسم الرابع تحول ميزان القوى في الجزيرة العربية يوم بدر الكبرى في السابع عشر من رمضان سنة اثنتين للهجرة، حيث التقى ثلاثمائة وبضعة عشر مؤمناً بألف من قريش، فأنزل الله السكينة وأمدهم بالملائكة، وجعل النبي صلى الله عليه وسلم فداء الأسرى المتعلمين تعليم عشرة من أبناء المدينة القراءة والكتابة.',
           'وفي السنة الثالثة كانت غزوة أحد التي أظهرت أهمية الطاعة العسكرية حين غادر بعض الرماة مواقعهم على الجبل، واستشهد فيها حمزة بن عبد المطلب وسادات من الصحابة، فجاءت آيات سورة آل عمران تربي الأمة على الثبات والمحاسبة.'
         ],
         id: [
-          'Jilid keempat mengabadikan titik balik sejarah pada 17 Ramadhan 2 H di Lembah Badar, ketika 313 sahabat berhadapan dengan seribu pasukan bersenjata lengkap Quraisy. Setelah bermusyawarah dengan kaum Muhajirin dan Anshar serta memanjatkan doa khusyuk, pertolongan Allah turun memenangkan barisan iman. Pasca perang, Rasulullah ﷺ menetapkan kebijakan peradaban yang visioner: tawanan yang mampu membaca-menulis dibebaskan bila mengajarkan sepuluh anak Madinah.',
+          'Bagian keempat mengabadikan titik balik sejarah pada 17 Ramadhan 2 H di Lembah Badar, ketika 313 sahabat berhadapan dengan seribu pasukan bersenjata lengkap Quraisy. Setelah bermusyawarah dengan kaum Muhajirin dan Anshar serta memanjatkan doa khusyuk, pertolongan Allah turun memenangkan barisan iman. Pasca perang, Rasulullah ﷺ menetapkan kebijakan peradaban yang visioner: tawanan yang mampu membaca-menulis dibebaskan bila mengajarkan sepuluh anak Madinah.',
           'Setahun kemudian terjadi Perang Uhud (3 H) yang memberikan pelajaran disiplin kolektif mendalam ketika sebagian pasukan pemanah turun dari Bukit Rumat sebelum perintah. Meski Hamzah bin Abdul Muthalib dan tujuh puluh sahabat gugur syahid, Surah Ali Imran menguatkan mental umat untuk bangkit dengan evaluasi dan kesabaran.'
         ],
         en: [
-          'Volume 4 records the decisive turning point on 17 Ramadan 2 AH at Badr, where 313 believers faced a thousand well-armed Quraysh warriors. Following consultation and earnest prayer, divine aid granted victory; remarkably, literate captives earned freedom by teaching ten Medinan children to read and write.',
+          'Part 4 records the decisive turning point on 17 Ramadan 2 AH at Badr, where 313 believers faced a thousand well-armed Quraysh warriors. Following consultation and earnest prayer, divine aid granted victory; remarkably, literate captives earned freedom by teaching ten Medinan children to read and write.',
           'A year later, the Battle of Uhud (3 AH) delivered a solemn lesson in collective discipline when archers left their hilltop post prematurely. Though Hamzah ibn Abd al-Muttalib and seventy companions fell as martyrs, the verses of Surah Al ‘Imran guided the community toward resilience and introspection.'
         ]
       },
@@ -318,7 +318,7 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
   },
 
   'bn-5': {
-    volLabel: { id: 'Jilid 5', ar: 'المجلد الخامس', en: 'Volume 5' },
+    volLabel: { id: 'Bagian 5', ar: 'القسم الخامس', en: 'Part 5' },
     period: { id: '9 H – 11 H (Tabuk, Haji Wada’ & Wafatnya Nabi ﷺ)', ar: 'من غزوة تبوك وحجة الوداع إلى الوفاة النبوية', en: '9 AH – 11 AH (Tabuk, Farewell Pilgrimage & Passing of the Prophet ﷺ)' },
     subtitle: { id: 'Perang Tabuk, Haji Wada’, Syama’il & Wafatnya Rasulullah ﷺ', ar: 'غزوة تبوك وحجة الوداع والشمائل والوفاة', en: 'Tabuk, Farewell Hajj, Prophetic Character & Passing' },
     chapters: [
@@ -353,18 +353,18 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
         ],
         id: [
           'Pada Dzulhijjah 10 H, Rasulullah ﷺ menunaikan Haji Wada’ bersama lebih dari seratus ribu sahabat. Di Padang Arafah beliau menyampaikan piagam kemanusiaan universal: kesucian jiwa, harta, dan kehormatan, penghapusan riba dan dendam jahiliyah, wasiat memuliakan perempuan, serta kesetaraan manusia tanpa sekat ras—"Tiada kelebihan orang Arab atas non-Arab melainkan karena ketakwaannya."',
-          'Pada 12 Rabiul Awal 11 H, sang pembawa rahmat wafat di pangkuan Aisyah RA sambil mengulang "Bal ar-Rafiqul A’la". Di tengah duka mendalam para sahabat, Abu Bakar Ash-Shiddiq meneguhkan iman umat: "Barang siapa menyembah Muhammad, sungguh Muhammad telah wafat; namun barang siapa menyembah Allah, sungguh Allah Maha Hidup dan tidak pernah mati." Jilid ini turut melampirkan bab Syama’il tentang keelokan akhlak dan fisik Nabi ﷺ.'
+          'Pada 12 Rabiul Awal 11 H, sang pembawa rahmat wafat di pangkuan Aisyah RA sambil mengulang "Bal ar-Rafiqul A’la". Di tengah duka mendalam para sahabat, Abu Bakar Ash-Shiddiq meneguhkan iman umat: "Barang siapa menyembah Muhammad, sungguh Muhammad telah wafat; namun barang siapa menyembah Allah, sungguh Allah Maha Hidup dan tidak pernah mati." Bagian ini turut melampirkan bab Syama’il tentang keelokan akhlak dan fisik Nabi ﷺ.'
         ],
         en: [
           'In 10 AH, Prophet Muhammad ﷺ performed the Farewell Pilgrimage with over a hundred thousand companions, delivering his enduring Arafah sermon affirming the sanctity of life, property, and honor, abolishing usury, urging kindness to women, and proclaiming human equality judged solely by piety.',
-          'In Rabi’ al-Awwal 11 AH, the Prophet ﷺ passed away in Medina, plunging the companions into grief until Abu Bakr steadied the community with the immortal words: "Whoever worshipped Muhammad, know that Muhammad has passed away; whoever worships Allah, know that Allah is Ever-Living and never dies." The volume also preserves the chapter on Prophetic traits (Shama’il).'
+          'In Rabi’ al-Awwal 11 AH, the Prophet ﷺ passed away in Medina, plunging the companions into grief until Abu Bakr steadied the community with the immortal words: "Whoever worshipped Muhammad, know that Muhammad has passed away; whoever worships Allah, know that Allah is Ever-Living and never dies." The part also preserves the chapter on Prophetic traits (Shama’il).'
         ]
       }
     ]
   },
 
   'bn-6': {
-    volLabel: { id: 'Jilid 6', ar: 'المجلد السادس', en: 'Volume 6' },
+    volLabel: { id: 'Bagian 6', ar: 'القسم السادس', en: 'Part 6' },
     period: { id: '11 H – 13 H (Dala’il an-Nubuwwah & Khilafah Abu Bakar RA)', ar: 'دلائل النبوة وخلافة أبي بكر الصديق رضي الله عنه', en: '11 AH – 13 AH (Proofs of Prophethood & Caliphate of Abu Bakr)' },
     subtitle: { id: 'Bukti Kenabian & Keteguhan Khalifah Abu Bakar Ash-Shiddiq', ar: 'معجزات النبي وخلافة الصديق وجمع القرآن', en: 'Prophetic Miracles, Caliphate of Abu Bakr & Compilation of the Qur’an' },
     chapters: [
@@ -375,13 +375,13 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
           en: 'Chapter 1: Dala’il an-Nubuwwah — Proofs and Miracles of Prophethood'
         },
         ar: [
-          'يجمع ابن كثير في النصف الأول من هذا المجلد شواهد النبوة العظمى، وعلى رأسها المعجزة الخالدة القرآن الكريم ببلاغته وإعجازه التشريعي والعلمي، ثم المعجزات الحسية المتواترة كانشقاق القمر، ونبع الماء من بين أصابعه الشريفة، وتكثير الطعام، وحنين الجذع.'
+          'يجمع ابن كثير في النصف الأول من هذا القسم شواهد النبوة العظمى، وعلى رأسها المعجزة الخالدة القرآن الكريم ببلاغته وإعجازه التشريعي والعلمي، ثم المعجزات الحسية المتواترة كانشقاق القمر، ونبع الماء من بين أصابعه الشريفة، وتكثير الطعام، وحنين الجذع.'
         ],
         id: [
-          'Separuh pertama jilid keenam merupakan ensiklopedia bukti-bukti kenabian (Dala’il an-Nubuwwah). Di puncak seluruh mukjizat berdiri Al-Qur’an Al-Karim sebagai mukjizat abadi dari sisi bahasa, keadilan syariat, dan kebenaran berita gaibnya, diikuti riwayat-riwayat shahih tentang terbelahnya bulan, memancarnya air dari sela jemari Nabi ﷺ, keberkahan makanan bagi ribuan sahabat, dan rintihan batang kurma.'
+          'Separuh pertama bagian keenam merupakan ensiklopedia bukti-bukti kenabian (Dala’il an-Nubuwwah). Di puncak seluruh mukjizat berdiri Al-Qur’an Al-Karim sebagai mukjizat abadi dari sisi bahasa, keadilan syariat, dan kebenaran berita gaibnya, diikuti riwayat-riwayat shahih tentang terbelahnya bulan, memancarnya air dari sela jemari Nabi ﷺ, keberkahan makanan bagi ribuan sahabat, dan rintihan batang kurma.'
         ],
         en: [
-          'The first half of Volume 6 forms an encyclopedia of the proofs of Prophethood, led by the eternal miracle of the Qur’an in its eloquence, legislation, and prophecies, followed by well-attested physical miracles including the splitting of the moon, water flowing from the Prophet’s fingers, and the multiplication of food.'
+          'The first half of Part 6 forms an encyclopedia of the proofs of Prophethood, led by the eternal miracle of the Qur’an in its eloquence, legislation, and prophecies, followed by well-attested physical miracles including the splitting of the moon, water flowing from the Prophet’s fingers, and the multiplication of food.'
         ]
       },
       {
@@ -407,7 +407,7 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
   },
 
   'bn-7': {
-    volLabel: { id: 'Jilid 7', ar: 'المجلد السابع', en: 'Volume 7' },
+    volLabel: { id: 'Bagian 7', ar: 'القسم السابع', en: 'Part 7' },
     period: { id: '13 H – 40 H (Umar, Utsman & Ali bin Abi Thalib RA)', ar: 'خلافة عمر وعثمان وعلي رضي الله عنهم أجمعين', en: '13 AH – 40 AH (Caliphates of Umar, Uthman & Ali)' },
     subtitle: { id: 'Khilafah Umar Al-Faruq, Utsman Dzunnurain & Ali bin Abi Thalib', ar: 'الفتوحات الكبرى وتوحيد المصحف وخلافة علي', en: 'Great Expansions, Uthmanic Codex & Caliphate of Ali' },
     chapters: [
@@ -453,7 +453,7 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
   },
 
   'bn-8': {
-    volLabel: { id: 'Jilid 8', ar: 'المجلد الثامن', en: 'Volume 8' },
+    volLabel: { id: 'Bagian 8', ar: 'القسم الثامن', en: 'Part 8' },
     period: { id: '41 H – 73 H (Tahun Persatuan & Awal Dinasti Umayyah)', ar: 'عام الجماعة وبداية الدولة الأموية', en: '41 AH – 73 AH (Year of Unity & Early Umayyad Era)' },
     subtitle: { id: 'Tahun Persatuan, Awal Umayyah & Tragedi Karbala', ar: 'عام الجماعة ومعاوية واستشهاد الحسين وابن الزبير', en: 'Year of Unity, Mu’awiyah, Karbala & Ibn al-Zubayr' },
     chapters: [
@@ -464,15 +464,15 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
           en: 'Chapter 1: The Year of Unity — Al-Hasan’s Reconciliation & Damascus'
         },
         ar: [
-          'يبدأ المجلد الثامن بعام الجماعة سنة 41 هـ حين آثر الحسن بن علي رضي الله عنهما حقن دماء المسلمين فتنازل عن الخلافة لمعاوية بن أبي سفيان، مصداقاً لبشارة النبي صلى الله عليه وسلم بأنه سيصلح به بين فئتين عظيمتين من المسلمين.',
+          'يبدأ القسم الثامن بعام الجماعة سنة 41 هـ حين آثر الحسن بن علي رضي الله عنهما حقن دماء المسلمين فتنازل عن الخلافة لمعاوية بن أبي سفيان، مصداقاً لبشارة النبي صلى الله عليه وسلم بأنه سيصلح به بين فئتين عظيمتين من المسلمين.',
           'ومع انتقال العاصمة إلى دمشق نشطت حركة الفتوحات نحو القيروان على يد عقبة بن نافع وحملات بحرية نحو القسطنطينية، كما يوثق ابن كثير تراجم كبار الصحابة الذين رحلوا في هذه الحقبة.'
         ],
         id: [
-          'Jilid kedelapan dibuka dengan peristiwa agung ‘Amul Jama’ah (Tahun Persatuan, 41 H), ketika Al-Hasan bin Ali RA dengan jiwa besar menyerahkan kepemimpinan kepada Mu’awiyah bin Abi Sufyan demi menghentikan pertumpahan darah sesama Muslim—menggenapi bisyarah Nabi ﷺ bahwa cucunya itu akan mendamaikan dua golongan besar umat Islam.',
+          'Bagian kedelapan dibuka dengan peristiwa agung ‘Amul Jama’ah (Tahun Persatuan, 41 H), ketika Al-Hasan bin Ali RA dengan jiwa besar menyerahkan kepemimpinan kepada Mu’awiyah bin Abi Sufyan demi menghentikan pertumpahan darah sesama Muslim—menggenapi bisyarah Nabi ﷺ bahwa cucunya itu akan mendamaikan dua golongan besar umat Islam.',
           'Pusat pemerintahan berpindah ke Damaskus; ekspansi kembali bergerak hingga berdirinya Kota Qairawan di Afrika Utara oleh Uqbah bin Nafi’ serta pelayaran ke gerbang Konstantinopel. Ibnu Katsir juga mencatat biografi para sahabat agung yang wafat pada periode ini.'
         ],
         en: [
-          'Volume 8 opens with the Year of Unity (41 AH), when al-Hasan ibn Ali nobly relinquished political office to Mu’awiyah ibn Abi Sufyan to spare Muslim bloodshed—fulfilling the Prophet’s ﷺ prophecy that he would reconcile two great factions.',
+          'Part 8 opens with the Year of Unity (41 AH), when al-Hasan ibn Ali nobly relinquished political office to Mu’awiyah ibn Abi Sufyan to spare Muslim bloodshed—fulfilling the Prophet’s ﷺ prophecy that he would reconcile two great factions.',
           'With Damascus as the new capital, expeditions resumed across North Africa—establishing Kairouan under Uqbah ibn Nafi’—and toward Constantinople, alongside biographies of senior Companions who passed during this period.'
         ]
       },
@@ -499,7 +499,7 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
   },
 
   'bn-9': {
-    volLabel: { id: 'Jilid 9', ar: 'المجلد التاسع', en: 'Volume 9' },
+    volLabel: { id: 'Bagian 9', ar: 'القسم التاسع', en: 'Part 9' },
     period: { id: '74 H – 125 H (Andalusia, Damaskus & Umar bin Abdul Aziz)', ar: 'الفتوحات الأندلسية وعصر عمر بن عبد العزيز', en: '74 AH – 125 AH (Al-Andalus, Damascus & Umar ibn Abd al-Aziz)' },
     subtitle: { id: 'Pembebasan Andalusia, Kejayaan Umayyah & Umar bin Abdul Aziz', ar: 'فتح الأندلس وبناء الجامع الأموي وعدل عمر بن عبد العزيز', en: 'Opening of Al-Andalus, Umayyad Zenith & Umar II' },
     chapters: [
@@ -510,15 +510,15 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
           en: 'Chapter 1: Islamic Coinage, Al-Andalus, Sindh & Central Asia'
         },
         ar: [
-          'يوثق هذا المجلد إصلاحات عبد الملك بن مروان بتعريب الدواوين وسك أول دينار إسلامي خالص، ثم أوسع موجة فتوحات في عهد الوليد بن عبد الملك: حيث عبر طارق بن زياد وموسى بن نصير إلى الأندلس سنة 92 هـ، وفتح محمد بن القاسم بلاد السند، وتقدم قتيبة بن مسلم إلى بخارى وسمرقند.',
+          'يوثق هذا القسم إصلاحات عبد الملك بن مروان بتعريب الدواوين وسك أول دينار إسلامي خالص، ثم أوسع موجة فتوحات في عهد الوليد بن عبد الملك: حيث عبر طارق بن زياد وموسى بن نصير إلى الأندلس سنة 92 هـ، وفتح محمد بن القاسم بلاد السند، وتقدم قتيبة بن مسلم إلى بخارى وسمرقند.',
           'كما يصف بناء الجامع الأموي الكبير بدمشق وتوسعة المسجد النبوي وازدهار العمارة الإسلامية الكلاسيكية.'
         ],
         id: [
-          'Jilid kesembilan mencatat kebijakan besar Khalifah Abdul Malik bin Marwan dalam mengarabisasi administrasi negara dan mencetak mata uang dinar Islam perdana. Pada era putranya, Al-Walid bin Abdul Malik, tercapai bentang geografis terbesar abad pertengahan: Thariq bin Ziyad dan Musa bin Nushair membuka Andalusia (92 H / 711 M), Muhammad bin Al-Qasim membuka wilayah Sind di India, dan Qutaibah bin Muslim membuka Bukhara serta Samarkand.',
+          'Bagian kesembilan mencatat kebijakan besar Khalifah Abdul Malik bin Marwan dalam mengarabisasi administrasi negara dan mencetak mata uang dinar Islam perdana. Pada era putranya, Al-Walid bin Abdul Malik, tercapai bentang geografis terbesar abad pertengahan: Thariq bin Ziyad dan Musa bin Nushair membuka Andalusia (92 H / 711 M), Muhammad bin Al-Qasim membuka wilayah Sind di India, dan Qutaibah bin Muslim membuka Bukhara serta Samarkand.',
           'Di pusat kekuasaan, berdirilah mahakarya arsitektur Masjid Agung Damaskus serta perluasan Masjid Nabawi yang menandai kematangan estetika peradaban Islam.'
         ],
         en: [
-          'Volume 9 documents Abd al-Malik’s administrative Arabization and the minting of the first Islamic gold dinar, followed by the unprecedented geographic expansion under al-Walid I: Tariq ibn Ziyad and Musa ibn Nusayr opened Al-Andalus (92 AH / 711 CE), Muhammad ibn al-Qasim entered Sindh, and Qutaybah ibn Muslim reached Bukhara and Samarkand.',
+          'Part 9 documents Abd al-Malik’s administrative Arabization and the minting of the first Islamic gold dinar, followed by the unprecedented geographic expansion under al-Walid I: Tariq ibn Ziyad and Musa ibn Nusayr opened Al-Andalus (92 AH / 711 CE), Muhammad ibn al-Qasim entered Sindh, and Qutaybah ibn Muslim reached Bukhara and Samarkand.',
           'At the imperial center, the construction of the Great Mosque of Damascus and expansion of the Prophetic Mosque signaled the maturity of classical Islamic architecture.'
         ]
       },
@@ -545,7 +545,7 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
   },
 
   'bn-10': {
-    volLabel: { id: 'Jilid 10', ar: 'المجلد العاشر', en: 'Volume 10' },
+    volLabel: { id: 'Bagian 10', ar: 'القسم العاشر', en: 'Part 10' },
     period: { id: '126 H – 247 H (Dinasti Abbasiyah & Empat Imam Madzhab)', ar: 'قيام الدولة العباسية وازدهار بغداد والأئمة الأربعة', en: '126 AH – 247 AH (Abbasid Baghdad & the Four Imams)' },
     subtitle: { id: 'Berdirinya Baghdad, Zaman Keemasan & Empat Imam Madzhab', ar: 'بناء بغداد وبيت الحكمة والأئمة الأربعة ومحنة الإمام أحمد', en: 'Founding of Baghdad, Golden Age & the Four Great Jurists' },
     chapters: [
@@ -556,13 +556,13 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
           en: 'Chapter 1: Rise of the Abbasids & the Round City of Baghdad'
         },
         ar: [
-          'يتابع المجلد العاشر سقوط الدولة الأموية في المشرق وقيام إمارة الأندلس الأموية بقيادة عبد الرحمن الداخل (صقر قريش)، ثم تأسيس الخليفة أبي جعفر المنصور لمدينة بغداد المدورة سنة 145 هـ لتغدو عاصمة العالم العلمية والسياسية في عهد هارون الرشيد والمأمون.'
+          'يتابع القسم العاشر سقوط الدولة الأموية في المشرق وقيام إمارة الأندلس الأموية بقيادة عبد الرحمن الداخل (صقر قريش)، ثم تأسيس الخليفة أبي جعفر المنصور لمدينة بغداد المدورة سنة 145 هـ لتغدو عاصمة العالم العلمية والسياسية في عهد هارون الرشيد والمأمون.'
         ],
         id: [
-          'Jilid kesepuluh menelusuri pergantian kekuasaan dari Umayyah ke Dinasti Abbasiyah pada 132 H, sembari mencatat berdirinya peradaban Umayyah baru di Andalusia oleh Abdurrahman Ad-Dakhil ("Rajawali Quraisy"). Pada 145 H, Khalifah Abu Ja’far Al-Manshur merancang Kota Bundar Baghdad (Madinatus Salam) yang mencapai puncak kemegahan ilmu dan Baitul Hikmah pada masa Harun Ar-Rasyid dan Al-Ma’mun.'
+          'Bagian kesepuluh menelusuri pergantian kekuasaan dari Umayyah ke Dinasti Abbasiyah pada 132 H, sembari mencatat berdirinya peradaban Umayyah baru di Andalusia oleh Abdurrahman Ad-Dakhil ("Rajawali Quraisy"). Pada 145 H, Khalifah Abu Ja’far Al-Manshur merancang Kota Bundar Baghdad (Madinatus Salam) yang mencapai puncak kemegahan ilmu dan Baitul Hikmah pada masa Harun Ar-Rasyid dan Al-Ma’mun.'
         ],
         en: [
-          'Volume 10 follows the 132 AH transition to the Abbasid Caliphate alongside Abd al-Rahman I’s founding of Umayyad Al-Andalus. In 145 AH, Caliph al-Mansur built the Round City of Baghdad (Madinat al-Salam), which blossomed into the world’s premier intellectual capital under Harun al-Rashid and al-Ma’mun.'
+          'Part 10 follows the 132 AH transition to the Abbasid Caliphate alongside Abd al-Rahman I’s founding of Umayyad Al-Andalus. In 145 AH, Caliph al-Mansur built the Round City of Baghdad (Madinat al-Salam), which blossomed into the world’s premier intellectual capital under Harun al-Rashid and al-Ma’mun.'
         ]
       },
       {
@@ -572,20 +572,20 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
           en: 'Chapter 2: Biographies of the Four Imams & Imam Ahmad’s Steadfastness'
         },
         ar: [
-          'يحتفي هذا المجلد بقمم الفقه الإسلامي الأربعة: الإمام أبي حنيفة النعمان في الكوفة، والإمام مالك بن أنس إمام دار الهجرة وصاحب الموطأ، والإمام محمد بن إدريس الشافعي مؤسس أصول الفقه في بغداد ومصر، والإمام أحمد بن حنبل إمام أهل السنة الذي ثبت ثبات الجبال في محنة خلق القرآن فحفظ الله به عقيدة الأمة.'
+          'يحتفي هذا القسم بقمم الفقه الإسلامي الأربعة: الإمام أبي حنيفة النعمان في الكوفة، والإمام مالك بن أنس إمام دار الهجرة وصاحب الموطأ، والإمام محمد بن إدريس الشافعي مؤسس أصول الفقه في بغداد ومصر، والإمام أحمد بن حنبل إمام أهل السنة الذي ثبت ثبات الجبال في محنة خلق القرآن فحفظ الله به عقيدة الأمة.'
         ],
         id: [
-          'Jilid ini merupakan khazanah biografi empat pilar fikih Ahlussunnah: Imam Abu Hanifah di Kufah, Imam Malik bin Anas di Madinah penyusun Al-Muwaththa’, Imam Muhammad bin Idris Asy-Syafi’i perumus Ushul Fikih di Baghdad dan Fustat, serta Imam Ahmad bin Hanbal yang berdiri kokoh bagai gunung menghadapi ujian Mihnah Khalqil Qur’an hingga Allah menjaga kemurnian aqidah umat melalui keteguhannya.'
+          'Bagian ini merupakan khazanah biografi empat pilar fikih Ahlussunnah: Imam Abu Hanifah di Kufah, Imam Malik bin Anas di Madinah penyusun Al-Muwaththa’, Imam Muhammad bin Idris Asy-Syafi’i perumus Ushul Fikih di Baghdad dan Fustat, serta Imam Ahmad bin Hanbal yang berdiri kokoh bagai gunung menghadapi ujian Mihnah Khalqil Qur’an hingga Allah menjaga kemurnian aqidah umat melalui keteguhannya.'
         ],
         en: [
-          'This volume celebrates the biographies of the four towering founders of Sunni jurisprudence: Imam Abu Hanifah in Kufa, Imam Malik in Medina (author of al-Muwatta’), Imam al-Shafi’i (architect of Usul al-Fiqh) in Baghdad and Egypt, and Imam Ahmad ibn Hanbal, whose unyielding stand during the Mihnah preserved Sunni orthodoxy.'
+          'This part celebrates the biographies of the four towering founders of Sunni jurisprudence: Imam Abu Hanifah in Kufa, Imam Malik in Medina (author of al-Muwatta’), Imam al-Shafi’i (architect of Usul al-Fiqh) in Baghdad and Egypt, and Imam Ahmad ibn Hanbal, whose unyielding stand during the Mihnah preserved Sunni orthodoxy.'
         ]
       }
     ]
   },
 
   'bn-11': {
-    volLabel: { id: 'Jilid 11', ar: 'المجلد الحادي عشر', en: 'Volume 11' },
+    volLabel: { id: 'Bagian 11', ar: 'القسم الحادي عشر', en: 'Part 11' },
     period: { id: '248 H – 400 H (Era Kutubus Sittah & Kejayaan Ilmu)', ar: 'عصر الكتب الستة وازدهار العلوم في القرن الرابع الهجري', en: '248 AH – 400 AH (Era of the Six Hadith Books & 4th-Century Scholarship)' },
     subtitle: { id: 'Imam Bukhari, Imam Muslim, Al-Azhar & Para Ulama Besar', ar: 'الإمام البخاري ومسلم والأزهر الشريف وأعلام القرن الرابع', en: 'Imams Bukhari & Muslim, Al-Azhar & Great Scholars' },
     chapters: [
@@ -615,10 +615,10 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
           'يوثق الكتاب تشكل الدول الإقليمية المزدهرة علمياً كالسامانيين في بخارى وسمرقند، وبناء القاهرة والجامع الأزهر سنة 359 هـ، ويختم بتراجم عمالقة التفسير والتاريخ واللغة مثل الإمام ابن جرير الطبري الذي خلّف أضخم تفسير وتاريخ في عصره.'
         ],
         id: [
-          'Jilid kesebelas merekam munculnya pusat-pusat keilmuan otonom dari Dinasti Samaniyah di Bukhara dan Samarkand hingga berdirinya Kota Kairo dan Masjid Al-Azhar pada tahun 359 H (970 M). Ditutup dengan biografi raksasa tafsir dan sejarah seperti Imam Ibnu Jarir Ath-Thabari yang produktivitas tulisannya mengagumkan dunia hingga hari ini.'
+          'Bagian kesebelas merekam munculnya pusat-pusat keilmuan otonom dari Dinasti Samaniyah di Bukhara dan Samarkand hingga berdirinya Kota Kairo dan Masjid Al-Azhar pada tahun 359 H (970 M). Ditutup dengan biografi raksasa tafsir dan sejarah seperti Imam Ibnu Jarir Ath-Thabari yang produktivitas tulisannya mengagumkan dunia hingga hari ini.'
         ],
         en: [
-          'Volume 11 chronicles flourishing regional centers of learning from Samanid Bukhara and Samarkand to the founding of Cairo and Al-Azhar Mosque in 359 AH (970 CE), concluding with biographies of intellectual giants such as Imam Ibn Jarir al-Tabari.'
+          'Part 11 chronicles flourishing regional centers of learning from Samanid Bukhara and Samarkand to the founding of Cairo and Al-Azhar Mosque in 359 AH (970 CE), concluding with biographies of intellectual giants such as Imam Ibn Jarir al-Tabari.'
         ]
       }
     ]

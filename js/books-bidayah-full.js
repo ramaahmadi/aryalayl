@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ARYALAYL — Edisi Panjang Lengkap: Al-Bidayah wa an-Nihayah (Jilid 1–11)
+   ARYALAYL — Edisi Panjang Lengkap: Al-Bidayah wa an-Nihayah (Bagian 1–11)
    Karya: Al-Imam Al-Hafizh Ibnu Katsir ad-Dimasyqi (701–774 H)
    Rujukan Primer: Al-Bidayah wa an-Nihayah (Dar Ibn Katsir / Tahqiq Al-Arnauth),
    Al-Qur'an Al-Karim, Shahih Al-Bukhari, Shahih Muslim, Musnad Ahmad, Sirah Ibnu Hisyam.
@@ -28,7 +28,7 @@
     });
   }
 
-  /* ---------- JILID 1: Pendalaman Penciptaan, Nabi Idris, Hud, Shalih, Luth & Ismail ---------- */
+  /* ---------- BAGIAN 1: Pendalaman Penciptaan, Nabi Idris, Hud, Shalih, Luth & Ismail ---------- */
   appendChapters('bn-1', [
     {
       title: {
@@ -76,7 +76,7 @@
     }
   ]);
 
-  /* ---------- JILID 2: Pendalaman Kisah Yusuf, Musa, Khidir, Thalut-Jalut & Ashhabul Kahfi ---------- */
+  /* ---------- BAGIAN 2: Pendalaman Kisah Yusuf, Musa, Khidir, Thalut-Jalut & Ashhabul Kahfi ---------- */
   appendChapters('bn-2', [
     {
       title: {
@@ -122,7 +122,7 @@
     }
   ]);
 
-  /* ---------- JILID 3–5: Pendalaman Sirah Makkah, Perang & Diplomasi Madinah ---------- */
+  /* ---------- BAGIAN 3–5: Pendalaman Sirah Makkah, Perang & Diplomasi Madinah ---------- */
   appendChapters('bn-3', [
     {
       title: {
@@ -192,7 +192,7 @@
     }
   ]);
 
-  /* ---------- JILID 6–11: Pendalaman Khulafaur Rasyidin, Umayyah, Abbasiyah & Ulama ---------- */
+  /* ---------- BAGIAN 6–11: Pendalaman Khulafaur Rasyidin, Umayyah, Abbasiyah & Ulama ---------- */
   appendChapters('bn-6', [
     {
       title: {
@@ -266,7 +266,7 @@
       },
       id: [
         'Pada bulan Rajab 92 H (711 M), panglima Thariq bin Ziyad menyeberangi selat yang kelak mengabadikan namanya—Jabal Thariq (Gibraltar)—dengan 7.000 pasukan yang kemudian diperkuat oleh Gubernur Afrika Utara Musa bin Nushair. Dalam beberapa tahun saja, semenanjung Iberia yang sebelumnya dilanda penindasan feodal terbuka bagi pemerintahan Islam yang memberikan jaminan keamanan gereja, sinagoga, dan kebebasan berdagang.',
-        'Dari titik sejarah yang dicatat Ibnu Katsir dalam jilid kesembilan inilah kelak mekar delapan abad peradaban Andalusia di Cordoba, Sevilla, Toledo, dan Granada—menjadi jembatan masuknya sains, matematika, arsitektur, kedokteran, dan filsafat Islam ke Eropa.'
+        'Dari titik sejarah yang dicatat Ibnu Katsir dalam bagian kesembilan inilah kelak mekar delapan abad peradaban Andalusia di Cordoba, Sevilla, Toledo, dan Granada—menjadi jembatan masuknya sains, matematika, arsitektur, kedokteran, dan filsafat Islam ke Eropa.'
       ],
       ar: [
         'في رجب سنة 92 هـ عبر القائد طارق بن زياد المضيق الذي حمل اسمه (جبل طارق)، ثم تلاه موسى بن نصير ففتحت الأندلس وعمّها العدل والتسامح الديني وحرية التجارة والعمران، لتزهر فيها ثمانية قرون من الحضارة المضيئة في قرطبة وإشبيلية وغرناطة التي نقلت العلوم إلى أوروبا.'
@@ -285,14 +285,14 @@
         en: 'Chapter 3: Mutual Reverence & Scholarly Etiquette Among the Four Imams'
       },
       id: [
-        'Halaman-halaman biografi Jilid 10 dipenuhi kisah mengharukan tentang kemuliaan akhlak di antara para imam besar. Imam Asy-Syafi’i yang berguru kepada Imam Malik di Madinah berkata dengan penuh takzim: "Jika disebut para ulama, maka Malik adalah bintangnya." Di Baghdad, ketika Imam Asy-Syafi’i shalat Subuh di dekat makam Imam Abu Hanifah, beliau tidak membaca doa qunut semata-mata karena menghormati madzhab Abu Hanifah.',
+        'Halaman-halaman biografi Bagian 10 dipenuhi kisah mengharukan tentang kemuliaan akhlak di antara para imam besar. Imam Asy-Syafi’i yang berguru kepada Imam Malik di Madinah berkata dengan penuh takzim: "Jika disebut para ulama, maka Malik adalah bintangnya." Di Baghdad, ketika Imam Asy-Syafi’i shalat Subuh di dekat makam Imam Abu Hanifah, beliau tidak membaca doa qunut semata-mata karena menghormati madzhab Abu Hanifah.',
         'Sementara itu, Imam Ahmad bin Hanbal selama empat puluh tahun senantiasa mendoakan gurunya Imam Asy-Syafi’i dalam setiap shalatnya seraya berkata: "Syafi’i ibarat matahari bagi dunia dan kesehatan bagi tubuh." Teladan ini mengajarkan umat bahwa kedalaman ilmu selalu melahirkan kerendahan hati dan persaudaraan.'
       ],
       ar: [
-        'تحفل تراجم المجلد العاشر بمواقف بديعة في أدب الأئمة؛ فقد قال الشافعي عن شيخه مالك: إذا ذُكر العلماء فمالك النجم. وقال الإمام أحمد بن حنبل عن شيخه الشافعي: كان الشافعي كالشمس للدنيا وكالعافية للناس، وظل يدعو له في صلاته أربعين عاماً، في نموذج مشرق لأدب الخلاف العلمي.'
+        'تحفل تراجم القسم العاشر بمواقف بديعة في أدب الأئمة؛ فقد قال الشافعي عن شيخه مالك: إذا ذُكر العلماء فمالك النجم. وقال الإمام أحمد بن حنبل عن شيخه الشافعي: كان الشافعي كالشمس للدنيا وكالعافية للناس، وظل يدعو له في صلاته أربعين عاماً، في نموذج مشرق لأدب الخلاف العلمي.'
       ],
       en: [
-        'The biographies of Volume 10 abound with moving portraits of scholarly humility: Imam al-Shafi’i praised his teacher Malik as "the guiding star whenever scholars are mentioned," while Imam Ahmad ibn Hanbal prayed for al-Shafi’i daily for forty years, calling him "like the sun to the world and health to the body"—an enduring model of respectful intellectual diversity.'
+        'The biographies of Part  abound with moving portraits of scholarly humility: Imam al-Shafi’i praised his teacher Malik as "the guiding star whenever scholars are mentioned," while Imam Ahmad ibn Hanbal prayed for al-Shafi’i daily for forty years, calling him "like the sun to the world and health to the body"—an enduring model of respectful intellectual diversity.'
       ]
     }
   ]);
@@ -305,14 +305,14 @@
         en: 'Chapter 3: Ibn Kathir’s Historical Method & Lessons for Modern Readers'
       },
       id: [
-        'Menelusuri sebelas jilid Al-Bidayah wa an-Nihayah dari awal penciptaan hingga abad keempat Hijriah memperlihatkan kejeniusan Imam Ibnu Katsir sebagai seorang ahli tafsir, ahli hadits, sekaligus sejarawan. Ia tidak pernah memisahkan peristiwa politik dari kehidupan ruhani dan keilmuan: di akhir setiap tahun Hijriah, ia selalu mencatat nama-nama para ulama, hakim, dan orang shalih yang wafat agar generasi sesudahnya tidak pernah melupakan jasa para penjaga ilmu.',
+        'Menelusuri sebelas bagian Al-Bidayah wa an-Nihayah dari awal penciptaan hingga abad keempat Hijriah memperlihatkan kejeniusan Imam Ibnu Katsir sebagai seorang ahli tafsir, ahli hadits, sekaligus sejarawan. Ia tidak pernah memisahkan peristiwa politik dari kehidupan ruhani dan keilmuan: di akhir setiap tahun Hijriah, ia selalu mencatat nama-nama para ulama, hakim, dan orang shalih yang wafat agar generasi sesudahnya tidak pernah melupakan jasa para penjaga ilmu.',
         'Bagi pembaca abad modern, karya monumental ini menjadi kompas yang jernih: bangsa-bangsa bangkit ketika mereka memuliakan tauhid, keadilan hukum, amanah kepemimpinan, dan semangat ilmu pengetahuan—dan meredup saat kezaliman, perpecahan, serta kemewahan melalaikan mereka dari tujuan hidup yang hakiki.'
       ],
       ar: [
         'إن استعراض مجلدات البداية والنهاية يكشف عبقرية ابن كثير المفسّر والمحدث والمؤرخ؛ إذ قرن في نهاية كل سنة هجرية بين الوقائع السياسية وتراجم العلماء والقضاة والزهاد، ليؤكد أن نهضة الأمة تقوم على التوحيد والعدل والعلم، وأن تراجعها يبدأ حين يتفشى الظلم والتفرق.'
       ],
       en: [
-        'Surveying the eleven volumes of Al-Bidayah wa an-Nihayah reveals Ibn Kathir’s genius as exegete, hadith master, and historian: closing every Hijri year by recording both state events and scholarly obituaries, reminding every generation that civilizations rise on faith, justice, and learning—and decline through tyranny and division.'
+        'Surveying the  parts of Al-Bidayah wa an-Nihayah reveals Ibn Kathir’s genius as exegete, hadith master, and historian: closing every Hijri year by recording both state events and scholarly obituaries, reminding every generation that civilizations rise on faith, justice, and learning—and decline through tyranny and division.'
       ]
     }
   ]);

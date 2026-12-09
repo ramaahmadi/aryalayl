@@ -1,7 +1,7 @@
 /* ==========================================================================
-   ARYALAYL — Google Play Books–Style Digital E-Book Reader (True Pagination)
+   ARYALAYL — Digital E-Book Reader (True Pagination)
    - ZERO SCROLLBAR di dalam halaman buku (overflow: hidden)
-   - Seluruh jilid sebuah kitab mengalir utuh menjadi satu buku lengkap (200–500+ hal.)
+   - Seluruh bagian sebuah kitab mengalir utuh menjadi satu buku lengkap (200–500+ hal.)
    - Paginator Batch O(N) instan (< 25ms bahkan untuk 500+ halaman)
    - Ilustrasi manuskrip klasik berbingkai terintegrasi di dalam halaman buku
    - Default 1 bahasa bersih (Bahasa Indonesia) + Dropdown Bahasa (ID/AR/EN/3B)
@@ -14,6 +14,7 @@
 
   const fetchedBooks = new Map();
   const manifestAvailableFiles = new Set();
+  let manifestLoaded = false;
 
   const state = {
     kitabId: null,
@@ -94,6 +95,7 @@
       const resp = await fetch('kitab-pdf/manifest.json', { cache: 'no-store' });
       if (!resp.ok) return;
       const data = await resp.json();
+      manifestLoaded = true;
       if (data && Array.isArray(data.files)) {
         data.files.forEach((f) => {
           if (f && f.fileName) manifestAvailableFiles.add(f.fileName);
@@ -188,6 +190,7 @@
   async function tryLoadFullTextFromRepo(vol) {
     const cleanName = vol.cleanFileName || vol.fileName;
     if (fetchedBooks.has(cleanName)) return fetchedBooks.get(cleanName);
+    if (manifestLoaded && !isFileLoaded(cleanName, vol.sourceFileName)) return null;
 
     const candidates = [cleanName, vol.sourceFileName].filter(Boolean);
     for (const name of candidates) {
@@ -250,10 +253,10 @@
       if (isMultiVol) {
         const badgeTxt =
           state.langMode === 'ar'
-            ? `الجزء ${volIdx + 1} من ${kitab.volumes.length}`
+            ? `القسم ${volIdx + 1} من ${kitab.volumes.length}`
             : state.langMode === 'en'
-            ? `Volume ${volIdx + 1} of ${kitab.volumes.length}`
-            : `Bagian ${volIdx + 1} dari ${kitab.volumes.length} Jilid`;
+            ? `Part ${volIdx + 1} of ${kitab.volumes.length}`
+            : `Bagian ${volIdx + 1} dari ${kitab.volumes.length}`;
 
         blocks.push({
           kind: 'volume-divider',
@@ -658,10 +661,10 @@
       const volSpan =
         kitab.volumes.length > 1
           ? state.langMode === 'ar'
-            ? `كامل الأجزاء (${kitab.volumes.length} أجزاء)`
+            ? `المجموعة الكاملة (${kitab.volumes.length} أقسام)`
             : state.langMode === 'en'
-            ? `Complete Collection (${kitab.volumes.length} Volumes)`
-            : `Koleksi Utuh Lengkap (${kitab.volumes.length} Jilid)`
+            ? `Complete Collection (${kitab.volumes.length} Parts)`
+            : `Koleksi Utuh Lengkap (${kitab.volumes.length} Bagian)`
           : pageObj.volLabel;
 
       const coverLang = state.langMode === 'all' ? 'id' : state.langMode;

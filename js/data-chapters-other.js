@@ -1,15 +1,15 @@
 /* ==========================================================================
    ARYALAYL — Konten Bab Mendalam & Panjang (3 Bahasa Murni: ID · AR · EN)
    Kitab:
-   - Bada'i az-Zuhur fi Waqa'i ad-Duhur (7 Berkas Lengkap: Muqaddimah – Jilid 5)
-   - Fikih Empat Madzhab Al-Juzairi (6 Jilid Lengkap)
+   - Bada'i az-Zuhur fi Waqa'i ad-Duhur (7 Bagian Lengkap: Muqaddimah – Bagian 5)
+   - Fikih Empat Madzhab Al-Juzairi (6 Bagian Lengkap)
    - Sirah Nabawiyah Lengkap (7 Bab Lengkap)
    ========================================================================== */
 
 window.ARYALAYL_CHAPTERS = window.ARYALAYL_CHAPTERS || {};
 
 Object.assign(window.ARYALAYL_CHAPTERS, {
-  /* ==================== BADA'I AZ-ZUHUR (7 VOLUMES) ==================== */
+  /* ==================== BADA'I AZ-ZUHUR (7 PARTS) ==================== */
   'bz-00': {
     volLabel: { id: 'Muqaddimah', ar: 'المقدمة والتحقيق', en: 'Introduction' },
     period: { id: 'Edisi Tahqiq Muhammad Musthafa', ar: 'مقدمة التحقيق والتعريف بابن إياس', en: 'Critical Edition by Muhammad Mustafa' },
@@ -38,7 +38,7 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
   },
 
   'bz-01a': {
-    volLabel: { id: 'Jilid 1 (Bag. 1)', ar: 'الجزء الأول — القسم الأول', en: 'Volume 1 (Part 1)' },
+    volLabel: { id: 'Bagian 1 (Awal)', ar: 'القسم الأول — البداية', en: 'Part 1 (Beginning)' },
     period: { id: 'Mesir Kuno hingga Dinasti Ayyubiyah (s.d. 648 H)', ar: 'من تاريخ مصر القديم إلى نهاية الدولة الأيوبية', en: 'Ancient Egypt through the Ayyubid Dynasty (to 648 AH)' },
     subtitle: { id: 'Pembebasan Mesir, Fustat, Al-Azhar & Shalahuddin Al-Ayyubi', ar: 'فتح مصر والفسطاط وتأسيس الأزهر وصلاح الدين الأيوبي', en: 'Opening of Egypt, Fustat, Al-Azhar & Saladin' },
     chapters: [
@@ -65,7 +65,7 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
   },
 
   'bz-01b': {
-    volLabel: { id: 'Jilid 1 (Bag. 2)', ar: 'الجزء الأول — القسم الثاني', en: 'Volume 1 (Part 2)' },
+    volLabel: { id: 'Bagian 1 (Lanjutan)', ar: 'القسم الأول — المتابعة', en: 'Part 1 (Continuation)' },
     period: { id: '648 H – 764 H (Kesultanan Mamluk Bahri)', ar: 'دولة المماليك البحرية ومعركة عين جالوت', en: '648 AH – 764 AH (Bahri Mamluk Sultanate)' },
     subtitle: { id: 'Kemenangan Ain Jalut, Sultan Baibars & Puncak Arsitektur Kairo', ar: 'انتصار عين جالوت والظاهر بيبرس والمنصور قلاوون', en: 'Victory of Ain Jalut, Sultan Baybars & Architectural Zenith' },
     chapters: [
@@ -92,7 +92,7 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
   },
 
   'bz-02': {
-    volLabel: { id: 'Jilid 2', ar: 'الجزء الثاني', en: 'Volume 2' },
+    volLabel: { id: 'Bagian 2', ar: 'القسم الثاني', en: 'Part 2' },
     period: { id: '784 H – 872 H (Kesultanan Mamluk Burji)', ar: 'دولة المماليك الجراكسة (برقوق وبرسباي وجقمق)', en: '784 AH – 872 AH (Burji Mamluk Sultanate)' },
     subtitle: { id: 'Sultan Barquq, Barsbay, Jaqmaq & Majelis Ulama Abad ke-9 H', ar: 'السلطان برقوق وبرسباي والنهضة العلمية في القرن التاسع', en: 'Sultans Barquq & Barsbay and 9th-Century Scholarship' },
     chapters: [
@@ -103,20 +103,20 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
           en: 'Chapter 1: Burji Mamluks, Cyprus Campaign & the Circle of Ibn Hajar'
         },
         ar: [
-          'يسجل الجزء الثاني انتقال الحكم إلى المماليك الجراكسة بقيادة الظاهر برقوق، ومواجهة تهديد تيمورلنك في الشام، ثم عهد السلطان الأشرف برسباي الذي فتح جزيرة قبرص بحراً لتأمين السواحل الإسلامية، مع توثيق دقيق لحركة الأسواق والمدارس ووفاة الحافظ ابن حجر العسقلاني صاحب فتح الباري.'
+          'يسجل القسم الثاني انتقال الحكم إلى المماليك الجراكسة بقيادة الظاهر برقوق، ومواجهة تهديد تيمورلنك في الشام، ثم عهد السلطان الأشرف برسباي الذي فتح جزيرة قبرص بحراً لتأمين السواحل الإسلامية، مع توثيق دقيق لحركة الأسواق والمدارس ووفاة الحافظ ابن حجر العسقلاني صاحب فتح الباري.'
         ],
         id: [
-          'Jilid kedua merekam peralihan pemerintahan ke era Mamluk Burji di bawah Sultan Azh-Zhahir Barquq, tantangan besar invasi Timur Lenk ke Damaskus, serta keberhasilan armada laut Sultan Al-Asyraf Barsbay menaklukkan Siprus untuk mengamankan jalur niaga Mediterania. Di balik gejolak politik, Ibnu Iyas menggambarkan semarak madrasah Kairo tempat lahirnya mahakarya Fathul Bari oleh Al-Hafizh Ibnu Hajar Al-Asqalani dan Al-Muqaddimah oleh Ibnu Khaldun.'
+          'Bagian kedua merekam peralihan pemerintahan ke era Mamluk Burji di bawah Sultan Azh-Zhahir Barquq, tantangan besar invasi Timur Lenk ke Damaskus, serta keberhasilan armada laut Sultan Al-Asyraf Barsbay menaklukkan Siprus untuk mengamankan jalur niaga Mediterania. Di balik gejolak politik, Ibnu Iyas menggambarkan semarak madrasah Kairo tempat lahirnya mahakarya Fathul Bari oleh Al-Hafizh Ibnu Hajar Al-Asqalani dan Al-Muqaddimah oleh Ibnu Khaldun.'
         ],
         en: [
-          'Volume 2 chronicles the rise of the Burji Mamluks under Sultan Barquq, Timur’s threat in Syria, and Sultan Barsbay’s naval campaign securing Mediterranean trade lanes via Cyprus—while vividly capturing Cairo’s intellectual golden age led by Ibn Hajar al-Asqalani and Ibn Khaldun.'
+          'Part 2 chronicles the rise of the Burji Mamluks under Sultan Barquq, Timur’s threat in Syria, and Sultan Barsbay’s naval campaign securing Mediterranean trade lanes via Cyprus—while vividly capturing Cairo’s intellectual golden age led by Ibn Hajar al-Asqalani and Ibn Khaldun.'
         ]
       }
     ]
   },
 
   'bz-03': {
-    volLabel: { id: 'Jilid 3', ar: 'الجزء الثالث', en: 'Volume 3' },
+    volLabel: { id: 'Bagian 3', ar: 'القسم الثالث', en: 'Part 3' },
     period: { id: '872 H – 906 H (Era Sultan Qaitbay)', ar: 'عهد السلطان الأشرف قايتباي وعمارة الحرمين', en: '872 AH – 906 AH (Reign of Sultan Qaitbay)' },
     subtitle: { id: '29 Tahun Sultan Qaitbay, Pemugaran Haramain & Imam As-Suyuthi', ar: 'عمارة الحرمين والإسكندرية والعصر العلمي للسيوطي', en: 'Sultan Qaitbay’s 29-Year Reign, Haramain Restoration & al-Suyuti' },
     chapters: [
@@ -127,20 +127,20 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
           en: 'Chapter 1: Sultan Qaitbay’s Architectural Endowments & Eyewitness Chronicles'
         },
         ar: [
-          'بدءاً من هذا الجزء يصبح ابن إياس شاهداً حاضراً للأحداث؛ فيصف بتفصيل بديع تسعاً وعشرين سنة من حكم السلطان الأشرف قايتباي الذي جدّد المسجد النبوي والمسجد الحرام، وبنى قلعة الإسكندرية الشهيرة ومدرسته التحفة بالقاهرة، كما يسجل حضور الإمام جلال الدين السيوطي ومؤلفاته الغزيرة.'
+          'بدءاً من هذا القسم يصبح ابن إياس شاهداً حاضراً للأحداث؛ فيصف بتفصيل بديع تسعاً وعشرين سنة من حكم السلطان الأشرف قايتباي الذي جدّد المسجد النبوي والمسجد الحرام، وبنى قلعة الإسكندرية الشهيرة ومدرسته التحفة بالقاهرة، كما يسجل حضور الإمام جلال الدين السيوطي ومؤلفاته الغزيرة.'
         ],
         id: [
-          'Mulai jilid ketiga, narasi Ibnu Iyas berubah menjadi catatan saksi mata langsung. Ia melukiskan 29 tahun kepemimpinan Sultan Al-Asyraf Qaitbay yang masyhur oleh kedermawanan wakafnya: memugar Masjid Nabawi pasca kebakaran 886 H, memperindah Masjidil Haram, mendirikan Benteng Qaitbay di Iskandariyah, serta membangun madrasah berarsitektur paling halus di Kairo—sezaman dengan masa puncak produktivitas gurunya, Imam Jalaluddin As-Suyuthi.'
+          'Mulai bagian ketiga, narasi Ibnu Iyas berubah menjadi catatan saksi mata langsung. Ia melukiskan 29 tahun kepemimpinan Sultan Al-Asyraf Qaitbay yang masyhur oleh kedermawanan wakafnya: memugar Masjid Nabawi pasca kebakaran 886 H, memperindah Masjidil Haram, mendirikan Benteng Qaitbay di Iskandariyah, serta membangun madrasah berarsitektur paling halus di Kairo—sezaman dengan masa puncak produktivitas gurunya, Imam Jalaluddin As-Suyuthi.'
         ],
         en: [
-          'From Volume 3 onward, Ibn Iyas writes as a direct eyewitness, vividly recording Sultan Qaitbay’s 29-year reign: restoring the Prophetic Mosque after the fire of 886 AH, renovating the Sacred Mosque in Mecca, building the Citadel of Alexandria, and flourishing alongside Imam Jalal al-Din al-Suyuti.'
+          'From Part 3 onward, Ibn Iyas writes as a direct eyewitness, vividly recording Sultan Qaitbay’s 29-year reign: restoring the Prophetic Mosque after the fire of 886 AH, renovating the Sacred Mosque in Mecca, building the Citadel of Alexandria, and flourishing alongside Imam Jalal al-Din al-Suyuti.'
         ]
       }
     ]
   },
 
   'bz-04': {
-    volLabel: { id: 'Jilid 4', ar: 'الجزء الرابع', en: 'Volume 4' },
+    volLabel: { id: 'Bagian 4', ar: 'القسم الرابع', en: 'Part 4' },
     period: { id: '906 H – 921 H (Era Sultan Al-Ghuri)', ar: 'عهد السلطان قانصوه الغوري والتحولات الدولية', en: '906 AH – 921 AH (Reign of Sultan al-Ghuri)' },
     subtitle: { id: 'Sultan Al-Ghuri, Ancaman Portugis di Laut Merah & Rivalitas Utsmani', ar: 'السلطان الغوري ومواجهة البرتغاليين وتوتر العلاقات مع العثمانيين', en: 'Sultan al-Ghuri, Red Sea Defense & Ottoman Tensions' },
     chapters: [
@@ -151,20 +151,20 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
           en: 'Chapter 1: Al-Ghuriya Complex, Red Sea Fleets & Road to Marj Dabiq'
         },
         ar: [
-          'يرصد الجزء الرابع عهد السلطان قانصوه الغوري الذي شيّد مجمع الغورية البديع بالقاهرة، وأرسل الأساطيل للدفاع عن جدة والبحر الأحمر والمحيط الهندي ضد السفن البرتغالية، ثم يصف تصاعد التوتر الدبلوماسي مع السلطان سليم الأول العثماني حتى خروج الجيش المملوكي نحو حلب.'
+          'يرصد القسم الرابع عهد السلطان قانصوه الغوري الذي شيّد مجمع الغورية البديع بالقاهرة، وأرسل الأساطيل للدفاع عن جدة والبحر الأحمر والمحيط الهندي ضد السفن البرتغالية، ثم يصف تصاعد التوتر الدبلوماسي مع السلطان سليم الأول العثماني حتى خروج الجيش المملوكي نحو حلب.'
         ],
         id: [
-          'Jilid keempat merekam masa pemerintahan Sultan Qansuh Al-Ghuri di persimpangan sejarah global awal abad ke-16. Di satu sisi ia membangun kompleks megah Al-Ghuriya dan mengerahkan armada laut untuk melindungi pelabuhan Jeddah dan Samudra Hindia dari ekspansi Portugis; di sisi lain ketegangan diplomatik dengan Sultan Selim I Utsmani memuncak hingga pengerahan besar-besaran pasukan Mamluk menuju Aleppo.'
+          'Bagian keempat merekam masa pemerintahan Sultan Qansuh Al-Ghuri di persimpangan sejarah global awal abad ke-16. Di satu sisi ia membangun kompleks megah Al-Ghuriya dan mengerahkan armada laut untuk melindungi pelabuhan Jeddah dan Samudra Hindia dari ekspansi Portugis; di sisi lain ketegangan diplomatik dengan Sultan Selim I Utsmani memuncak hingga pengerahan besar-besaran pasukan Mamluk menuju Aleppo.'
         ],
         en: [
-          'Volume 4 captures Sultan Qansuh al-Ghuri’s reign at the crossroads of early 16th-century global history: building Cairo’s magnificent al-Ghuriya complex and dispatching fleets to defend Jeddah and the Indian Ocean against Portuguese ships, even as diplomatic tensions with Ottoman Sultan Selim I escalated toward Aleppo.'
+          'Part 4 captures Sultan Qansuh al-Ghuri’s reign at the crossroads of early 16th-century global history: building Cairo’s magnificent al-Ghuriya complex and dispatching fleets to defend Jeddah and the Indian Ocean against Portuguese ships, even as diplomatic tensions with Ottoman Sultan Selim I escalated toward Aleppo.'
         ]
       }
     ]
   },
 
   'bz-05': {
-    volLabel: { id: 'Jilid 5', ar: 'الجزء الخامس', en: 'Volume 5' },
+    volLabel: { id: 'Bagian 5', ar: 'القسم الخامس', en: 'Part 5' },
     period: { id: '922 H – 928 H (1516–1522 M)', ar: 'مرج دابق والريدانية ودخول العثمانيين مصر', en: '922 AH – 928 AH (1516–1522 CE)' },
     subtitle: { id: 'Marj Dabiq, Keberanian Thuman Bay & Awal Era Utsmaniyah di Mesir', ar: 'شهادة يومية على نهاية دولة المماليك وبداية العهد العثماني', en: 'Marj Dabiq, Tuman Bay & Dawn of Ottoman Egypt' },
     chapters: [
@@ -175,21 +175,21 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
           en: 'Chapter 1: Eyewitness Account of Marj Dabiq, Raydaniyyah & Sultan Selim I'
         },
         ar: [
-          'يُعد الجزء الخامس ذروة بدائع الزهور وأشهر مجلداته في العالم؛ إذ ينقل ابن إياس ساعةً بساعة أخبار هزيمة مرج دابق ووفاة الغوري، وبطولة السلطان الأخير طومان باي في الدفاع عن القاهرة، ثم دخول السلطان سليم الأول سنة 923 هـ وانتقال لقب خادم الحرمين الشريفين إلى الخلافة العثمانية.'
+          'يُعد القسم الخامس ذروة بدائع الزهور وأشهر أقسامه في العالم؛ إذ ينقل ابن إياس ساعةً بساعة أخبار هزيمة مرج دابق ووفاة الغوري، وبطولة السلطان الأخير طومان باي في الدفاع عن القاهرة، ثم دخول السلطان سليم الأول سنة 923 هـ وانتقال لقب خادم الحرمين الشريفين إلى الخلافة العثمانية.'
         ],
         id: [
-          'Jilid kelima merupakan puncak karya Ibnu Iyas dan salah satu dokumen saksi mata paling masyhur dalam historiografi dunia. Hari demi hari ia mencatat guncangan berita gugurnya Sultan Al-Ghuri di Marj Dabiq (922 H), keberanian Sultan terakhir Thuman Bay II mempertahankan Kairo dalam Pertempuran Ridaniyah, masuknya Sultan Selim I pada Muharram 923 H (1517 M), serta penataan ulang pemerintahan Mesir hingga beralihnya penjagaan Haramain kepada Kekhalifahan Utsmaniyah.'
+          'Bagian kelima merupakan puncak karya Ibnu Iyas dan salah satu dokumen saksi mata paling masyhur dalam historiografi dunia. Hari demi hari ia mencatat guncangan berita gugurnya Sultan Al-Ghuri di Marj Dabiq (922 H), keberanian Sultan terakhir Thuman Bay II mempertahankan Kairo dalam Pertempuran Ridaniyah, masuknya Sultan Selim I pada Muharram 923 H (1517 M), serta penataan ulang pemerintahan Mesir hingga beralihnya penjagaan Haramain kepada Kekhalifahan Utsmaniyah.'
         ],
         en: [
-          'Volume 5 is the crowning masterpiece of Bada’i al-Zuhur and one of world historiography’s most gripping eyewitness diaries. Day by day, Ibn Iyas records the shock of Marj Dabiq (922 AH), the valiant last stand of Sultan Tuman Bay II at Raydaniyyah, Sultan Selim I’s entry into Cairo in 923 AH (1517 CE), and the transfer of custodianship of the Two Holy Sanctuaries to the Ottoman Caliphate.'
+          'Part 5 is the crowning masterpiece of Bada’i al-Zuhur and one of world historiography’s most gripping eyewitness diaries. Day by day, Ibn Iyas records the shock of Marj Dabiq (922 AH), the valiant last stand of Sultan Tuman Bay II at Raydaniyyah, Sultan Selim I’s entry into Cairo in 923 AH (1517 CE), and the transfer of custodianship of the Two Holy Sanctuaries to the Ottoman Caliphate.'
         ]
       }
     ]
   },
 
-  /* ==================== FIKIH EMPAT MADZHAB (6 VOLUMES) ==================== */
+  /* ==================== FIKIH EMPAT MADZHAB (6 PARTS) ==================== */
   'fm-1': {
-    volLabel: { id: 'Jilid 1', ar: 'المجلد الأول', en: 'Volume 1' },
+    volLabel: { id: 'Bagian 1', ar: 'القسم الأول', en: 'Part 1' },
     period: { id: 'Kitab Thaharah & Kitab Shalat', ar: 'كتاب الطهارة وكتاب الصلاة على المذاهب الأربعة', en: 'Book of Purification & Book of Prayer' },
     subtitle: { id: 'Hukum Bersuci (Wudhu, Mandi, Tayammum) & Shalat Menurut 4 Madzhab', ar: 'أحكام المياه والوضوء والغسل والتيمم والصلاة مقارنةً', en: 'Comparative Rules of Ritual Purity & Prayer' },
     chapters: [
@@ -229,7 +229,7 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
   },
 
   'fm-2': {
-    volLabel: { id: 'Jilid 2', ar: 'المجلد الثاني', en: 'Volume 2' },
+    volLabel: { id: 'Bagian 2', ar: 'القسم الثاني', en: 'Part 2' },
     period: { id: 'Kitab Zakat, Puasa, I’tikaf, Haji & Umrah', ar: 'كتب الزكاة والصيام والاعتكاف والحج والعمرة', en: 'Books of Zakat, Fasting, I’tikaf, Hajj & Umrah' },
     subtitle: { id: 'Perbandingan Ibadah Harta, Puasa Ramadhan & Manasik Haji', ar: 'أحكام الزكاة والصوم ومناسك الحج في المذاهب الأربعة', en: 'Comparative Zakat, Ramadan Fasting & Hajj Rituals' },
     chapters: [
@@ -240,13 +240,13 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
           en: 'Chapter 1: Zakat on Wealth, Trade Goods, Agriculture & Zakat al-Fitr'
         },
         ar: [
-          'يفصل المجلد الثاني شروط وجوب الزكاة من الحول والنصاب في الذهب والفضة والأوراق المالية وعروض التجارة والأنعام والزروع، ويبين مصارف الزكاة الثمانية وأحكام إخراج القيمة عند الحنفية مقابل إخراج العين عند الجمهور.'
+          'يفصل القسم الثاني شروط وجوب الزكاة من الحول والنصاب في الذهب والفضة والأوراق المالية وعروض التجارة والأنعام والزروع، ويبين مصارف الزكاة الثمانية وأحكام إخراج القيمة عند الحنفية مقابل إخراج العين عند الجمهور.'
         ],
         id: [
-          'Jilid kedua mengurai ketentuan nishab dan haul pada zakat emas, perak, uang, barang niaga, hasil pertanian, ternak, serta zakat fitrah. Dijelaskan secara objektif delapan golongan penerima zakat (mustahik), perbedaan hukum membayar zakat fitrah dengan uang (dibolehkan Hanafiyah) versus bahan makanan pokok (pendapat mayoritas), serta etika penyalurannya.'
+          'Bagian kedua mengurai ketentuan nishab dan haul pada zakat emas, perak, uang, barang niaga, hasil pertanian, ternak, serta zakat fitrah. Dijelaskan secara objektif delapan golongan penerima zakat (mustahik), perbedaan hukum membayar zakat fitrah dengan uang (dibolehkan Hanafiyah) versus bahan makanan pokok (pendapat mayoritas), serta etika penyalurannya.'
         ],
         en: [
-          'Volume 2 details nisab thresholds and annual haul rules for gold, silver, currency, commercial inventory, crops, livestock, and Zakat al-Fitr, comparing Hanafi permissibility of monetary value with the majority view of staple foodstuffs across the eight Qur’anic recipient categories.'
+          'Part 2 details nisab thresholds and annual haul rules for gold, silver, currency, commercial inventory, crops, livestock, and Zakat al-Fitr, comparing Hanafi permissibility of monetary value with the majority view of staple foodstuffs across the eight Qur’anic recipient categories.'
         ]
       },
       {
@@ -269,7 +269,7 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
   },
 
   'fm-3': {
-    volLabel: { id: 'Jilid 3', ar: 'المجلد الثالث', en: 'Volume 3' },
+    volLabel: { id: 'Bagian 3', ar: 'القسم الثالث', en: 'Part 3' },
     period: { id: 'Kitab Muamalah & Ekonomi Islam', ar: 'كتاب المعاملات المالية والبيوع والشركات', en: 'Book of Commercial Transactions & Islamic Finance' },
     subtitle: { id: 'Jual Beli, Khiyar, Riba, Gadai, Sewa & Kemitraan Usaha (Syirkah)', ar: 'البيع والخيار والربا والرهن والإجارة والشركة والمضاربة', en: 'Sales, Options, Riba, Pledges, Leasing & Partnerships' },
     chapters: [
@@ -280,20 +280,20 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
           en: 'Chapter 1: Sales Contracts, Khiyar Options, Prohibition of Riba & Trade Finance'
         },
         ar: [
-          'يتناول المجلد الثالث فقه السوق والاقتصاد الإسلامي: أركان البيع وشروط المعقود عليه، وأنواع الخيار (خيار المجلس والشرط والعيب)، وتفصيل ربا الفضل وربا النسيئة، وأحكام بيع السلم والاستصناع والرهن والإجارة والوكالة والوديعة والشركة والمضاربة.'
+          'يتناول القسم الثالث فقه السوق والاقتصاد الإسلامي: أركان البيع وشروط المعقود عليه، وأنواع الخيار (خيار المجلس والشرط والعيب)، وتفصيل ربا الفضل وربا النسيئة، وأحكام بيع السلم والاستصناع والرهن والإجارة والوكالة والوديعة والشركة والمضاربة.'
         ],
         id: [
-          'Jilid ketiga merupakan fondasi fikih ekonomi dan bisnis Islam: merinci rukun jual beli, syarat objek transaksi bebas gharar (ketidakpastian), hak pembatalan (Khiyar Majelis, Khiyar Syarat, Khiyar Aib), serta rincian Riba Fadhl dan Riba Nasi’ah. Dibahas pula akad-akad pembiayaan dan kemitraan utama seperti Salam, Istishna’, Murabahah, Gadai (Rahn), Sewa-Menyewa (Ijarah), Perwakilan (Wakalah), Syirkah, dan Mudharabah menurut empat madzhab.'
+          'Bagian ketiga merupakan fondasi fikih ekonomi dan bisnis Islam: merinci rukun jual beli, syarat objek transaksi bebas gharar (ketidakpastian), hak pembatalan (Khiyar Majelis, Khiyar Syarat, Khiyar Aib), serta rincian Riba Fadhl dan Riba Nasi’ah. Dibahas pula akad-akad pembiayaan dan kemitraan utama seperti Salam, Istishna’, Murabahah, Gadai (Rahn), Sewa-Menyewa (Ijarah), Perwakilan (Wakalah), Syirkah, dan Mudharabah menurut empat madzhab.'
         ],
         en: [
-          'Volume 3 establishes the foundations of Islamic commercial law: valid sale elements, elimination of gharar, buyer/seller options (khiyar), detailed rulings on riba al-fadl and riba al-nasi’ah, alongside forward sales (salam), manufacturing contracts (istisna’), collateral (rahn), leasing (ijarah), agency, and profit-sharing partnerships (mudarabah and shirkah).'
+          'Part 3 establishes the foundations of Islamic commercial law: valid sale elements, elimination of gharar, buyer/seller options (khiyar), detailed rulings on riba al-fadl and riba al-nasi’ah, alongside forward sales (salam), manufacturing contracts (istisna’), collateral (rahn), leasing (ijarah), agency, and profit-sharing partnerships (mudarabah and shirkah).'
         ]
       }
     ]
   },
 
   'fm-4': {
-    volLabel: { id: 'Jilid 4', ar: 'المجلد الرابع', en: 'Volume 4' },
+    volLabel: { id: 'Bagian 4', ar: 'القسم الرابع', en: 'Part 4' },
     period: { id: 'Kitab Munakahat (Hukum Keluarga Islam)', ar: 'كتاب النكاح والطلاق والنفقة والحضانة', en: 'Book of Family Law (Marriage, Divorce & Custody)' },
     subtitle: { id: 'Pernikahan, Wali, Mahar, Nafkah, Talak, Khulu’ & Hak Asuh Anak', ar: 'أحكام الخطبة والولي والمهر والطلاق والعدة والرضاع', en: 'Marriage, Guardianship, Mahr, Divorce & Child Custody' },
     chapters: [
@@ -304,20 +304,20 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
           en: 'Chapter 1: Marriage Pillars, Guardianship, Dowry, Divorce & Custody'
         },
         ar: [
-          'يبسط المجلد الرابع أحكام الأسرة المسلمة بعناية فائقة: الخطبة والمحرمات من النساء، وخلاف المذاهب في اشتراط الولي بين الحنفية والجمهور، وأحكام الصداق والوليمة والنفقة، ثم معالجة الشقاق والطلاق الرجعي والبائن والخلع والعدة والرجعة وحضانة الأطفال.'
+          'يبسط القسم الرابع أحكام الأسرة المسلمة بعناية فائقة: الخطبة والمحرمات من النساء، وخلاف المذاهب في اشتراط الولي بين الحنفية والجمهور، وأحكام الصداق والوليمة والنفقة، ثم معالجة الشقاق والطلاق الرجعي والبائن والخلع والعدة والرجعة وحضانة الأطفال.'
         ],
         id: [
-          'Jilid keempat menguraikan hukum keluarga Islam secara teliti dan manusiawi: mulai dari khitbah, wanita yang haram dinikahi, perbandingan mendalam tentang kedudukan wali nikah antara Hanafiyah dan jumhur tiga madzhab, ketentuan mahar, walimah, serta hak-kewajiban suami istri. Bagian lanjutan membahas penyelesaian konflik rumah tangga, talak raj’i dan ba’in, khulu’, masa iddah, rujuk, dan hak pengasuhan anak (hadhanah).'
+          'Bagian keempat menguraikan hukum keluarga Islam secara teliti dan manusiawi: mulai dari khitbah, wanita yang haram dinikahi, perbandingan mendalam tentang kedudukan wali nikah antara Hanafiyah dan jumhur tiga madzhab, ketentuan mahar, walimah, serta hak-kewajiban suami istri. Bagian lanjutan membahas penyelesaian konflik rumah tangga, talak raj’i dan ba’in, khulu’, masa iddah, rujuk, dan hak pengasuhan anak (hadhanah).'
         ],
         en: [
-          'Volume 4 presents Islamic family jurisprudence with care and precision: engagement, prohibited degrees, the comparative debate on marital guardianship (wali) between Hanafis and the majority, dowry (mahr), marital maintenance, dispute resolution, divorce, khul’, waiting periods (iddah), and child custody.'
+          'Part 4 presents Islamic family jurisprudence with care and precision: engagement, prohibited degrees, the comparative debate on marital guardianship (wali) between Hanafis and the majority, dowry (mahr), marital maintenance, dispute resolution, divorce, khul’, waiting periods (iddah), and child custody.'
         ]
       }
     ]
   },
 
   'fm-5': {
-    volLabel: { id: 'Jilid 5', ar: 'المجلد الخامس', en: 'Volume 5' },
+    volLabel: { id: 'Bagian 5', ar: 'القسم الخامس', en: 'Part 5' },
     period: { id: 'Kitab Jinayat, Hudud & Peradilan', ar: 'كتاب الحدود والجنايات والقضاء والشهادات', en: 'Book of Criminal Law, Justice & Judiciary' },
     subtitle: { id: 'Qishash, Diyat, Kaidah Pengguguran Hudud oleh Syubhat & Etika Hakim', ar: 'القصاص والديات ودرء الحدود بالشبهات وآداب القاضي', en: 'Retribution, Compensation, Evidentiary Safeguards & Judicial Ethics' },
     chapters: [
@@ -328,20 +328,20 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
           en: 'Chapter 1: Principles of Islamic Justice, Qisas, Diyah & Courts'
         },
         ar: [
-          'يشرح هذا المجلد نظام العدالة الجنائية في المذاهب الأربعة، مؤكداً قاعدة "ادرءوا الحدود بالشبهات" وشروط الإثبات الصارمة، وأحكام القصاص والديات وفضل العفو، وحدود التعزير الموكول لاجتهاد القاضي العادل، مع بيان شروط القاضي والشهود والدعاوى.'
+          'يشرح هذا القسم نظام العدالة الجنائية في المذاهب الأربعة، مؤكداً قاعدة "ادرءوا الحدود بالشبهات" وشروط الإثبات الصارمة، وأحكام القصاص والديات وفضل العفو، وحدود التعزير الموكول لاجتهاد القاضي العادل، مع بيان شروط القاضي والشهود والدعاوى.'
         ],
         id: [
-          'Jilid kelima memaparkan sistem hukum pidana dan peradilan Islam secara objektif menurut empat madzhab, bertumpu pada kaidah agung "Gugurkanlah hukuman hudud apabila ada keraguan (syubhat)" serta ketatnya syarat pembuktian. Dibahas pula Qishash dan Diyat beserta keutamaan pemaafan, hukum Ta’zir untuk kemaslahatan publik, serta kode etik hakim (qadhi) dan syarat persaksian.'
+          'Bagian kelima memaparkan sistem hukum pidana dan peradilan Islam secara objektif menurut empat madzhab, bertumpu pada kaidah agung "Gugurkanlah hukuman hudud apabila ada keraguan (syubhat)" serta ketatnya syarat pembuktian. Dibahas pula Qishash dan Diyat beserta keutamaan pemaafan, hukum Ta’zir untuk kemaslahatan publik, serta kode etik hakim (qadhi) dan syarat persaksian.'
         ],
         en: [
-          'Volume 5 examines Islamic penal and judicial jurisprudence across the four schools, anchored in the maxim "Avert prescribed penalties wherever doubt exists" and stringent evidentiary standards, alongside qisas, blood money (diyah), forgiveness, discretionary ta’zir, and judicial ethics.'
+          'Part 5 examines Islamic penal and judicial jurisprudence across the four schools, anchored in the maxim "Avert prescribed penalties wherever doubt exists" and stringent evidentiary standards, alongside qisas, blood money (diyah), forgiveness, discretionary ta’zir, and judicial ethics.'
         ]
       }
     ]
   },
 
   'fm-6': {
-    volLabel: { id: 'Jilid 6', ar: 'المجلد السادس', en: 'Volume 6' },
+    volLabel: { id: 'Bagian 6', ar: 'القسم السادس', en: 'Part 6' },
     period: { id: 'Kitab Wakaf, Wasiat, Faraidh (Waris) & Sumpah', ar: 'كتب الوقف والوصايا والفرائض والأيمان والأضاحي', en: 'Books of Waqf, Wills, Inheritance & Oaths' },
     subtitle: { id: 'Wakaf, Hibah, Wasiat, Ilmu Faraidh (Waris), Kurban & Makanan Halal', ar: 'أحكام الوقف والهبة والوصية والمواريث والأيمان والذبائح', en: 'Endowments, Gifts, Inheritance Shares, Oaths & Dietary Law' },
     chapters: [
@@ -355,10 +355,10 @@ Object.assign(window.ARYALAYL_CHAPTERS, {
           'يختم الشيخ الجزيري موسوعته بأبواب التكافل ونقل الملكية: أحكام الوقف الخيري والأهلي، والهبة والصدقة، والوصية في حدود الثلث، ثم تفصيل علم الفرائض وأصحاب الفروض والعصبات والحجب، وأخيراً أحكام الأيمان والنذور والذبائح والأضحية والعقيقة.'
         ],
         id: [
-          'Jilid penutup ensiklopedia Al-Juzairi menguraikan instrumen filantropi dan peralihan harta: hukum wakaf sosial dan produktif, hibah, batasan wasiat maksimal sepertiga harta, serta perhitungan presisi Ilmu Faraidh (ahli waris dzawil furudh, ashabah, dan kaidah hijab/penghalang). Ditutup dengan hukum sumpah, nadzar, sembelihan halal, kurban, dan aqiqah menurut keempat madzhab.'
+          'Bagian penutup ensiklopedia Al-Juzairi menguraikan instrumen filantropi dan peralihan harta: hukum wakaf sosial dan produktif, hibah, batasan wasiat maksimal sepertiga harta, serta perhitungan presisi Ilmu Faraidh (ahli waris dzawil furudh, ashabah, dan kaidah hijab/penghalang). Ditutup dengan hukum sumpah, nadzar, sembelihan halal, kurban, dan aqiqah menurut keempat madzhab.'
         ],
         en: [
-          'The concluding volume addresses social philanthropy and estate law: charitable endowments (waqf), gifts, the one-third cap on bequests, precise inheritance calculations (fara’id), and comparative rulings on oaths, vows, lawful slaughter, sacrifice (udhiyah), and aqiqah.'
+          'The concluding part addresses social philanthropy and estate law: charitable endowments (waqf), gifts, the one-third cap on bequests, precise inheritance calculations (fara’id), and comparative rulings on oaths, vows, lawful slaughter, sacrifice (udhiyah), and aqiqah.'
         ]
       }
     ]

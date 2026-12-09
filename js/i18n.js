@@ -35,8 +35,8 @@
       'hero.leadHtml':
         'ارياليل menghimpun peta perjalanan sejarah Islam lintas benua, pembaca kitab klasik lengkap—dari <em>Al-Bidayah wa an-Nihayah</em>, <em>Bada’i az-Zuhur</em>, <em>Fikih Empat Madzhab</em>, hingga <em>Sirah Nabawiyah</em>—serta studio kutipan Islami yang selaras dengan nuansa malam <strong>@aryalayl</strong>, adaptif di Mobile, Tablet, dan Desktop.',
       'hero.ctaMap': 'Buka Halaman Peta Sejarah',
-      'hero.ctaLibrary': 'Buka Halaman Kitab (25 Jilid)',
-      'hero.m1': 'Berkas & Jilid Kitab',
+      'hero.ctaLibrary': 'Buka Halaman Kitab (25 Bagian)',
+      'hero.m1': 'Bagian Kitab Klasik',
       'hero.m2Val': '4 Rute',
       'hero.m2': 'Atlas Perjalanan Sejarah',
       'hero.m3Val': '4 Madzhab',
@@ -55,7 +55,7 @@
       'dir.c3num': 'Halaman 03 · Kronologi',
       'dir.c3title': 'Lini Masa Sejarah Islam',
       'dir.c3desc': 'Filter era Kenabian, Khulafaur Rasyidin, Umayyah–Abbasiyah, Mamluk, Utsmani & Nusantara.',
-      'dir.c4num': 'Halaman 04 · 25 Jilid E-Book',
+      'dir.c4num': 'Halaman 04 · Perpustakaan E-Book',
       'dir.c4title': 'Perpustakaan Kitab Klasik',
       'dir.c4desc': 'Baca 4 kitab monumental (421–665+ halaman per kitab) dalam bahasa Arab, Indonesia & Inggris.',
       'dir.c5num': 'Halaman 05 · Disiplin Ilmu',
@@ -96,7 +96,7 @@
       'tl.eyebrow': 'Kronologi Peradaban',
       'tl.title': 'Lini Masa Sejarah Islam',
       'tl.subtitle':
-        'Rangkaian era besar yang membentuk wajah dunia Islam—terhubung langsung ke jilid rujukan dalam Al-Bidayah wa an-Nihayah, Bada’i az-Zuhur, dan Sirah Nabawiyah.',
+        'Rangkaian era besar yang membentuk wajah dunia Islam—terhubung langsung ke bagian rujukan dalam Al-Bidayah wa an-Nihayah, Bada’i az-Zuhur, dan Sirah Nabawiyah.',
       'tl.fAll': 'Semua Era',
       'tl.fAwal': 'Kenabian & Khulafa',
       'tl.fKlasik': 'Umayyah & Abbasiyah',
@@ -108,14 +108,14 @@
       'lib.eyebrow': 'Perpustakaan Digital Terkurasi',
       'lib.title': 'Khazanah Empat Kitab Monumental',
       'lib.subtitleHtml':
-        'Seluruh 25 jilid & berkas <code>_djvu.html</code> terindeks rapi: 11 Jilid Al-Bidayah wa an-Nihayah, 7 berkas Bada’i az-Zuhur, 6 Jilid Fikih Empat Madzhab, dan Sirah Nabawiyah lengkap.',
+        'Seluruh 4 karya klasik utama tersusun rapi dalam 25 bagian bacaan: Al-Bidayah wa an-Nihayah (11 bagian), Bada’i az-Zuhur (7 bagian), Fikih Empat Madzhab (6 bagian), dan Sirah Nabawiyah lengkap.',
       'lib.bannerTitle': 'Membaca Buku Digital 3 Bahasa (Arab · Indonesia · English)',
       'lib.bannerDescHtml':
-        'Nikmati pengalaman membaca seluruh 25 jilid kitab layaknya <strong>Google Play Books</strong>—dengan bentangan 2 halaman buku, pilihan tema kertas (<em>Putih, Sepia, Malam</em>), pengatur tipografi <strong>Aa</strong>, pita penanda halaman, mode <strong>Layar Penuh</strong>, serta pilihan <strong>3 Bahasa</strong> lengkap dengan terjemahan <strong>Per Paragraf</strong>, <strong>Per Kalimat</strong>, <strong>Per Kata (Lafzhiyah)</strong>, dan unduh <strong>.EPUB</strong>.',
+        'Nikmati pengalaman membaca buku digital dengan bentangan 2 halaman buku, pilihan tema kertas (<em>Kertas, Sepia, Malam</em>), pengatur tipografi <strong>Aa</strong>, pita penanda halaman, mode <strong>Layar Penuh</strong>, serta pilihan <strong>3 Bahasa</strong> lengkap dengan terjemahan <strong>Per Paragraf</strong>, <strong>Per Kalimat</strong>, dan <strong>Per Kata (Lafzhiyah)</strong>.',
       'lib.openBtn': 'Buka Pembaca E-Book 3 Bahasa',
-      'lib.badge': '25 Jilid · Mode Google Play Books · العربية · Indonesia · English',
-      'lib.chooseVol': 'Pilih Jilid E-Book 3 Bahasa & Naskah',
-      'lib.filesWord': 'Berkas',
+      'lib.badge': '25 Bagian · Ruang Baca Digital · العربية · Indonesia · English',
+      'lib.chooseVol': 'Pilih Bagian Bacaan (3 Bahasa)',
+      'lib.filesWord': 'Bagian',
       'lib.openBookBtn': 'Buka E-Book 3 Bahasa & Kitab',
       'lib.quoteIgBtn': 'Quote Instagram',
 
@@ -170,10 +170,10 @@
       'ft.p3': 'Lini Masa Sejarah Islam',
       'ft.p4': 'Pemahaman & 4 Madzhab',
       'ft.p5': 'Studio Quotes Instagram',
-      'ft.colKitab': 'Koleksi Kitab (25 Berkas)',
-      'ft.k1': 'Al-Bidayah wa an-Nihayah (11 Jilid)',
-      'ft.k2': 'Bada’i az-Zuhur (7 Berkas)',
-      'ft.k3': 'Fikih Empat Madzhab (6 Jilid)',
+      'ft.colKitab': 'Koleksi Kitab (25 Bagian)',
+      'ft.k1': 'Al-Bidayah wa an-Nihayah (11 Bagian)',
+      'ft.k2': 'Bada’i az-Zuhur (7 Bagian)',
+      'ft.k3': 'Fikih Empat Madzhab (6 Bagian)',
       'ft.k4': 'Sirah Nabawiyah Lengkap',
       'ft.colTheme': 'Tampilan & Perangkat',
       'ft.ayah': '“Dan katakanlah: Ya Tuhanku, tambahkanlah kepadaku ilmu pengetahuan.” (QS. Thaha: 114)',
@@ -244,7 +244,7 @@
       'rd.granS': 'Kalimat',
       'rd.granW': 'Per Kata',
       'rd.tocChapters': 'Daftar Bab',
-      'rd.tocVolumes': 'Pilih Jilid',
+      'rd.tocVolumes': 'Pilih Bagian',
       'rd.aaTheme': 'Warna Kertas & Tema',
       'rd.aaPaper': 'Kertas',
       'rd.aaSepia': 'Sepia',
@@ -261,7 +261,8 @@
       'rd.searchLbl': 'Cari Kata dalam Buku',
       'rd.searchPh': 'Ketik kata Arab, Indonesia, atau Inggris...',
       'rd.zenShowBars': 'Tampilkan Bilah',
-      'rd.zenExitFs': 'Keluar Layar Penuh'
+      'rd.zenExitFs': 'Keluar Layar Penuh',
+      'rd.exportBook': 'Unduh Buku'
     },
 
     ar: {
@@ -290,8 +291,8 @@
       'hero.leadHtml':
         'تجمع منصة أرياليل أطلس الرحلات التاريخية عبر القارات، وقارئ الكتب التراثية الكاملة — من <em>البداية والنهاية</em> و<em>بدائع الزهور</em> و<em>الفقه على المذاهب الأربعة</em> إلى <em>السيرة النبوية</em> — مع استوديو البطاقات الدعوية المتناغم مع أجواء ليل <strong>@aryalayl</strong> على الجوال والتابلت وسطح المكتب.',
       'hero.ctaMap': 'افتح خريطة التاريخ',
-      'hero.ctaLibrary': 'افتح مكتبة الكتب (25 مجلداً)',
-      'hero.m1': 'ملفاً ومجلداً تراثياً',
+      'hero.ctaLibrary': 'افتح مكتبة الكتب (25 قسماً)',
+      'hero.m1': 'أقسام الكتب التراثية',
       'hero.m2Val': '4 مسارات',
       'hero.m2': 'أطلس الرحلات التاريخية',
       'hero.m3Val': '4 مذاهب',
@@ -310,7 +311,7 @@
       'dir.c3num': 'الصفحة 03 · التسلسل الزمني',
       'dir.c3title': 'الخط الزمني للتاريخ الإسلامي',
       'dir.c3desc': 'تصفح عصور النبوة والخلفاء الراشدين والأمويين والعباسيين والمماليك والعثمانيين.',
-      'dir.c4num': 'الصفحة 04 · 25 مجلداً رقمياً',
+      'dir.c4num': 'الصفحة 04 · مكتبة الكتب الرقمية',
       'dir.c4title': 'مكتبة الكتب التراثية',
       'dir.c4desc': 'اقرأ 4 موسوعات كبرى (421–665+ صفحة لكل كتاب) بالعربية والإندونيسية والإنجليزية.',
       'dir.c5num': 'الصفحة 05 · العلوم الشرعية',
@@ -351,7 +352,7 @@
       'tl.eyebrow': 'تسلسل الحضارة عبر العصور',
       'tl.title': 'الخط الزمني للتاريخ الإسلامي',
       'tl.subtitle':
-        'الحقب الكبرى التي صاغت تاريخ الأمة الإسلامية — مرتبطة مباشرة بمجلدات البداية والنهاية وبدائع الزهور والسيرة النبوية.',
+        'الحقب الكبرى التي صاغت تاريخ الأمة الإسلامية — مرتبطة مباشرة بأقسام البداية والنهاية وبدائع الزهور والسيرة النبوية.',
       'tl.fAll': 'جميع العصور',
       'tl.fAwal': 'النبوة والخلفاء الراشدون',
       'tl.fKlasik': 'الأمويون والعباسيون',
@@ -363,14 +364,14 @@
       'lib.eyebrow': 'المكتبة الرقمية المحققة',
       'lib.title': 'خزانة أربعة كتب موسوعية كبرى',
       'lib.subtitleHtml':
-        'جميع الـ 25 مجلداً وملفاً مفهرسة بدقة: 11 مجلداً من البداية والنهاية، و7 ملفات من بدائع الزهور، و6 مجلدات من الفقه على المذاهب الأربعة، والسيرة النبوية كاملة.',
+        'أربع موسوعات تراثية كبرى مرتبة في 25 قسماً كاملاً: البداية والنهاية (11 قسماً)، وبدائع الزهور (7 أقسام)، والفقه على المذاهب الأربعة (6 أقسام)، والسيرة النبوية كاملة.',
       'lib.bannerTitle': 'قراءة الكتب الرقمية بـ3 لغات (العربية · الإندونيسية · الإنجليزية)',
       'lib.bannerDescHtml':
-        'استمتع بقراءة الـ 25 مجلداً بتصميم شبيه بـ <strong>Google Play Books</strong> مع عرض صفحتين، وسمات الورق (<em>أبيض، سيبيا، ليلي</em>)، وضبط الخطوط <strong>Aa</strong>، وشريط العلامة المرجعية، ووضع <strong>ملء الشاشة</strong>، والترجمة الفورية <strong>فقرةً وجملةً وكلمةً بكلمة</strong> وتنزيل <strong>EPUB</strong>.',
+        'استمتع بقراءة الكتب الرقمية الكاملة بتصميم عرض صفحتين، وسمات الورق (<em>ورق أبيض، سيبيا، ليلي</em>)، وضبط الخطوط <strong>Aa</strong>، وشريط العلامة المرجعية، ووضع <strong>ملء الشاشة</strong>، والترجمة الفورية <strong>فقرةً وجملةً وكلمةً بكلمة</strong>.',
       'lib.openBtn': 'افتح قارئ الكتب ثلاثي اللغات',
-      'lib.badge': '25 مجلداً · وضع القراءة الرقمي · العربية · Indonesia · English',
-      'lib.chooseVol': 'اختر مجلداً للقراءة ثلاثية اللغات',
-      'lib.filesWord': 'ملفات',
+      'lib.badge': '25 قسماً · وضع القراءة الرقمي · العربية · Indonesia · English',
+      'lib.chooseVol': 'اختر القسم للقراءة ثلاثية اللغات',
+      'lib.filesWord': 'أقسام',
       'lib.openBookBtn': 'فتح الكتاب والترجمة ثلاثية اللغات',
       'lib.quoteIgBtn': 'اقتباس إنستغرام',
 
@@ -424,10 +425,10 @@
       'ft.p3': 'الخط الزمني للتاريخ الإسلامي',
       'ft.p4': 'العلوم الإسلامية والمذاهب الأربعة',
       'ft.p5': 'استوديو اقتباسات إنستغرام',
-      'ft.colKitab': 'موسوعات المكتبة (25 ملفاً)',
-      'ft.k1': 'البداية والنهاية (11 مجلداً)',
-      'ft.k2': 'بدائع الزهور (7 ملفات)',
-      'ft.k3': 'الفقه على المذاهب الأربعة (6 مجلدات)',
+      'ft.colKitab': 'موسوعات المكتبة (25 قسماً)',
+      'ft.k1': 'البداية والنهاية (11 قسماً)',
+      'ft.k2': 'بدائع الزهور (7 أقسام)',
+      'ft.k3': 'الفقه على المذاهب الأربعة (6 أقسام)',
       'ft.k4': 'السيرة النبوية الكاملة',
       'ft.colTheme': 'المظهر والأجهزة',
       'ft.ayah': '﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾ (سورة طه: 114)',
@@ -497,7 +498,7 @@
       'rd.granS': 'جملة',
       'rd.granW': 'كلمة بكلمة',
       'rd.tocChapters': 'فهرس الأبواب',
-      'rd.tocVolumes': 'اختيار المجلد',
+      'rd.tocVolumes': 'اختيار القسم',
       'rd.aaTheme': 'لون الورق والسمة',
       'rd.aaPaper': 'ورق أبيض',
       'rd.aaSepia': 'سيبيا',
@@ -514,7 +515,8 @@
       'rd.searchLbl': 'ابحث داخل الكتاب',
       'rd.searchPh': 'اكتب كلمة بالعربية أو الإندونيسية أو الإنجليزية...',
       'rd.zenShowBars': 'إظهار الأشرطة',
-      'rd.zenExitFs': 'إنهاء ملء الشاشة'
+      'rd.zenExitFs': 'إنهاء ملء الشاشة',
+      'rd.exportBook': 'تنزيل الكتاب'
     },
 
     en: {
@@ -543,8 +545,8 @@
       'hero.leadHtml':
         'ارياليل brings together transcontinental Islamic historical journey maps, a complete digital classical library—from <em>Al-Bidayah wa an-Nihayah</em>, <em>Bada’i az-Zuhur</em>, and <em>Fiqh of the Four Madhabs</em> to the complete <em>Sirah Nabawiyah</em>—and an Islamic quote card studio styled in the nocturnal theme of <strong>@aryalayl</strong> across Mobile, Tablet, and Desktop.',
       'hero.ctaMap': 'Open Historical Atlas',
-      'hero.ctaLibrary': 'Open Library (25 Volumes)',
-      'hero.m1': 'Files & Classical Volumes',
+      'hero.ctaLibrary': 'Open Library (25 Parts)',
+      'hero.m1': 'Classical Book Parts',
       'hero.m2Val': '4 Routes',
       'hero.m2': 'Historical Journey Atlas',
       'hero.m3Val': '4 Madhabs',
@@ -563,7 +565,7 @@
       'dir.c3num': 'Page 03 · Chronology',
       'dir.c3title': 'Islamic History Timeline',
       'dir.c3desc': 'Filter eras across Prophethood, Rightly Guided Caliphs, Umayyads–Abbasids, Mamluks & Ottomans.',
-      'dir.c4num': 'Page 04 · 25 E-Book Volumes',
+      'dir.c4num': 'Page 04 · E-Book Library',
       'dir.c4title': 'Classical Book Library',
       'dir.c4desc': 'Read 4 monumental works (421–665+ pages per book) in Arabic, Indonesian & English.',
       'dir.c5num': 'Page 05 · Sacred Disciplines',
@@ -604,7 +606,7 @@
       'tl.eyebrow': 'Chronology of Civilization',
       'tl.title': 'Timeline of Islamic History',
       'tl.subtitle':
-        'Major eras shaping the Muslim world—linked directly to reference volumes in Al-Bidayah wa an-Nihayah, Bada’i az-Zuhur, and Sirah Nabawiyah.',
+        'Major eras shaping the Muslim world—linked directly to reference sections in Al-Bidayah wa an-Nihayah, Bada’i az-Zuhur, and Sirah Nabawiyah.',
       'tl.fAll': 'All Eras',
       'tl.fAwal': 'Prophethood & Caliphs',
       'tl.fKlasik': 'Umayyads & Abbasids',
@@ -616,14 +618,14 @@
       'lib.eyebrow': 'Curated Digital Library',
       'lib.title': 'Treasury of Four Monumental Works',
       'lib.subtitleHtml':
-        'All 25 volumes & <code>_djvu.html</code> archives indexed cleanly: 11 Vols. Al-Bidayah wa an-Nihayah, 7 Bada’i az-Zuhur files, 6 Vols. Four Madhabs Fiqh, and complete Sirah Nabawiyah.',
+        'All four classical masterpieces curated into 25 complete parts: Al-Bidayah wa an-Nihayah (11 parts), Bada’i az-Zuhur (7 parts), Fiqh of the Four Madhabs (6 parts), and complete Sirah Nabawiyah.',
       'lib.bannerTitle': 'Trilingual Digital Reading (Arabic · Indonesian · English)',
       'lib.bannerDescHtml':
-        'Read all 25 volumes in a <strong>Google Play Books</strong>–inspired spread—with paper themes (<em>White, Sepia, Night</em>), <strong>Aa</strong> typography settings, gold bookmark ribbon, <strong>Fullscreen</strong> mode, and <strong>3-language</strong> views by <strong>Paragraph</strong>, <strong>Sentence</strong>, <strong>Word-by-Word</strong> plus <strong>.EPUB</strong> export.',
+        'Read every classical work in a spacious two-page spread—with paper themes (<em>Paper, Sepia, Night</em>), <strong>Aa</strong> typography settings, gold bookmark ribbon, <strong>Fullscreen</strong> mode, and <strong>3-language</strong> views by <strong>Paragraph</strong>, <strong>Sentence</strong>, and <strong>Word-by-Word</strong>.',
       'lib.openBtn': 'Open Trilingual E-Book Reader',
-      'lib.badge': '25 Volumes · Google Play Books Mode · العربية · Indonesia · English',
-      'lib.chooseVol': 'Select Trilingual Volume & Manuscript',
-      'lib.filesWord': 'Files',
+      'lib.badge': '25 Parts · Digital Book Reader · العربية · Indonesia · English',
+      'lib.chooseVol': 'Select Reading Part (Trilingual)',
+      'lib.filesWord': 'Parts',
       'lib.openBookBtn': 'Open Trilingual E-Book',
       'lib.quoteIgBtn': 'Instagram Quote',
 
@@ -632,7 +634,7 @@
       'pem.eyebrow': 'Treasury of Sacred Disciplines',
       'pem.title': 'Understanding Islam & Its Sciences',
       'pem.subtitle':
-        'A balanced exploration spanning Aqidah, Qur’anic & Hadith sciences, Comparative Fiqh of the Four Madhabs, Tazkiyat al-Nafs, and Islamic Scientific Civilization.',
+        'A balanced exploration spanning Aqidah, Qur’an & Hadith sciences, Comparative Fiqh of the Four Madhabs, Tazkiyat al-Nafs, and Islamic Scientific Civilization.',
       'pem.shareQuote': 'Share Quote to Instagram',
       'pem.mEyebrow': 'Interactive Comparison · Reference: Shaykh Abd al-Rahman al-Jaziri',
       'pem.mTitle': 'Comparative Matrix of the Four Fiqh Madhabs',
@@ -678,10 +680,10 @@
       'ft.p3': 'Islamic History Timeline',
       'ft.p4': 'Islamic Studies & 4 Madhabs',
       'ft.p5': 'Instagram Quote Studio',
-      'ft.colKitab': 'Book Collection (25 Files)',
-      'ft.k1': 'Al-Bidayah wa an-Nihayah (11 Vols)',
-      'ft.k2': 'Bada’i az-Zuhur (7 Files)',
-      'ft.k3': 'Fiqh of the Four Madhabs (6 Vols)',
+      'ft.colKitab': 'Book Collection (25 Parts)',
+      'ft.k1': 'Al-Bidayah wa an-Nihayah (11 Parts)',
+      'ft.k2': 'Bada’i az-Zuhur (7 Parts)',
+      'ft.k3': 'Fiqh of the Four Madhabs (6 Parts)',
       'ft.k4': 'Complete Sirah Nabawiyah',
       'ft.colTheme': 'Appearance & Devices',
       'ft.ayah': '“And say: My Lord, increase me in knowledge.” (Qur’an 20:114)',
@@ -752,7 +754,7 @@
       'rd.granS': 'Sentence',
       'rd.granW': 'Word-by-Word',
       'rd.tocChapters': 'Chapters',
-      'rd.tocVolumes': 'Volumes',
+      'rd.tocVolumes': 'Parts',
       'rd.aaTheme': 'Paper Color & Theme',
       'rd.aaPaper': 'Paper',
       'rd.aaSepia': 'Sepia',
@@ -769,7 +771,8 @@
       'rd.searchLbl': 'Search Inside Book',
       'rd.searchPh': 'Type Arabic, Indonesian, or English words...',
       'rd.zenShowBars': 'Show Toolbars',
-      'rd.zenExitFs': 'Exit Fullscreen'
+      'rd.zenExitFs': 'Exit Fullscreen',
+      'rd.exportBook': 'Save Book'
     }
   };
 

@@ -207,7 +207,7 @@ window.ARYALAYL_MADZHAB_TOPICS = [
   {
     id: 'wudhu-sentuh',
     label: 'Menyentuh Lawan Jenis (Wudhu)',
-    kitabRef: 'Fikih Empat Madzhab Jilid 1 · Bab Pembatal Wudhu',
+    kitabRef: 'Fikih Empat Madzhab Bagian 1 · Bab Pembatal Wudhu',
     views: [
       {
         madzhab: 'Hanafi',
@@ -238,7 +238,7 @@ window.ARYALAYL_MADZHAB_TOPICS = [
   {
     id: 'basmalah-shalat',
     label: 'Basmalah dalam Al-Fatihah',
-    kitabRef: 'Fikih Empat Madzhab Jilid 1 · Bab Rukun Shalat',
+    kitabRef: 'Fikih Empat Madzhab Bagian 1 · Bab Rukun Shalat',
     views: [
       {
         madzhab: 'Hanafi',
@@ -269,7 +269,7 @@ window.ARYALAYL_MADZHAB_TOPICS = [
   {
     id: 'qunut-subuh',
     label: 'Doa Qunut Shalat Subuh',
-    kitabRef: 'Fikih Empat Madzhab Jilid 1 · Bab Sunnah Shalat',
+    kitabRef: 'Fikih Empat Madzhab Bagian 1 · Bab Sunnah Shalat',
     views: [
       {
         madzhab: 'Hanafi',
@@ -300,7 +300,7 @@ window.ARYALAYL_MADZHAB_TOPICS = [
   {
     id: 'zakat-profesi-perdagangan',
     label: 'Kadar & Nishab Zakat Harta',
-    kitabRef: 'Fikih Empat Madzhab Jilid 2 · Bab Zakat',
+    kitabRef: 'Fikih Empat Madzhab Bagian 2 · Bab Zakat',
     views: [
       {
         madzhab: 'Hanafi',
@@ -331,7 +331,7 @@ window.ARYALAYL_MADZHAB_TOPICS = [
   {
     id: 'wali-nikah',
     label: 'Kedudukan Wali dalam Pernikahan',
-    kitabRef: 'Fikih Empat Madzhab Jilid 4 · Bab Munakahat',
+    kitabRef: 'Fikih Empat Madzhab Bagian 4 · Bab Munakahat',
     views: [
       {
         madzhab: 'Hanafi',

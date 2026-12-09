@@ -16,7 +16,7 @@ window.ARYALAYL_KITAB = [
     language: 'Arab · Indonesia · English',
     defaultRtl: true,
     theme: 'theme-night',
-    totalVolumesLabel: '11 Jilid Lengkap',
+    totalVolumesLabel: '11 Bagian Lengkap',
     description:
       'Mahakarya historiografi Islam yang merentang sejak awal penciptaan langit, bumi, kisah para nabi, Sirah Nabawiyah, sejarah Khulafaur Rasyidin, Dinasti Umayyah, Abbasiyah, hingga peristiwa akhir zaman—tersedia dalam E-Book 3 Bahasa (Arab, Indonesia, Inggris) per kata, kalimat & paragraf.',
     quote: {
@@ -29,7 +29,7 @@ window.ARYALAYL_KITAB = [
     volumes: [
       {
         id: 'bn-1',
-        label: 'Jilid 1',
+        label: 'Bagian 1',
         subtitle: 'Penciptaan Semesta & Kisah Para Nabi Awal',
         fileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-01.html',
         cleanFileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-01.html',
@@ -46,13 +46,13 @@ window.ARYALAYL_KITAB = [
         excerptId: 'Segala puji bagi Allah Yang Maha Awal dan Maha Akhir, Yang Maha Batin dan Maha Zhahir, Yang Maha Mengetahui segala sesuatu; Yang Awal sehingga tiada sesuatu pun sebelum-Nya, dan Yang Akhir sehingga tiada sesuatu pun sesudah-Nya.',
         excerptEn: 'All praise belongs to Allah, the First and the Last, the Hidden and the Manifest, Who is All-Knowing of all things; the First with nothing before Him, and the Last with nothing after Him.',
         summary:
-          'Jilid pembuka ini memaparkan fondasi kosmologi Islam berdasarkan Al-Qur’an dan hadits shahih: dari penciptaan pena (al-Qalam), langit dan bumi, penciptaan malaikat dan jin, hingga risalah para nabi terdahulu sampai generasi Nabi Ibrahim AS.',
+          'Bagian pembuka ini memaparkan fondasi kosmologi Islam berdasarkan Al-Qur’an dan hadits shahih: dari penciptaan pena (al-Qalam), langit dan bumi, penciptaan malaikat dan jin, hingga risalah para nabi terdahulu sampai generasi Nabi Ibrahim AS.',
         summaryEn:
-          'This opening volume presents Islamic cosmology grounded in the Qur’an and authentic hadith: from the creation of the Pen (al-Qalam), the heavens and earth, angels and jinn, to the chronicles of the early prophets through Prophet Ibrahim (AS).'
+          'This opening part presents Islamic cosmology grounded in the Qur’an and authentic hadith: from the creation of the Pen (al-Qalam), the heavens and earth, angels and jinn, to the chronicles of the early prophets through Prophet Ibrahim (AS).'
       },
       {
         id: 'bn-2',
-        label: 'Jilid 2',
+        label: 'Bagian 2',
         subtitle: 'Bani Israil, Nabi Musa hingga Pra-Kenabian Muhammad ﷺ',
         fileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-02.html',
         cleanFileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-02.html',
@@ -75,7 +75,7 @@ window.ARYALAYL_KITAB = [
       },
       {
         id: 'bn-3',
-        label: 'Jilid 3',
+        label: 'Bagian 3',
         subtitle: 'Kelahiran Nabi ﷺ, Wahyu Pertama & Hijrah ke Madinah',
         fileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-03.html',
         cleanFileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-03.html',
@@ -98,7 +98,7 @@ window.ARYALAYL_KITAB = [
       },
       {
         id: 'bn-4',
-        label: 'Jilid 4',
+        label: 'Bagian 4',
         subtitle: 'Perang Badar, Uhud, Khandaq hingga Fathu Makkah',
         fileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-04.html',
         cleanFileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-04.html',
@@ -121,7 +121,7 @@ window.ARYALAYL_KITAB = [
       },
       {
         id: 'bn-5',
-        label: 'Jilid 5',
+        label: 'Bagian 5',
         subtitle: 'Perang Tabuk, Haji Wada’ & Wafatnya Rasulullah ﷺ',
         fileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-05.html',
         cleanFileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-05.html',
@@ -144,7 +144,7 @@ window.ARYALAYL_KITAB = [
       },
       {
         id: 'bn-6',
-        label: 'Jilid 6',
+        label: 'Bagian 6',
         subtitle: 'Dala’il an-Nubuwwah & Khilafah Abu Bakar Ash-Shiddiq',
         fileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-06.html',
         cleanFileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-06.html',
@@ -167,7 +167,7 @@ window.ARYALAYL_KITAB = [
       },
       {
         id: 'bn-7',
-        label: 'Jilid 7',
+        label: 'Bagian 7',
         subtitle: 'Khilafah Umar, Utsman, dan Ali bin Abi Thalib RA',
         fileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-07.html',
         cleanFileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-07.html',
@@ -190,7 +190,7 @@ window.ARYALAYL_KITAB = [
       },
       {
         id: 'bn-8',
-        label: 'Jilid 8',
+        label: 'Bagian 8',
         subtitle: 'Tahun Persatuan & Awal Dinasti Umayyah',
         fileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-08.html',
         cleanFileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-08.html',
@@ -213,7 +213,7 @@ window.ARYALAYL_KITAB = [
       },
       {
         id: 'bn-9',
-        label: 'Jilid 9',
+        label: 'Bagian 9',
         subtitle: 'Kejayaan Umayyah, Pembebasan Andalusia & Umar bin Abdul Aziz',
         fileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-09.html',
         cleanFileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-09.html',
@@ -236,7 +236,7 @@ window.ARYALAYL_KITAB = [
       },
       {
         id: 'bn-10',
-        label: 'Jilid 10',
+        label: 'Bagian 10',
         subtitle: 'Berdirinya Dinasti Abbasiyah & Keemasan Baghdad',
         fileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-10.html',
         cleanFileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-10.html',
@@ -259,7 +259,7 @@ window.ARYALAYL_KITAB = [
       },
       {
         id: 'bn-11',
-        label: 'Jilid 11',
+        label: 'Bagian 11',
         subtitle: 'Dinamika Abad ke-3 hingga ke-4 Hijriah & Para Ulama Besar',
         fileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-11.html',
         cleanFileName: 'Al-Bidayah-wa-an-Nihayah-Jilid-11.html',
@@ -291,7 +291,7 @@ window.ARYALAYL_KITAB = [
     language: 'Arab · Indonesia · English',
     defaultRtl: true,
     theme: 'theme-umber',
-    totalVolumesLabel: '7 Berkas Lengkap (Muqaddimah – Jilid 5)',
+    totalVolumesLabel: '7 Bagian Lengkap (Muqaddimah – Bagian 5)',
     description:
       'Kronik sejarah paling hidup dan otentik tentang Mesir, Syam, dan Dunia Islam hingga puncak era Kesultanan Mamluk dan masuknya Daulah Utsmaniyah pada 923 H (1517 M)—lengkap dengan E-Book 3 Bahasa & terjemahan per kata, kalimat, paragraf.',
     quote: {
@@ -326,7 +326,7 @@ window.ARYALAYL_KITAB = [
       },
       {
         id: 'bz-01a',
-        label: 'Jilid 1 (Bag. 1)',
+        label: 'Bagian 1 (Awal)',
         subtitle: 'Sejarah Awal Mesir, Pembebasan Islam hingga Dinasti Ayyubiyah',
         fileName: 'Badai-az-Zuhur-Jilid-01A.html',
         cleanFileName: 'Badai-az-Zuhur-Jilid-01A.html',
@@ -342,13 +342,13 @@ window.ARYALAYL_KITAB = [
         excerptId: 'Mesir adalah perbendaharaan Allah di bumi-Nya, dan silih berganti atasnya berbagai negara serta peradaban besar.',
         excerptEn: 'Egypt is Allah’s quiver upon His earth, across which successive dynasties and great civilizations have unfolded.',
         summary:
-          'Bagian pertama jilid kesatu menelusuri lintasan panjang Mesir mulai dari masa kuno, fajar Islam di Fustat, kejayaan Al-Azhar, hingga heroisme Dinasti Ayyubiyah.',
+          'Bagian pembuka ini menelusuri lintasan panjang Mesir mulai dari masa kuno, fajar Islam di Fustat, kejayaan Al-Azhar, hingga heroisme Dinasti Ayyubiyah.',
         summaryEn:
-          'Part one of Volume 1 traces Egypt’s sweeping history from antiquity and early Islamic Fustat to the founding of Al-Azhar and the Ayyubid dynasty.'
+          'This opening section traces Egypt’s sweeping history from antiquity and early Islamic Fustat to the founding of Al-Azhar and the Ayyubid dynasty.'
       },
       {
         id: 'bz-01b',
-        label: 'Jilid 1 (Bag. 2)',
+        label: 'Bagian 1 (Lanjutan)',
         subtitle: 'Berdirinya Kesultanan Mamluk Bahri & Kemenangan Ain Jalut',
         fileName: 'Badai-az-Zuhur-Jilid-01B.html',
         cleanFileName: 'Badai-az-Zuhur-Jilid-01B.html',
@@ -370,7 +370,7 @@ window.ARYALAYL_KITAB = [
       },
       {
         id: 'bz-02',
-        label: 'Jilid 2',
+        label: 'Bagian 2',
         subtitle: 'Kesultanan Mamluk Burji: Barquq, Barsbay & Jaqmaq',
         fileName: 'Badai-az-Zuhur-Jilid-02.html',
         cleanFileName: 'Badai-az-Zuhur-Jilid-02.html',
@@ -392,7 +392,7 @@ window.ARYALAYL_KITAB = [
       },
       {
         id: 'bz-03',
-        label: 'Jilid 3',
+        label: 'Bagian 3',
         subtitle: 'Era Emas Sultan Qaitbay & Arsitektur Haramain',
         fileName: 'Badai-az-Zuhur-Jilid-03.html',
         cleanFileName: 'Badai-az-Zuhur-Jilid-03.html',
@@ -414,7 +414,7 @@ window.ARYALAYL_KITAB = [
       },
       {
         id: 'bz-04',
-        label: 'Jilid 4',
+        label: 'Bagian 4',
         subtitle: 'Pemerintahan Sultan Al-Ghuri & Dinamika Global Abad ke-16',
         fileName: 'Badai-az-Zuhur-Jilid-04.html',
         cleanFileName: 'Badai-az-Zuhur-Jilid-04.html',
@@ -436,7 +436,7 @@ window.ARYALAYL_KITAB = [
       },
       {
         id: 'bz-05',
-        label: 'Jilid 5',
+        label: 'Bagian 5',
         subtitle: 'Marj Dabiq, Ridaniyah & Masuknya Daulah Utsmaniyah di Mesir',
         fileName: 'Badai-az-Zuhur-Jilid-05.html',
         cleanFileName: 'Badai-az-Zuhur-Jilid-05.html',
@@ -452,9 +452,9 @@ window.ARYALAYL_KITAB = [
         excerptId: 'Dan inilah peristiwa-peristiwa yang kusaksikan langsung dengan mataku sendiri dan kucatat hari demi hari bagi generasi sesudah kita.',
         excerptEn: 'These are events I witnessed with my own eyes and recorded day by day for those who come after us.',
         summary:
-          'Jilid paling masyhur dari Bada’i az-Zuhur: laporan jurnalistik-historis harian langsung dari saksi mata Ibnu Iyas tentang berakhirnya Kesultanan Mamluk dan dimulainya era Utsmaniyah di Mesir dan Hijaz.',
+          'Bagian paling masyhur dari Bada’i az-Zuhur: laporan jurnalistik-historis harian langsung dari saksi mata Ibnu Iyas tentang berakhirnya Kesultanan Mamluk dan dimulainya era Utsmaniyah di Mesir dan Hijaz.',
         summaryEn:
-          'The most celebrated volume of Bada’i az-Zuhur: Ibn Iyas’s day-by-day eyewitness chronicle of the fall of the Mamluks and the dawn of Ottoman rule in Egypt and the Hijaz.'
+          'The most celebrated section of Bada’i az-Zuhur: Ibn Iyas’s day-by-day eyewitness chronicle of the fall of the Mamluks and the dawn of Ottoman rule in Egypt and the Hijaz.'
       }
     ]
   },
@@ -467,7 +467,7 @@ window.ARYALAYL_KITAB = [
     language: 'Indonesia · Arab · English',
     defaultRtl: false,
     theme: 'theme-emerald',
-    totalVolumesLabel: '6 Jilid Lengkap',
+    totalVolumesLabel: '6 Bagian Lengkap',
     description:
       'Ensiklopedia fikih perbandingan terlengkap menurut empat madzhab besar Ahlussunnah (Hanafi, Maliki, Syafi’i, dan Hanbali) dari ibadah hingga muamalah, pernikahan, pidana, dan waris—dilengkapi E-Book 3 Bahasa & terjemahan per kata, kalimat, paragraf.',
     quote: {
@@ -480,7 +480,7 @@ window.ARYALAYL_KITAB = [
     volumes: [
       {
         id: 'fm-1',
-        label: 'Jilid 1',
+        label: 'Bagian 1',
         subtitle: 'Kitab Thaharah (Bersuci) & Kitab Shalat Lengkap',
         fileName: 'Fikih-Empat-Madzhab-Jilid-01.html',
         cleanFileName: 'Fikih-Empat-Madzhab-Jilid-01.html',
@@ -503,7 +503,7 @@ window.ARYALAYL_KITAB = [
       },
       {
         id: 'fm-2',
-        label: 'Jilid 2',
+        label: 'Bagian 2',
         subtitle: 'Kitab Zakat, Puasa, I’tikaf, Haji & Umrah',
         fileName: 'Fikih-Empat-Madzhab-Jilid-02.html',
         cleanFileName: 'Fikih-Empat-Madzhab-Jilid-02.html',
@@ -526,7 +526,7 @@ window.ARYALAYL_KITAB = [
       },
       {
         id: 'fm-3',
-        label: 'Jilid 3',
+        label: 'Bagian 3',
         subtitle: 'Kitab Muamalah: Jual Beli, Riba, Sewa, Syirkah & Gadai',
         fileName: 'Fikih-Empat-Madzhab-Jilid-03.html',
         cleanFileName: 'Fikih-Empat-Madzhab-Jilid-03.html',
@@ -549,7 +549,7 @@ window.ARYALAYL_KITAB = [
       },
       {
         id: 'fm-4',
-        label: 'Jilid 4',
+        label: 'Bagian 4',
         subtitle: 'Kitab Munakahat: Pernikahan, Mahar, Talak & Rujuk',
         fileName: 'Fikih-Empat-Madzhab-Jilid-04.html',
         cleanFileName: 'Fikih-Empat-Madzhab-Jilid-04.html',
@@ -572,7 +572,7 @@ window.ARYALAYL_KITAB = [
       },
       {
         id: 'fm-5',
-        label: 'Jilid 5',
+        label: 'Bagian 5',
         subtitle: 'Kitab Jinayat, Hudud, Qishash, Peradilan & Persaksian',
         fileName: 'Fikih-Empat-Madzhab-Jilid-05.html',
         cleanFileName: 'Fikih-Empat-Madzhab-Jilid-05.html',
@@ -595,7 +595,7 @@ window.ARYALAYL_KITAB = [
       },
       {
         id: 'fm-6',
-        label: 'Jilid 6',
+        label: 'Bagian 6',
         subtitle: 'Kitab Wakaf, Hibah, Wasiat, Faraidh (Waris) & Sumpah',
         fileName: 'Fikih-Empat-Madzhab-Jilid-06.html',
         cleanFileName: 'Fikih-Empat-Madzhab-Jilid-06.html',
