@@ -23,7 +23,6 @@
   };
 
   const state = {
-    frequency: 'once', // 'once' | 'monthly'
     amountIdr: 50000,
     purpose: 'Operasional Server & Pustaka 25 Kitab',
     donorName: '',
@@ -69,38 +68,32 @@
     const purp = localizedPurpose(state.purpose);
     const note = state.donorNote.trim();
     if (lang === 'ar') {
-      const freqLabel = state.frequency === 'monthly' ? 'دعم شهري (صديق العلم)' : 'مساهمة لمرة واحدة';
       const sender = state.donorName.trim() || 'فاعل خير';
       const noteLine = note ? `\nالدعاء / الرسالة: "${note}"` : '';
       return (
         `السلام عليكم ورحمة الله إدارة أرياليل،\n` +
-        `أرغب (${sender}) في دعم وتطوير موقع أرياليل (ارياليل):\n` +
-        `• النوع: ${freqLabel}\n` +
+        `أرغب (${sender}) في التبرع لدعم تطوير موقع أرياليل (ارياليل):\n` +
         `• القيمة: ${formatIdr(state.amountIdr)} (${formatUsdApprox(state.amountIdr)})\n` +
         `• التخصيص: ${purp}${noteLine}\n\n` +
         `يرجى تزويدي بوسيلة التحويل الرسمية. جزاكم الله خيراً كثيراً.`
       );
     }
     if (lang === 'en') {
-      const freqLabel = state.frequency === 'monthly' ? 'Monthly Support (Patron of Knowledge)' : 'One-Time Contribution';
       const sender = state.donorName.trim() || 'Servant of Allah';
       const noteLine = note ? `\nPrayer / Note: "${note}"` : '';
       return (
         `Assalamu'alaikum Aryalayl Admin,\n` +
-        `I (${sender}) would like to support the development of Aryalayl (ارياليل):\n` +
-        `• Type: ${freqLabel}\n` +
+        `I (${sender}) would like to make a donation to support Aryalayl (ارياليل):\n` +
         `• Amount: ${formatIdr(state.amountIdr)} (${formatUsdApprox(state.amountIdr)})\n` +
         `• Focus: ${purp}${noteLine}\n\n` +
         `Please share the official transfer / QRIS details. Jazakumullahu khairan katsiran.`
       );
     }
-    const freqLabel = state.frequency === 'monthly' ? 'Dukungan Bulanan (Sahabat Ilmu)' : 'Dukungan Sekali (Infaq)';
     const sender = state.donorName.trim() || 'Hamba Allah';
     const noteLine = note ? `\nDoa / Pesan: "${note}"` : '';
     return (
       `Assalamu'alaikum Admin Aryalayl,\n` +
-      `Saya (${sender}) ingin mendukung / berdonasi untuk pengembangan website Aryalayl (ارياليل):\n` +
-      `• Jenis: ${freqLabel}\n` +
+      `Saya (${sender}) ingin berdonasi untuk pengembangan website Aryalayl (ارياليل):\n` +
       `• Nominal: ${formatIdr(state.amountIdr)} (${formatUsdApprox(state.amountIdr)})\n` +
       `• Fokus: ${state.purpose}${noteLine}\n\n` +
       `Mohon info metode transfer/QRIS tujuan resminya. Jazakumullahu khairan katsiran.`
@@ -197,9 +190,6 @@
 
   function syncDonateUI() {
     const pick = window.AryalaylI18n?.pick || ((a) => a);
-    document.querySelectorAll('[data-donate-freq]').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.donateFreq === state.frequency);
-    });
 
     const presetVals = [25000, 50000, 100000, 250000, 500000];
     document.querySelectorAll('[data-donate-amount]').forEach((btn) => {
@@ -222,12 +212,9 @@
 
     const summaryEl = document.getElementById('donateSummaryLive');
     if (summaryEl) {
-      const freqShort =
-        state.frequency === 'monthly'
-          ? pick('Bulanan · Sahabat Ilmu', 'شهري · صديق العلم', 'Monthly · Patron')
-          : pick('Sekali · Infaq Ilmu', 'مساهمة لمرة واحدة', 'One-Time Contribution');
+      const donateShort = pick('Donasi Aryalayl', 'تبرع أرياليل', 'Aryalayl Donation');
       summaryEl.innerHTML = `
-        <span>${freqShort}</span>
+        <span>${donateShort}</span>
         <strong>${formatIdr(state.amountIdr)} <small>(${formatUsdApprox(state.amountIdr)})</small></strong>
       `;
     }
@@ -297,11 +284,7 @@
 
     ctx.fillStyle = '#dcd5c6';
     ctx.font = '400 28px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(
-      `Komitmen ${state.frequency === 'monthly' ? 'Bulanan' : 'Infaq Ilmu'} · ${formatIdr(state.amountIdr)}`,
-      540,
-      565
-    );
+    ctx.fillText(`Donasi Ilmu · ${formatIdr(state.amountIdr)}`, 540, 565);
     ctx.fillStyle = '#9db2b5';
     ctx.font = '400 24px "Plus Jakarta Sans", sans-serif';
     ctx.fillText(`Fokus: ${state.purpose}`, 540, 615);
@@ -356,13 +339,6 @@
     document.getElementById('donateCloseBtn')?.addEventListener('click', close);
     document.getElementById('donateModal')?.addEventListener('click', (e) => {
       if (e.target.id === 'donateModal') close();
-    });
-
-    document.querySelectorAll('[data-donate-freq]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.frequency = btn.dataset.donateFreq;
-        syncDonateUI();
-      });
     });
 
     document.querySelectorAll('[data-donate-amount]').forEach((btn) => {
