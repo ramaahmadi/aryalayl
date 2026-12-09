@@ -9,7 +9,12 @@
     journeyIndex: 0,
     stopIndex: 0,
     isPlaying: false,
+    isPaused: false,
+    audioEnabled: true,
+    audioOwner: null, // 'route' | 'single' | null
     playTimer: null,
+    advanceTimer: null,
+    fallbackGuardTimer: null,
     scale: 1,
     tx: 0,
     ty: 0,
@@ -17,6 +22,279 @@
     dragStartX: 0,
     dragStartY: 0
   };
+
+  let audioCtx = null;
+
+  function playArrivalChime(order = 1) {
+    if (!state.audioEnabled) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      const now = audioCtx.currentTime;
+      // Soft Hijaz-inspired golden bell interval per milestone
+      const freqs = [392.0, 440.0, 493.88, 523.25, 587.33, 659.25];
+      const base = freqs[(Math.max(1, order) - 1) % freqs.length];
+
+      [base, base * 1.5].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = i === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+        gain.gain.setValueAtTime(0.0001, now + i * 0.08);
+        gain.gain.exponentialRampToValueAtTime(i === 0 ? 0.055 : 0.025, now + i * 0.08 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.34);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + i * 0.08);
+        osc.stop(now + i * 0.08 + 0.36);
+      });
+    } catch {}
+  }
+
+  function getNarrationLangCode() {
+    const lang = window.AryalaylI18n?.getLang?.() || 'id';
+    if (lang === 'ar') return 'ar-SA';
+    if (lang === 'en') return 'en-US';
+    return 'id-ID';
+  }
+
+  function buildStopNarration(journey, stop) {
+    const lang = window.AryalaylI18n?.getLang?.() || 'id';
+    const total = journey?.stops?.length || 1;
+    if (lang === 'ar') {
+      return `المحطة ${stop.order} من ${total} في ${journey.name}: ${stop.city}، عام ${stop.year}. ${stop.event}. ${stop.description}`;
+    }
+    if (lang === 'en') {
+      return `Stop ${stop.order} of ${total} on ${journey.name}: ${stop.city}, ${stop.year}. ${stop.event}. ${stop.description}`;
+    }
+    return `Titik ${stop.order} dari ${total} pada ${journey.name}: ${stop.city}, tahun ${stop.year}. ${stop.event}. ${stop.description}`;
+  }
+
+  function clearAllTimers() {
+    if (state.playTimer) {
+      clearInterval(state.playTimer);
+      state.playTimer = null;
+    }
+    if (state.advanceTimer) {
+      clearTimeout(state.advanceTimer);
+      state.advanceTimer = null;
+    }
+    if (state.fallbackGuardTimer) {
+      clearTimeout(state.fallbackGuardTimer);
+      state.fallbackGuardTimer = null;
+    }
+  }
+
+  function populateMapVoiceSelect() {
+    const sel = document.getElementById('mapVoiceSelect');
+    if (!sel || !window.AryalaylEbook?.getVoiceCatalog) return;
+
+    const langCode = getNarrationLangCode();
+    const { presets, systemVoices } = window.AryalaylEbook.getVoiceCatalog(langCode);
+    const currentId = window.AryalaylEbook.getVoiceId?.() || 'preset:natural';
+    const pick = window.AryalaylI18n?.pick || ((a) => a);
+
+    const presetLabels = {
+      'preset:natural': pick('Standar Seimbang (1.0×)', 'متوازن قياسي (1.0×)', 'Balanced Natural (1.0×)'),
+      'preset:qari': pick('Suara Berat / Qari (0.88×)', 'صوت عميق / قارئ (0.88×)', 'Deep Narrator (0.88×)'),
+      'preset:soft': pick('Suara Lembut & Jernih (0.96×)', 'صوت هادئ واضح (0.96×)', 'Warm & Clear (0.96×)'),
+      'preset:tartil': pick('Narasi Tartil / Khidmat (0.78×)', 'سرد متأنٍ خاشع (0.78×)', 'Measured & Reflective (0.78×)'),
+      'preset:brisk': pick('Narasi Ringkas / Cepat (1.22×)', 'سرد سريع مختصر (1.22×)', 'Brisk Narration (1.22×)')
+    };
+
+    const sysGroupLabel = pick('Suara Perangkat Tambahan', 'أصوات النظام المتاحة', 'Device System Voices');
+    const styleGroupLabel = pick('Gaya Suara Narasi', 'أنماط الصوت', 'Narration Presets');
+
+    const presetsHtml = presets
+      .map((p) => `<option value="${p.id}">${presetLabels[p.id] || p.label}</option>`)
+      .join('');
+
+    const matchingSys = systemVoices.filter((v) => /^(id|ar|en)/i.test(v.lang || '')).slice(0, 14);
+    const sysHtml = matchingSys.length
+      ? `<optgroup label="${sysGroupLabel}">${matchingSys
+          .map((v) => {
+            const safeVal = `voice:${String(v.voiceURI || v.name).replace(/"/g, '&quot;')}`;
+            const label = `${v.name} (${v.lang})`;
+            return `<option value="${safeVal}">${label.replace(/</g, '&lt;')}</option>`;
+          })
+          .join('')}</optgroup>`
+      : '';
+
+    sel.innerHTML = `<optgroup label="${styleGroupLabel}">${presetsHtml}</optgroup>${sysHtml}`;
+    if (Array.from(sel.options).some((o) => o.value === currentId)) {
+      sel.value = currentId;
+    } else {
+      sel.value = 'preset:natural';
+    }
+  }
+
+  function updateMapAudioBarUI(snapshot = null) {
+    const badge = document.getElementById('mapAudioStatusBadge');
+    const toggleBtn = document.getElementById('mapAudioToggleBtn');
+    const stopBtn = document.getElementById('mapStopBtn');
+    const dossierListenBtn = document.getElementById('dossierListenBtn');
+
+    const t = window.AryalaylI18n?.t || ((k) => k);
+    const pick = window.AryalaylI18n?.pick || ((a) => a);
+    const journey = getJourneys()[state.journeyIndex];
+    const stop = journey?.stops?.[state.stopIndex];
+
+    if (toggleBtn) {
+      toggleBtn.classList.toggle('active', state.audioEnabled);
+      toggleBtn.setAttribute('aria-pressed', String(state.audioEnabled));
+      const span = toggleBtn.querySelector('span');
+      if (span) span.textContent = state.audioEnabled ? t('map.audioOn') : t('map.audioOff');
+    }
+
+    if (stopBtn) {
+      stopBtn.disabled = !state.isPlaying && !state.isPaused && state.audioOwner === null;
+    }
+
+    if (dossierListenBtn) {
+      const audio = snapshot || window.AryalaylEbook?.getAudioState?.();
+      const singleActive = state.audioOwner === 'single' && audio && audio.status === 'playing';
+      dossierListenBtn.textContent = singleActive
+        ? pick('⏹ Hentikan Audio Titik', '⏹ إيقاف صوت المحطة', '⏹ Stop Stop Audio')
+        : t('map.listenStop');
+    }
+
+    if (!badge) return;
+    const audio = snapshot || window.AryalaylEbook?.getAudioState?.();
+    const isTtsPlayingHere = state.audioOwner !== null && audio && audio.status === 'playing';
+    const isTtsPausedHere = state.audioOwner !== null && audio && audio.status === 'paused';
+
+    badge.classList.toggle('is-playing', state.isPlaying || isTtsPlayingHere);
+    badge.classList.toggle('is-paused', state.isPaused || isTtsPausedHere);
+
+    if (state.isPaused || isTtsPausedHere) {
+      badge.textContent = stop
+        ? `${t('map.audioPaused')} · ${stop.order}/${journey.stops.length} ${stop.city}`
+        : t('map.audioPaused');
+    } else if (state.isPlaying || isTtsPlayingHere) {
+      const chunkNote =
+        isTtsPlayingHere && audio.totalChunks > 1
+          ? ` (${Math.min(audio.chunkIndex + 1, audio.totalChunks)}/${audio.totalChunks})`
+          : '';
+      const modeTag = state.audioEnabled ? '🔊 ' : '';
+      badge.textContent = stop
+        ? `${modeTag}${t('map.audioPlaying')} · ${stop.order}/${journey.stops.length} ${stop.city}${chunkNote}`
+        : t('map.audioPlaying');
+    } else {
+      badge.textContent = journey
+        ? `${t('map.audioReady')} · ${journey.name} (${journey.stops.length} ${t('map.point')})`
+        : t('map.audioReady');
+    }
+  }
+
+  function scheduleVisualAdvance(delayMs = 3800) {
+    clearAllTimers();
+    if (!state.isPlaying || state.isPaused) return;
+    state.advanceTimer = setTimeout(() => {
+      advanceRouteStep();
+    }, delayMs);
+  }
+
+  function advanceRouteStep() {
+    if (!state.isPlaying || state.isPaused) return;
+    const journey = getJourneys()[state.journeyIndex];
+    if (!journey) {
+      stopPlayback();
+      return;
+    }
+
+    const t = window.AryalaylI18n?.t || ((k) => k);
+    if (state.stopIndex < journey.stops.length - 1) {
+      state.stopIndex += 1;
+      renderJourney();
+      narrateCurrentStop({ autoAdvance: true });
+    } else {
+      stopPlayback();
+      const badge = document.getElementById('mapAudioStatusBadge');
+      if (badge) badge.textContent = `${t('map.audioDone')} · ${journey.name}`;
+      if (window.AryalaylToast) {
+        window.AryalaylToast(`${t('map.audioDone')} (${journey.name})`);
+      }
+    }
+  }
+
+  function narrateCurrentStop({ autoAdvance = false } = {}) {
+    clearAllTimers();
+    const journey = getJourneys()[state.journeyIndex];
+    const stop = journey?.stops?.[state.stopIndex];
+    if (!journey || !stop) return;
+
+    playArrivalChime(stop.order);
+
+    if (!state.audioEnabled) {
+      state.audioOwner = null;
+      window.AryalaylEbook?.stopAudio?.();
+      updateMapAudioBarUI();
+      if (autoAdvance) scheduleVisualAdvance(3400);
+      return;
+    }
+
+    const script = buildStopNarration(journey, stop);
+    const langCode = getNarrationLangCode();
+    const pointLabel = `${stop.order}/${journey.stops.length} · ${stop.city}`;
+
+    state.audioOwner = autoAdvance ? 'route' : 'single';
+    let startedOk = false;
+
+    if (window.AryalaylEbook?.speakText) {
+      startedOk = window.AryalaylEbook.speakText(script, langCode, {
+        label: pointLabel,
+        onComplete: () => {
+          clearAllTimers();
+          if (state.audioOwner === 'single') {
+            state.audioOwner = null;
+            updateMapAudioBarUI();
+            return;
+          }
+          if (state.isPlaying && !state.isPaused && autoAdvance) {
+            state.advanceTimer = setTimeout(() => advanceRouteStep(), 950);
+          }
+        }
+      });
+    }
+
+    updateMapAudioBarUI();
+
+    if (!startedOk) {
+      state.audioOwner = null;
+      if (autoAdvance) scheduleVisualAdvance(3800);
+      return;
+    }
+
+    // Fallback guard: if speechSynthesis fails synchronously / has 0 OS voices in headless mode
+    if (autoAdvance) {
+      state.fallbackGuardTimer = setTimeout(() => {
+        if (!state.isPlaying || state.isPaused) return;
+        const st = window.AryalaylEbook?.getAudioState?.();
+        const voices = window.speechSynthesis?.getVoices?.() || [];
+        const isSpeaking = Boolean(window.speechSynthesis?.speaking);
+        if (!st || st.status === 'idle' || (!isSpeaking && voices.length === 0)) {
+          window.AryalaylEbook?.stopAudio?.();
+          state.audioOwner = null;
+          scheduleVisualAdvance(3200);
+        }
+      }, 650);
+    }
+  }
+
+  function listenCurrentStop() {
+    const audio = window.AryalaylEbook?.getAudioState?.();
+    if (state.audioOwner === 'single' && audio && audio.status === 'playing') {
+      stopPlayback();
+      return;
+    }
+    stopPlayback();
+    state.audioEnabled = true;
+    narrateCurrentStop({ autoAdvance: false });
+  }
 
   function el(tag, attrs = {}, textContent = null) {
     const node = document.createElementNS(SVG_NS, tag);
@@ -73,10 +351,9 @@
     }
     viewportGroup.appendChild(graticule);
 
-    // Stylized World-of-Islam landmass silhouettes (Iberia, Europe, North/East Africa, Arabia, Levant, Anatolia, Persia, Central Asia, India, SE Asia & Nusantara)
+    // Stylized World-of-Islam landmass silhouettes
     const landGroup = el('g', { id: 'mapLandmasses' });
 
-    // Western Europe & Iberian Peninsula (Andalusia)
     landGroup.appendChild(
       el('path', {
         class: 'map-land',
@@ -84,7 +361,6 @@
       })
     );
 
-    // North Africa, Egypt & Horn of Africa (Maghrib, Cairo, Habasyah)
     landGroup.appendChild(
       el('path', {
         class: 'map-land-highlight',
@@ -92,7 +368,6 @@
       })
     );
 
-    // Anatolia, Levant, Mesopotamia, Persia & Central Asia
     landGroup.appendChild(
       el('path', {
         class: 'map-land-highlight',
@@ -100,7 +375,6 @@
       })
     );
 
-    // Arabian Peninsula (Hijaz, Makkah, Madinah, Yemen/Hadramaut)
     landGroup.appendChild(
       el('path', {
         class: 'map-land-highlight',
@@ -108,7 +382,6 @@
       })
     );
 
-    // Mainland Southeast Asia & Malay Peninsula
     landGroup.appendChild(
       el('path', {
         class: 'map-land',
@@ -116,29 +389,28 @@
       })
     );
 
-    // Nusantara Archipelago (Sumatra, Java, Kalimantan, Sulawesi)
     landGroup.appendChild(
       el('path', {
         class: 'map-land-highlight',
-        d: 'M 812 406 L 856 422 L 898 468 L 882 478 L 838 442 Z' // Sumatra (Samudra Pasai)
+        d: 'M 812 406 L 856 422 L 898 468 L 882 478 L 838 442 Z'
       })
     );
     landGroup.appendChild(
       el('path', {
         class: 'map-land-highlight',
-        d: 'M 902 476 L 976 484 L 986 498 L 908 494 Z' // Java (Demak)
+        d: 'M 902 476 L 976 484 L 986 498 L 908 494 Z'
       })
     );
     landGroup.appendChild(
       el('path', {
         class: 'map-land',
-        d: 'M 922 414 L 978 408 L 992 454 L 938 464 Z' // Kalimantan
+        d: 'M 922 414 L 978 408 L 992 454 L 938 464 Z'
       })
     );
     landGroup.appendChild(
       el('path', {
         class: 'map-land',
-        d: 'M 1004 428 L 1034 422 L 1024 468 L 1002 456 Z' // Sulawesi
+        d: 'M 1004 428 L 1034 422 L 1024 468 L 1002 456 Z'
       })
     );
 
@@ -265,6 +537,7 @@
 
     renderStepStrip(journey);
     renderDossier(journey, journey.stops[state.stopIndex]);
+    updateMapAudioBarUI();
   }
 
   function renderStepStrip(journey) {
@@ -325,6 +598,9 @@
         <button type="button" class="btn btn-primary" id="dossierReadKitabBtn">
           ${t('map.readKitab')}
         </button>
+        <button type="button" class="btn btn-secondary" id="dossierListenBtn">
+          ${t('map.listenStop')}
+        </button>
         <button type="button" class="btn btn-ghost-light" id="dossierShareBtn">
           ${t('map.shareQuote')}
         </button>
@@ -332,13 +608,18 @@
     `;
 
     const readBtn = document.getElementById('dossierReadKitabBtn');
+    const listenBtn = document.getElementById('dossierListenBtn');
     const shareBtn = document.getElementById('dossierShareBtn');
     if (readBtn) {
       readBtn.addEventListener('click', () => {
+        stopPlayback();
         if (window.AryalaylReader) {
           window.AryalaylReader.open(stop.kitabId, stop.volId);
         }
       });
+    }
+    if (listenBtn) {
+      listenBtn.addEventListener('click', listenCurrentStop);
     }
     if (shareBtn) {
       shareBtn.addEventListener('click', () => {
@@ -369,28 +650,53 @@
   }
 
   function togglePlayback() {
-    if (state.isPlaying) {
-      stopPlayback();
+    const journey = getJourneys()[state.journeyIndex];
+    if (!journey) return;
+
+    // Resume from paused state
+    if (state.isPaused) {
+      state.isPaused = false;
+      state.isPlaying = true;
+      updatePlayButton();
+      const resumed = state.audioEnabled && window.AryalaylEbook?.resumeAudio?.();
+      updateMapAudioBarUI();
+      if (!resumed) {
+        narrateCurrentStop({ autoAdvance: true });
+      }
       return;
     }
+
+    // Pause active playback & narration
+    if (state.isPlaying) {
+      state.isPlaying = false;
+      state.isPaused = true;
+      clearAllTimers();
+      window.AryalaylEbook?.pauseAudio?.();
+      updatePlayButton();
+      updateMapAudioBarUI();
+      return;
+    }
+
+    // Start fresh playback (restart from Stop 1 if already sitting at the final stop)
+    if (state.stopIndex >= journey.stops.length - 1) {
+      state.stopIndex = 0;
+      renderJourney();
+    }
+
     state.isPlaying = true;
+    state.isPaused = false;
     updatePlayButton();
-    const advance = () => {
-      const journey = getJourneys()[state.journeyIndex];
-      if (!journey) return;
-      const next = (state.stopIndex + 1) % journey.stops.length;
-      selectStop(next);
-    };
-    state.playTimer = setInterval(advance, 3200);
+    narrateCurrentStop({ autoAdvance: true });
   }
 
   function stopPlayback() {
     state.isPlaying = false;
-    if (state.playTimer) {
-      clearInterval(state.playTimer);
-      state.playTimer = null;
-    }
+    state.isPaused = false;
+    state.audioOwner = null;
+    clearAllTimers();
+    window.AryalaylEbook?.stopAudio?.();
     updatePlayButton();
+    updateMapAudioBarUI();
   }
 
   function updatePlayButton() {
@@ -440,11 +746,14 @@
   function rerender() {
     const svg = document.getElementById('historyMapSvg');
     if (!svg) return;
+    stopPlayback();
     renderJourneyTabs();
     renderMapBase(svg);
     applyTransform();
+    populateMapVoiceSelect();
     renderJourney();
     updatePlayButton();
+    updateMapAudioBarUI();
   }
 
   function initMapEngine() {
@@ -454,14 +763,53 @@
 
     renderJourneyTabs();
     renderMapBase(svg);
+    populateMapVoiceSelect();
     renderJourney();
     updatePlayButton();
+    updateMapAudioBarUI();
+
+    window.AryalaylEbook?.subscribeAudioState?.((snap) => {
+      populateMapVoiceSelect();
+      if (state.audioOwner !== null) {
+        updateMapAudioBarUI(snap);
+      }
+    });
+
+    if ('speechSynthesis' in window && typeof window.speechSynthesis.addEventListener === 'function') {
+      window.speechSynthesis.addEventListener('voiceschanged', populateMapVoiceSelect);
+    }
+
+    const voiceSelect = document.getElementById('mapVoiceSelect');
+    voiceSelect?.addEventListener('change', (e) => {
+      window.AryalaylEbook?.setVoice?.(e.target.value);
+      if (state.isPlaying && !state.isPaused && state.audioEnabled) {
+        narrateCurrentStop({ autoAdvance: true });
+      }
+    });
 
     // Playback & step buttons
     const playBtn = document.getElementById('mapPlayBtn');
+    const stopBtn = document.getElementById('mapStopBtn');
+    const audioToggleBtn = document.getElementById('mapAudioToggleBtn');
     const prevBtn = document.getElementById('mapPrevBtn');
     const nextBtn = document.getElementById('mapNextBtn');
     if (playBtn) playBtn.addEventListener('click', togglePlayback);
+    if (stopBtn) stopBtn.addEventListener('click', stopPlayback);
+    if (audioToggleBtn) {
+      audioToggleBtn.addEventListener('click', () => {
+        state.audioEnabled = !state.audioEnabled;
+        if (!state.audioEnabled) {
+          state.audioOwner = null;
+          window.AryalaylEbook?.stopAudio?.();
+          if (state.isPlaying && !state.isPaused) {
+            scheduleVisualAdvance(3200);
+          }
+        } else if (state.isPlaying && !state.isPaused) {
+          narrateCurrentStop({ autoAdvance: true });
+        }
+        updateMapAudioBarUI();
+      });
+    }
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
         stopPlayback();
@@ -513,6 +861,7 @@
   window.AryalaylMap = {
     init: initMapEngine,
     selectJourney,
+    stopPlayback,
     rerender
   };
 })();

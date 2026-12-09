@@ -599,6 +599,8 @@
 
     if (valid === 'peta-sejarah') {
       requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+    } else {
+      window.AryalaylMap?.stopPlayback?.();
     }
   }
 
