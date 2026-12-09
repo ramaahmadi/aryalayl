@@ -10,15 +10,16 @@
 (function () {
   // Pemilik web dapat mengisi tautan / rekening resmi di sini kapan saja:
   const ARYALAYL_DONATE_CONFIG = {
+    whatsappNumber: '08999700096',
+    whatsappDisplay: '0899-9700-096',
+    whatsappBaseUrl: 'https://wa.me/628999700096',
     instagramUrl: 'https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA==',
     instagramHandle: '@aryalayl',
-    qrisImageUrl: '', // Contoh: 'assets/images/qris-aryalayl.png'
-    saweriaUrl: '', // Contoh: 'https://saweria.co/aryalayl'
-    trakteerUrl: '', // Contoh: 'https://trakteer.id/aryalayl'
-    kofiUrl: '', // Contoh: 'https://ko-fi.com/aryalayl'
-    bankAccounts: [
-      // Contoh: { bank: 'BSI (Bank Syariah Indonesia)', number: '7123456789', holder: 'Aryalayl Indonesia' }
-    ]
+    qrisImageUrl: '',
+    saweriaUrl: '',
+    trakteerUrl: '',
+    kofiUrl: '',
+    bankAccounts: []
   };
 
   const state = {
@@ -45,13 +46,17 @@
     const sender = state.donorName.trim() || 'Hamba Allah';
     const noteLine = state.donorNote.trim() ? `\nDoa / Pesan: "${state.donorNote.trim()}"` : '';
     return (
-      `Assalamu'alaikum @aryalayl,\n` +
-      `Saya (${sender}) ingin mendukung keberlanjutan website Aryalayl (ارياليل):\n` +
+      `Assalamu'alaikum Admin Aryalayl,\n` +
+      `Saya (${sender}) ingin mendukung / berdonasi untuk pengembangan website Aryalayl (ارياليل):\n` +
       `• Jenis: ${freqLabel}\n` +
       `• Nominal: ${formatIdr(state.amountIdr)} (${formatUsdApprox(state.amountIdr)})\n` +
       `• Fokus: ${state.purpose}${noteLine}\n\n` +
-      `Mohon informasi rekening/QRIS tujuan resminya. Jazakumullahu khairan katsiran.`
+      `Mohon info metode transfer/QRIS tujuan resminya. Jazakumullahu khairan katsiran.`
     );
+  }
+
+  function buildWhatsappConfirmUrl() {
+    return `${ARYALAYL_DONATE_CONFIG.whatsappBaseUrl}?text=${encodeURIComponent(buildConfirmationText())}`;
   }
 
   function renderExternalChannels() {
@@ -98,31 +103,44 @@
       `
       : '';
 
-    if (links.length || qrisHtml || banksHtml) {
-      box.innerHTML = `
-        ${qrisHtml}
-        ${banksHtml}
-        ${links.length ? `<div class="donate-ext-links">${links.join('')}</div>` : ''}
-      `;
-      box.querySelectorAll('[data-copy-bank]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          navigator.clipboard?.writeText(btn.dataset.copyBank).then(() => {
-            if (window.AryalaylToast) window.AryalaylToast('Nomor rekening berhasil disalin.');
-          });
+    box.innerHTML = `
+      ${qrisHtml}
+      ${banksHtml}
+      <div class="donate-direct-ig-note">
+        <strong>Saluran Donasi &amp; Konfirmasi Resmi Aryalayl</strong>
+        <p style="margin-bottom:0.65rem;">
+          Donasi dan konfirmasi dukungan dapat dikirim langsung melalui <strong>WhatsApp</strong> atau <strong>DM Instagram</strong> resmi berikut:
+        </p>
+        <div class="donate-bank-list">
+          <div class="donate-bank-item">
+            <div>
+              <strong>WhatsApp Resmi Aryalayl</strong>
+              <span>${ARYALAYL_DONATE_CONFIG.whatsappNumber} (${ARYALAYL_DONATE_CONFIG.whatsappDisplay})</span>
+            </div>
+            <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+              <button type="button" class="btn-ghost-gold" data-copy-bank="${ARYALAYL_DONATE_CONFIG.whatsappNumber}">Salin No. WA</button>
+              <a href="${buildWhatsappConfirmUrl()}" id="donateWaQuickLink" target="_blank" rel="noopener noreferrer" class="btn-ghost-gold">Chat WA ↗</a>
+            </div>
+          </div>
+          <div class="donate-bank-item">
+            <div>
+              <strong>DM Instagram Resmi</strong>
+              <span>${ARYALAYL_DONATE_CONFIG.instagramHandle} · instagram.com/aryalayl</span>
+            </div>
+            <a href="${ARYALAYL_DONATE_CONFIG.instagramUrl}" target="_blank" rel="noopener noreferrer" class="btn-ghost-gold">Buka DM IG ↗</a>
+          </div>
+        </div>
+      </div>
+      ${links.length ? `<div class="donate-ext-links" style="margin-top:0.65rem;">${links.join('')}</div>` : ''}
+    `;
+
+    box.querySelectorAll('[data-copy-bank]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        navigator.clipboard?.writeText(btn.dataset.copyBank).then(() => {
+          if (window.AryalaylToast) window.AryalaylToast(`Disalin: ${btn.dataset.copyBank}`);
         });
       });
-    } else {
-      box.innerHTML = `
-        <div class="donate-direct-ig-note">
-          <strong>Saluran Resmi Terverifikasi (${ARYALAYL_DONATE_CONFIG.instagramHandle})</strong>
-          <p>
-            Untuk menjaga keamanan dan transparansi tanpa nomor rekening tiruan, penyaluran donasi &amp; wakaf
-            dikonfirmasi langsung melalui pesan resmi Instagram <strong>${ARYALAYL_DONATE_CONFIG.instagramHandle}</strong>
-            (tersedia QRIS / transfer bank sesuai respons admin resmi).
-          </p>
-        </div>
-      `;
-    }
+    });
   }
 
   function syncDonateUI() {
@@ -160,6 +178,16 @@
     const msgBox = document.getElementById('donateConfirmMessage');
     if (msgBox) {
       msgBox.value = buildConfirmationText();
+    }
+
+    const waConfirmBtn = document.getElementById('donateWaConfirmBtn');
+    if (waConfirmBtn) {
+      waConfirmBtn.href = buildWhatsappConfirmUrl();
+    }
+
+    const waQuickLink = document.getElementById('donateWaQuickLink');
+    if (waQuickLink) {
+      waQuickLink.href = buildWhatsappConfirmUrl();
     }
 
     const resultCard = document.getElementById('donateConfirmStage');
@@ -231,7 +259,7 @@
 
     ctx.fillStyle = '#e5c98f';
     ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('aryalayl.vercel.app  ·  @aryalayl', 540, 955);
+    ctx.fillText('aryalayl.vercel.app  ·  WA 08999700096  ·  @aryalayl', 540, 955);
 
     const a = document.createElement('a');
     a.download = `sahabat-ilmu-aryalayl-${Date.now()}.png`;
@@ -306,10 +334,12 @@
 
     document.getElementById('donateNameInput')?.addEventListener('input', (e) => {
       state.donorName = e.target.value;
+      syncDonateUI();
     });
 
     document.getElementById('donateNoteInput')?.addEventListener('input', (e) => {
       state.donorNote = e.target.value;
+      syncDonateUI();
     });
 
     document.getElementById('donateProceedBtn')?.addEventListener('click', () => {
@@ -325,7 +355,7 @@
     document.getElementById('donateCopyConfirmBtn')?.addEventListener('click', () => {
       navigator.clipboard?.writeText(buildConfirmationText()).then(() => {
         if (window.AryalaylToast) {
-          window.AryalaylToast('Pesan konfirmasi donasi disalin — siap dikirim ke DM @aryalayl!');
+          window.AryalaylToast('Pesan konfirmasi donasi disalin — siap dikirim ke WhatsApp 08999700096 atau DM @aryalayl!');
         }
       });
     });
