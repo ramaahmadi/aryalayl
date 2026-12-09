@@ -27,6 +27,7 @@
     spreadMode: 'spread', // 'spread' | 'single'
     isFullscreen: false,
     isZen: false,
+    audioBarOpen: true,
     pageIndex: 0,
     tocTab: 'chapters',
     searchQuery: '',
@@ -716,6 +717,8 @@
 
     const audioLabel =
       state.langMode === 'ar' ? '🔊 استماع' : state.langMode === 'en' ? '🔊 Listen' : '🔊 Dengarkan';
+    const pauseLabel =
+      state.langMode === 'ar' ? '⏸ إيقاف مؤقت' : state.langMode === 'en' ? '⏸ Pause' : '⏸ Pause';
     const volLabel = pageObj.volLabel || '';
 
     return `
@@ -723,7 +726,10 @@
         <span>${escapeHtml(bookTitle)}${volLabel ? ` · ${escapeHtml(volLabel)}` : ''}</span>
         ${
           pageObj.audioText
-            ? `<button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(pageObj.audioText)}" data-speak-lang="${pageObj.audioLang || 'id-ID'}">${audioLabel}</button>`
+            ? `<div class="gpb-page-audio-group">
+                <button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(pageObj.audioText)}" data-speak-lang="${pageObj.audioLang || 'id-ID'}" data-speak-page="${pageNumber}">${audioLabel}</button>
+                <button type="button" class="ebook-mini-btn gpb-inline-pause-btn" data-audio-pause title="Pause / Lanjutkan Audiobook">${pauseLabel}</button>
+              </div>`
             : ''
         }
       </div>
@@ -809,9 +815,25 @@
 
     spread.querySelectorAll('[data-speak-text]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        window.AryalaylEbook.speakText(btn.dataset.speakText, btn.dataset.speakLang || 'ar-SA');
+        const pageNum = btn.dataset.speakPage;
+        window.AryalaylEbook?.speakText?.(btn.dataset.speakText, btn.dataset.speakLang || 'ar-SA', {
+          label: pageNum ? `Hal. ${pageNum}` : ''
+        });
       });
     });
+
+    spread.querySelectorAll('[data-audio-pause]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const st = window.AryalaylEbook?.getAudioState?.();
+        if (!st || st.status === 'idle') {
+          playCurrentSpreadAudio();
+        } else {
+          window.AryalaylEbook?.togglePauseAudio?.();
+        }
+      });
+    });
+
+    syncAudioUI();
 
     if (prevBtn) prevBtn.disabled = state.pageIndex <= 0;
     if (nextBtn) nextBtn.disabled = state.pageIndex + step >= total;
@@ -1035,6 +1057,7 @@
     closePopoversAndDrawers();
     syncControlsUI();
 
+    if (typeof populateVoiceSelect === 'function') populateVoiceSelect();
     // Measure after modal layout frame is painted so exact spread dimensions are known!
     requestAnimationFrame(() => {
       paginateBookToViewport(kitab);
@@ -1051,8 +1074,146 @@
     });
   }
 
+  function populateVoiceSelect() {
+    const select = document.getElementById('gpbVoiceSelect');
+    if (!select || !window.AryalaylEbook?.getVoiceCatalog) return;
+
+    const preferredLang = state.langMode === 'ar' ? 'ar-SA' : state.langMode === 'en' ? 'en-US' : 'id-ID';
+    const { presets, systemVoices } = window.AryalaylEbook.getVoiceCatalog(preferredLang);
+    const savedId = window.AryalaylEbook.getVoiceId?.() || 'preset:natural';
+
+    const presetOptions = presets
+      .map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.label)}</option>`)
+      .join('');
+
+    const systemOptions = systemVoices
+      .map((v) => {
+        const val = `voice:${v.voiceURI || v.name}`;
+        return `<option value="${escapeHtml(val)}">${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`;
+      })
+      .join('');
+
+    select.innerHTML = `
+      <optgroup label="Karakter &amp; Gaya Suara">${presetOptions}</optgroup>
+      ${systemVoices.length ? `<optgroup label="Suara Perangkat (${systemVoices.length})">${systemOptions}</optgroup>` : ''}
+    `;
+
+    const hasSaved = Array.from(select.options).some((opt) => opt.value === savedId);
+    select.value = hasSaved ? savedId : 'preset:natural';
+  }
+
+  function playCurrentSpreadAudio() {
+    const kitab = findKitab(state.kitabId);
+    if (!kitab || !window.AryalaylEbook?.speakText) return;
+
+    const twoPage = isTwoPageSpreadActive();
+    const leftPage = state.pages[state.pageIndex];
+    const rightPage = twoPage ? state.pages[state.pageIndex + 1] : null;
+
+    const queue = [];
+    if (leftPage?.audioText) {
+      queue.push({
+        text: leftPage.audioText,
+        lang: leftPage.audioLang || 'id-ID',
+        label: `Hal. ${state.pageIndex + 1}`
+      });
+    }
+    if (rightPage?.audioText) {
+      queue.push({
+        text: rightPage.audioText,
+        lang: rightPage.audioLang || 'id-ID',
+        label: `Hal. ${state.pageIndex + 2}`
+      });
+    }
+
+    if (!queue.length) {
+      queue.push({
+        text: `${kitab.title}. ${kitab.summary || ''}`,
+        lang: 'id-ID',
+        label: `Sampul`
+      });
+    }
+
+    const playStep = (idx) => {
+      const item = queue[idx];
+      if (!item) return;
+      window.AryalaylEbook.speakText(item.text, item.lang, {
+        label: item.label,
+        onComplete: idx + 1 < queue.length ? () => playStep(idx + 1) : null
+      });
+    };
+
+    playStep(0);
+  }
+
+  function syncAudioUI(snapshot) {
+    const audio = snapshot || window.AryalaylEbook?.getAudioState?.() || {
+      status: 'idle',
+      label: '',
+      chunkIndex: 0,
+      totalChunks: 0
+    };
+
+    const statusBadge = document.getElementById('gpbAudioStatusBadge');
+    const playBtn = document.getElementById('gpbAudioPlayBtn');
+    const pauseBtn = document.getElementById('gpbAudioPauseBtn');
+    const stopBtn = document.getElementById('gpbAudioStopBtn');
+    const zenPauseBtn = document.getElementById('gpbZenPauseBtn');
+    const audioBar = document.getElementById('gpbAudioBar');
+    const audioToggleBtn = document.getElementById('gpbAudioToggleBtn');
+
+    if (audioBar) audioBar.classList.toggle('open', state.audioBarOpen);
+    if (audioToggleBtn) {
+      audioToggleBtn.classList.toggle('active', state.audioBarOpen);
+      audioToggleBtn.setAttribute('aria-expanded', String(state.audioBarOpen));
+    }
+
+    if (statusBadge) {
+      statusBadge.classList.toggle('is-playing', audio.status === 'playing');
+      statusBadge.classList.toggle('is-paused', audio.status === 'paused');
+      if (audio.status === 'playing') {
+        const cur = Math.min(audio.chunkIndex + 1, Math.max(1, audio.totalChunks));
+        const tot = Math.max(1, audio.totalChunks);
+        statusBadge.textContent = `${audio.label ? `${audio.label} · ` : ''}Memutar (${cur}/${tot})`;
+      } else if (audio.status === 'paused') {
+        statusBadge.textContent = `${audio.label ? `${audio.label} · ` : ''}Dijeda (Paused)`;
+      } else {
+        statusBadge.textContent = `Siap dibacakan · Hal. ${state.pageIndex + 1}`;
+      }
+    }
+
+    if (playBtn) {
+      const span = playBtn.querySelector('span');
+      if (span) span.textContent = audio.status === 'paused' ? 'Lanjut' : 'Putar';
+      playBtn.title = audio.status === 'paused' ? 'Lanjutkan pembacaan audiobook' : 'Putar audiobook halaman ini';
+    }
+
+    if (pauseBtn) {
+      pauseBtn.disabled = audio.status === 'idle';
+      pauseBtn.classList.toggle('active', audio.status === 'paused');
+      pauseBtn.setAttribute('aria-pressed', String(audio.status === 'paused'));
+      const span = pauseBtn.querySelector('span');
+      if (span) span.textContent = audio.status === 'paused' ? 'Dijeda' : 'Pause';
+    }
+
+    if (stopBtn) {
+      stopBtn.disabled = audio.status === 'idle';
+    }
+
+    if (zenPauseBtn) {
+      zenPauseBtn.textContent =
+        audio.status === 'playing' ? '⏸ Pause Audio' : audio.status === 'paused' ? '▶ Lanjut Audio' : '▶ Putar Audio';
+    }
+
+    document.querySelectorAll('.gpb-inline-pause-btn').forEach((btn) => {
+      btn.disabled = audio.status === 'idle';
+      btn.classList.toggle('active', audio.status === 'paused');
+      btn.textContent = audio.status === 'paused' ? '▶ Lanjut' : '⏸ Pause';
+    });
+  }
+
   function close() {
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    window.AryalaylEbook?.stopAudio?.();
     closePopoversAndDrawers();
 
     const nativeEl = document.fullscreenElement || document.webkitFullscreenElement;
@@ -1076,10 +1237,57 @@
   function init() {
     loadPrefs();
     loadKitabManifest();
+    populateVoiceSelect();
+    syncAudioUI();
+
+    window.AryalaylEbook?.subscribeAudioState?.((snap) => {
+      populateVoiceSelect();
+      syncAudioUI(snap);
+    });
 
     document.getElementById('readerCloseBtn')?.addEventListener('click', close);
     document.getElementById('gpbPrevBtn')?.addEventListener('click', () => turnPage(-1));
     document.getElementById('gpbNextBtn')?.addEventListener('click', () => turnPage(1));
+
+    document.getElementById('gpbAudioToggleBtn')?.addEventListener('click', () => {
+      state.audioBarOpen = !state.audioBarOpen;
+      syncAudioUI();
+      renderBookSpread(true);
+    });
+
+    document.getElementById('gpbAudioPlayBtn')?.addEventListener('click', () => {
+      const st = window.AryalaylEbook?.getAudioState?.();
+      if (st && st.status === 'paused') {
+        window.AryalaylEbook.resumeAudio();
+      } else {
+        playCurrentSpreadAudio();
+      }
+    });
+
+    document.getElementById('gpbAudioPauseBtn')?.addEventListener('click', () => {
+      window.AryalaylEbook?.togglePauseAudio?.();
+    });
+
+    document.getElementById('gpbAudioStopBtn')?.addEventListener('click', () => {
+      window.AryalaylEbook?.stopAudio?.();
+    });
+
+    document.getElementById('gpbVoiceSelect')?.addEventListener('change', (e) => {
+      window.AryalaylEbook?.setVoice?.(e.target.value);
+      if (window.AryalaylToast) {
+        const chosenText = e.target.options[e.target.selectedIndex]?.text || 'Suara diperbarui';
+        window.AryalaylToast(`Suara audiobook: ${chosenText}`);
+      }
+    });
+
+    document.getElementById('gpbZenPauseBtn')?.addEventListener('click', () => {
+      const st = window.AryalaylEbook?.getAudioState?.();
+      if (!st || st.status === 'idle') {
+        playCurrentSpreadAudio();
+      } else {
+        window.AryalaylEbook?.togglePauseAudio?.();
+      }
+    });
 
     document.getElementById('gpbFullscreenBtn')?.addEventListener('click', () => toggleFullscreen());
     document.getElementById('gpbZenBtn')?.addEventListener('click', () => toggleZenMode());
@@ -1109,6 +1317,7 @@
     document.getElementById('gpbLangSelect')?.addEventListener('change', (e) => {
       state.langMode = e.target.value;
       savePrefs();
+      populateVoiceSelect();
       renderBookSpread(true);
     });
 

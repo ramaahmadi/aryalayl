@@ -421,17 +421,316 @@
     return { paragraphs, translatedLive: true };
   }
 
-  /* ---------- Web Speech API Audio Pronunciation ---------- */
-  function speakText(text, langCode = 'ar-SA') {
-    if (!('speechSynthesis' in window) || !text) {
-      if (window.AryalaylToast) window.AryalaylToast('Browser ini belum mendukung pembacaan audio suara.');
+  /* ---------- Audiobook Web Speech API Engine (Voice Selection + Pause/Resume) ---------- */
+  const AUDIO_VOICE_KEY = 'aryalayl_audio_voice_v1';
+
+  const VOICE_PRESETS = [
+    { id: 'preset:natural', label: 'Suara Standar (Seimbang · 1.0×)', pitch: 1.0, rateMult: 1.0, genderHint: 'any' },
+    { id: 'preset:qari', label: 'Suara Berat / Qari (Dalam · 0.88×)', pitch: 0.82, rateMult: 0.88, genderHint: 'male' },
+    { id: 'preset:soft', label: 'Suara Lembut & Jernih (Cerah · 0.96×)', pitch: 1.15, rateMult: 0.96, genderHint: 'female' },
+    { id: 'preset:tartil', label: 'Narasi Tartil & Khidmat (0.78×)', pitch: 0.95, rateMult: 0.78, genderHint: 'any' },
+    { id: 'preset:brisk', label: 'Baca Cepat / Ringkas (1.22×)', pitch: 1.02, rateMult: 1.22, genderHint: 'any' }
+  ];
+
+  function loadSavedVoiceId() {
+    try {
+      return localStorage.getItem(AUDIO_VOICE_KEY) || 'preset:natural';
+    } catch {
+      return 'preset:natural';
+    }
+  }
+
+  const audioState = {
+    status: 'idle', // 'idle' | 'playing' | 'paused'
+    text: '',
+    lang: 'id-ID',
+    label: '',
+    chunks: [],
+    chunkIndex: 0,
+    voiceId: loadSavedVoiceId(),
+    sessionId: 0,
+    onComplete: null
+  };
+
+  const audioListeners = new Set();
+
+  function notifyAudioState() {
+    const snapshot = getAudioState();
+    audioListeners.forEach((fn) => {
+      try {
+        fn(snapshot);
+      } catch {}
+    });
+  }
+
+  function getAudioState() {
+    return {
+      status: audioState.status,
+      lang: audioState.lang,
+      label: audioState.label,
+      voiceId: audioState.voiceId,
+      chunkIndex: audioState.chunkIndex,
+      totalChunks: audioState.chunks.length
+    };
+  }
+
+  function subscribeAudioState(fn) {
+    if (typeof fn !== 'function') return () => {};
+    audioListeners.add(fn);
+    return () => audioListeners.delete(fn);
+  }
+
+  function getSystemVoices() {
+    if (!('speechSynthesis' in window)) return [];
+    try {
+      return window.speechSynthesis.getVoices() || [];
+    } catch {
+      return [];
+    }
+  }
+
+  function getVoiceCatalog(preferredLang = 'id-ID') {
+    const langPrefix = String(preferredLang || 'id').toLowerCase().split('-')[0];
+    const voices = getSystemVoices().slice();
+    voices.sort((a, b) => {
+      const aLang = (a.lang || '').toLowerCase();
+      const bLang = (b.lang || '').toLowerCase();
+      const aScore = aLang.startsWith(langPrefix) ? 0 : /^(id|ar|en)/.test(aLang) ? 1 : 2;
+      const bScore = bLang.startsWith(langPrefix) ? 0 : /^(id|ar|en)/.test(bLang) ? 1 : 2;
+      if (aScore !== bScore) return aScore - bScore;
+      return (a.name || '').localeCompare(b.name || '');
+    });
+    return {
+      presets: VOICE_PRESETS,
+      systemVoices: voices
+    };
+  }
+
+  function pickVoiceForUtterance(langCode, voiceId) {
+    const voices = getSystemVoices();
+    const targetPrefix = String(langCode || 'id').toLowerCase().split('-')[0];
+
+    if (voiceId && voiceId.startsWith('voice:')) {
+      const uri = voiceId.slice(6);
+      const exact = voices.find((v) => v.voiceURI === uri || v.name === uri);
+      if (exact) {
+        return { voice: exact, preset: VOICE_PRESETS[0], useVoiceLang: true };
+      }
+    }
+
+    const preset = VOICE_PRESETS.find((p) => p.id === voiceId) || VOICE_PRESETS[0];
+    const langMatches = voices.filter((v) => (v.lang || '').toLowerCase().startsWith(targetPrefix));
+    let chosen = langMatches[0] || null;
+
+    if (langMatches.length > 1 && preset.genderHint !== 'any') {
+      const hintRegex =
+        preset.genderHint === 'male'
+          ? /\b(male|man|daniel|david|mark|alex|maged|tarik|ardi|damar|pria|boy)\b/i
+          : /\b(female|woman|samantha|zira|karen|gadis|siti|laila|salma|wanita|girl)\b/i;
+      const hinted = langMatches.find((v) => hintRegex.test(v.name || ''));
+      if (hinted) chosen = hinted;
+    }
+
+    return { voice: chosen, preset, useVoiceLang: false };
+  }
+
+  function splitIntoChunks(text) {
+    const normalized = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!normalized) return [];
+    const rawParts = normalized.split(/(?<=[.!?؟؛\n])\s+/);
+    const chunks = [];
+    let buffer = '';
+
+    for (const part of rawParts) {
+      if (!part) continue;
+      if (part.length > 190) {
+        if (buffer) {
+          chunks.push(buffer);
+          buffer = '';
+        }
+        const subParts = part.split(/(?<=[,;،:])\s+/);
+        let subBuf = '';
+        for (const sp of subParts) {
+          if ((subBuf + ' ' + sp).trim().length <= 190) {
+            subBuf = (subBuf + ' ' + sp).trim();
+          } else {
+            if (subBuf) chunks.push(subBuf);
+            subBuf = sp;
+          }
+        }
+        if (subBuf) chunks.push(subBuf);
+      } else if ((buffer + ' ' + part).trim().length <= 190) {
+        buffer = (buffer + ' ' + part).trim();
+      } else {
+        if (buffer) chunks.push(buffer);
+        buffer = part;
+      }
+    }
+    if (buffer) chunks.push(buffer);
+    return chunks;
+  }
+
+  function speakCurrentChunk(sessionId) {
+    if (sessionId !== audioState.sessionId || audioState.status !== 'playing') return;
+    if (!('speechSynthesis' in window)) return;
+
+    const chunkText = audioState.chunks[audioState.chunkIndex];
+    if (!chunkText) {
+      const doneCb = audioState.onComplete;
+      audioState.status = 'idle';
+      audioState.chunks = [];
+      audioState.chunkIndex = 0;
+      audioState.onComplete = null;
+      notifyAudioState();
+      if (typeof doneCb === 'function') doneCb();
       return;
     }
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = langCode;
-    utter.rate = langCode.startsWith('ar') ? 0.88 : 0.96;
+
+    const utter = new SpeechSynthesisUtterance(chunkText);
+    const { voice, preset, useVoiceLang } = pickVoiceForUtterance(audioState.lang, audioState.voiceId);
+    if (voice) utter.voice = voice;
+    utter.lang = useVoiceLang && voice?.lang ? voice.lang : audioState.lang;
+    const baseRate = String(utter.lang).startsWith('ar') ? 0.9 : 0.98;
+    utter.rate = Math.max(0.6, Math.min(1.5, baseRate * (preset?.rateMult || 1)));
+    utter.pitch = preset?.pitch || 1.0;
+
+    utter.onend = () => {
+      if (sessionId !== audioState.sessionId || audioState.status !== 'playing') return;
+      audioState.chunkIndex += 1;
+      if (audioState.chunkIndex < audioState.chunks.length) {
+        notifyAudioState();
+        speakCurrentChunk(sessionId);
+      } else {
+        const doneCb = audioState.onComplete;
+        audioState.status = 'idle';
+        audioState.chunks = [];
+        audioState.chunkIndex = 0;
+        audioState.onComplete = null;
+        notifyAudioState();
+        if (typeof doneCb === 'function') doneCb();
+      }
+    };
+
+    utter.onerror = (ev) => {
+      if (sessionId !== audioState.sessionId) return;
+      if (ev?.error === 'interrupted' || ev?.error === 'canceled') return;
+      audioState.status = 'idle';
+      audioState.chunks = [];
+      audioState.chunkIndex = 0;
+      audioState.onComplete = null;
+      notifyAudioState();
+    };
+
+    notifyAudioState();
     window.speechSynthesis.speak(utter);
+  }
+
+  function speakText(text, langCode = 'ar-SA', opts = {}) {
+    if (!('speechSynthesis' in window) || !text) {
+      if (window.AryalaylToast) window.AryalaylToast('Browser ini belum mendukung pembacaan audio suara.');
+      return false;
+    }
+
+    const chunks = splitIntoChunks(text);
+    if (!chunks.length) return false;
+
+    audioState.sessionId += 1;
+    const session = audioState.sessionId;
+    try {
+      window.speechSynthesis.cancel();
+    } catch {}
+
+    audioState.status = 'playing';
+    audioState.text = text;
+    audioState.lang = langCode || 'id-ID';
+    audioState.label = opts.label || '';
+    audioState.chunks = chunks;
+    audioState.chunkIndex = 0;
+    audioState.onComplete = typeof opts.onComplete === 'function' ? opts.onComplete : null;
+
+    speakCurrentChunk(session);
+    return true;
+  }
+
+  function pauseAudio() {
+    if (audioState.status !== 'playing') return false;
+    audioState.status = 'paused';
+    if ('speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.pause();
+      } catch {}
+    }
+    notifyAudioState();
+    return true;
+  }
+
+  function resumeAudio() {
+    if (audioState.status !== 'paused') return false;
+    audioState.status = 'playing';
+    notifyAudioState();
+    if ('speechSynthesis' in window) {
+      try {
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        } else if (!window.speechSynthesis.speaking && audioState.chunks.length) {
+          speakCurrentChunk(audioState.sessionId);
+        }
+      } catch {
+        if (audioState.chunks.length) speakCurrentChunk(audioState.sessionId);
+      }
+    }
+    return true;
+  }
+
+  function togglePauseAudio() {
+    if (audioState.status === 'playing') return pauseAudio();
+    if (audioState.status === 'paused') return resumeAudio();
+    return false;
+  }
+
+  function stopAudio() {
+    audioState.sessionId += 1;
+    audioState.status = 'idle';
+    audioState.chunks = [];
+    audioState.chunkIndex = 0;
+    audioState.onComplete = null;
+    if ('speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {}
+    }
+    notifyAudioState();
+  }
+
+  function setVoice(voiceId) {
+    audioState.voiceId = voiceId || 'preset:natural';
+    try {
+      localStorage.setItem(AUDIO_VOICE_KEY, audioState.voiceId);
+    } catch {}
+    notifyAudioState();
+
+    if (audioState.status === 'playing' && audioState.chunks.length) {
+      audioState.sessionId += 1;
+      const session = audioState.sessionId;
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch {}
+      }
+      speakCurrentChunk(session);
+    }
+  }
+
+  function getVoiceId() {
+    return audioState.voiceId;
+  }
+
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.addEventListener('voiceschanged', () => notifyAudioState());
+    } catch {
+      window.speechSynthesis.onvoiceschanged = () => notifyAudioState();
+    }
   }
 
   /* ---------- Pure-JS ZIP Store & Standards-Compliant EPUB 3.0 Generator ---------- */
@@ -766,6 +1065,15 @@
     translateLoadedPage,
     analyzeWords,
     speakText,
+    pauseAudio,
+    resumeAudio,
+    togglePauseAudio,
+    stopAudio,
+    setVoice,
+    getVoiceId,
+    getVoiceCatalog,
+    getAudioState,
+    subscribeAudioState,
     exportEpub,
     exportHtmlEbook
   };
