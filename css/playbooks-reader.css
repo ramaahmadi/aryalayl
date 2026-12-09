@@ -870,6 +870,12 @@
   margin: 0 auto;
 }
 
+.gpb-book-plate img[src$=".svg"] {
+  object-fit: contain;
+  background: #f7efdc;
+  max-height: 204px;
+}
+
 .gpb-book-plate figcaption {
   font-family: var(--font-sans);
   font-size: 0.72rem;

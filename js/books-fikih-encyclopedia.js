@@ -1043,4 +1043,33 @@
       ]
     }
   ]);
+
+  /* Attach clear instructional movement diagrams to ritual movement chapters in Fikih Empat Madzhab */
+  const movementPlatesByVol = {
+    'fm-1': {
+      1: P.fiqhGerakanShalat,
+      2: P.fiqhFormasiJamaah,
+      4: P.fiqhGerakanWudhu,
+      5: P.fiqhGerakanTayammum,
+      7: P.fiqhGerakanShalat,
+      8: P.fiqhGerakanSujud,
+      9: P.fiqhFormasiJamaah
+    },
+    'fm-2': {
+      1: P.fiqhGerakanThawafSai,
+      8: P.fiqhGerakanThawafSai
+    }
+  };
+
+  Object.keys(movementPlatesByVol).forEach((volId) => {
+    const chs = store[volId]?.chapters;
+    if (!Array.isArray(chs)) return;
+    const map = movementPlatesByVol[volId];
+    Object.keys(map).forEach((idxStr) => {
+      const idx = Number(idxStr);
+      if (chs[idx] && map[idxStr]) {
+        chs[idx].plate = map[idxStr];
+      }
+    });
+  });
 })();

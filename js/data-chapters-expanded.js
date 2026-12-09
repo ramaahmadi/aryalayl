@@ -62,6 +62,54 @@
         ar: 'لوحة توضيحية · صحن المدرسة الإسلامية العتيقة حيث تُعقد حلقات العلم',
         en: 'Illustration · Classical Madrasa Courtyard Where Scholarly Circles Flourished Across Centuries'
       }
+    },
+    fiqhGerakanWudhu: {
+      src: 'assets/images/illustrations/fiqh-gerakan-wudhu.svg',
+      caption: {
+        id: 'Diagram Gerakan Ibadah · Urutan 6 Rukun & Tahapan Wudhu dalam Empat Madzhab',
+        ar: 'رسم توضيحي · خطوات الوضوء الست وأركانه في المذاهب الأربعة',
+        en: 'Diagram · The Six Sequential Movements & Pillars of Ablution (Wudu)'
+      }
+    },
+    fiqhGerakanTayammum: {
+      src: 'assets/images/illustrations/fiqh-gerakan-tayammum.svg',
+      caption: {
+        id: 'Diagram Gerakan Ibadah · Tata Cara Tayammum & Mengusap Khuff saat Udzur/Safar',
+        ar: 'رسم توضيحي · كيفية التيمم والمسح على الخفين عند العذر والسفر',
+        en: 'Diagram · Dry Ablution (Tayammum) & Wiping Over Leather Socks (Khuff)'
+      }
+    },
+    fiqhGerakanShalat: {
+      src: 'assets/images/illustrations/fiqh-gerakan-shalat.svg',
+      caption: {
+        id: 'Diagram Gerakan Ibadah · Rangkaian Posisi Utama Shalat dari Takbir hingga Salam',
+        ar: 'رسم توضيحي · صفة حركات الصلاة الأساسية من التكبير إلى السلام',
+        en: 'Diagram · Core Postures of Prayer from Opening Takbir to Closing Salutation'
+      }
+    },
+    fiqhGerakanSujud: {
+      src: 'assets/images/illustrations/fiqh-gerakan-sujud.svg',
+      caption: {
+        id: 'Diagram Gerakan Ibadah · Posisi 7 Anggota Sujud & Letak Waktu Sujud Sahwi',
+        ar: 'رسم توضيحي · أعضاء السجود السبعة ومواضع سجود السهو في المذاهب',
+        en: 'Diagram · Seven Contact Points of Prostration & Timing of Sujud Sahwi'
+      }
+    },
+    fiqhFormasiJamaah: {
+      src: 'assets/images/illustrations/fiqh-formasi-jamaah.svg',
+      caption: {
+        id: 'Diagram Gerakan Ibadah · Formasi Shaf Shalat Berjamaah & Empat Takbir Shalat Jenazah',
+        ar: 'رسم توضيحي · صفوف صلاة الجماعة وهيئة تكبيرات صلاة الجنازة',
+        en: 'Diagram · Congregational Prayer Rows & Four-Takbir Funeral Prayer Layout'
+      }
+    },
+    fiqhGerakanThawafSai: {
+      src: 'assets/images/illustrations/fiqh-gerakan-thawaf-sai.svg',
+      caption: {
+        id: 'Diagram Gerakan Manasik · Arah Thawaf 7 Putaran Ka’bah & Lintasan Sa’i Shafa–Marwah',
+        ar: 'رسم توضيحي · مسار الطواف حول الكعبة المشرفة والسعي بين الصفا والمروة',
+        en: 'Diagram · Counter-Clockwise Tawaf Around the Ka’bah & Seven-Lap Sa’i Path'
+      }
     }
   };
 

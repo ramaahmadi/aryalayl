@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img" aria-label="Ilustrasi Sederhana Tujuh Anggota Sujud dan Sujud Sahwi">
+  <rect width="760" height="320" rx="12" fill="#f7efdc" />
+  <rect x="8" y="8" width="744" height="304" rx="9" fill="none" stroke="#b6893e" stroke-width="1.5" stroke-opacity="0.55" />
+
+  <text x="380" y="34" text-anchor="middle" fill="#182428" font-family="Georgia, serif" font-size="17" font-weight="700">Diagram 7 Anggota Sujud Sempurna &amp; Sujud Sahwi</text>
+  <text x="380" y="52" text-anchor="middle" fill="#7d5618" font-family="sans-serif" font-size="11" font-weight="600">Sabda Nabi ﷺ: “Aku diperintahkan sujud di atas tujuh tulang...” (HR. Al-Bukhari &amp; Muslim)</text>
+
+  <!-- Left Panel: Large Annotated Sujud Posture -->
+  <g transform="translate(26,72)">
+    <rect width="420" height="205" rx="10" fill="#ffffff" stroke="#d5c095" stroke-width="1.3" />
+    <text x="210" y="24" text-anchor="middle" fill="#182428" font-family="sans-serif" font-size="12" font-weight="700">Posisi 7 Titik Tumpuan Sujud (Lengan Tidak Menempel Lantai)</text>
+
+    <!-- Floor line -->
+    <line x1="34" y1="158" x2="386" y2="158" stroke="#b6893e" stroke-width="2" />
+
+    <!-- Prostrating silhouette (facing left) -->
+    <circle cx="96" cy="144" r="12" fill="#1b3b44" />
+    <!-- Spine curved smoothly upward from head to hips then down to knees & toes -->
+    <path d="M107,138 Q165,78 242,102 L248,150 L318,150" stroke="#1b3b44" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    <!-- Forearm elevated above floor, palm flat -->
+    <path d="M150,104 L132,130 L114,151" stroke="#3a7d8c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+    <!-- Callout Markers -->
+    <!-- 1. Dahi & Hidung -->
+    <circle cx="90" cy="155" r="7" fill="#c69749" />
+    <text x="90" y="158.5" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="9" font-weight="700">1</text>
+    <text x="72" y="177" text-anchor="middle" fill="#182428" font-family="sans-serif" font-size="9.5" font-weight="700">Dahi &amp; Hidung</text>
+
+    <!-- 2-3. Kedua Telapak Tangan -->
+    <circle cx="118" cy="155" r="7" fill="#3a7d8c" />
+    <text x="118" y="158.5" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="9" font-weight="700">2-3</text>
+    <text x="150" y="177" text-anchor="middle" fill="#182428" font-family="sans-serif" font-size="9.5" font-weight="700">2 Telapak Tangan</text>
+
+    <!-- 4-5. Kedua Lutut -->
+    <circle cx="248" cy="155" r="7" fill="#c69749" />
+    <text x="248" y="158.5" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="9" font-weight="700">4-5</text>
+    <text x="248" y="177" text-anchor="middle" fill="#182428" font-family="sans-serif" font-size="9.5" font-weight="700">2 Lutut</text>
+
+    <!-- 6-7. Kedua Ujung Jari Kaki -->
+    <circle cx="322" cy="155" r="7" fill="#3a7d8c" />
+    <text x="322" y="158.5" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="9" font-weight="700">6-7</text>
+    <text x="342" y="177" text-anchor="middle" fill="#182428" font-family="sans-serif" font-size="9.5" font-weight="700">2 Ujung Jari Kaki</text>
+
+    <!-- Elbow lifted note -->
+    <text x="172" y="64" text-anchor="middle" fill="#7d5618" font-family="sans-serif" font-size="9.5" font-weight="600">Siku diangkat &amp; direnggangkan dari lambung</text>
+  </g>
+
+  <!-- Right Panel: Letak Sujud Sahwi -->
+  <g transform="translate(464,72)">
+    <rect width="270" height="205" rx="10" fill="#ffffff" stroke="#d5c095" stroke-width="1.3" />
+    <text x="135" y="24" text-anchor="middle" fill="#182428" font-family="sans-serif" font-size="12" font-weight="700">Posisi Waktu Sujud Sahwi (2× Sujud)</text>
+
+    <rect x="16" y="42" width="238" height="44" rx="7" fill="#f7efdc" stroke="#d5c095" />
+    <text x="26" y="60" fill="#8c5e19" font-family="sans-serif" font-size="10.5" font-weight="700">Syafi’i (Qabliyah): Sebelum Salam</text>
+    <text x="26" y="75" fill="#435054" font-family="sans-serif" font-size="9.5">2× sujud setelah tasyahud akhir sebelum salam</text>
+
+    <rect x="16" y="96" width="238" height="44" rx="7" fill="#eef5f6" stroke="#8cb6bf" />
+    <text x="26" y="114" fill="#235763" font-family="sans-serif" font-size="10.5" font-weight="700">Hanafi (Ba’diyah): Sesudah Salam</text>
+    <text x="26" y="129" fill="#435054" font-family="sans-serif" font-size="9.5">Salam kanan → 2× sujud sahwi → tasyahud &amp; salam</text>
+
+    <rect x="16" y="150" width="238" height="44" rx="7" fill="#faf6ec" stroke="#d5c095" />
+    <text x="26" y="168" fill="#182428" font-family="sans-serif" font-size="10.5" font-weight="700">Maliki &amp; Hanbali: Rinci Sebabnya</text>
+    <text x="26" y="183" fill="#435054" font-family="sans-serif" font-size="9.5">Kurang → sebelum salam · Tambah → sesudah salam</text>
+  </g>
+
+  <text x="380" y="298" text-anchor="middle" fill="#6b5839" font-family="sans-serif" font-size="10" font-style="italic">Sujud Tilawah dilakukan 1× sujud saat membaca/mendengar ayat sajdah, dengan posisi sama seperti sujud shalat.</text>
+</svg>
