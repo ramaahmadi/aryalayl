@@ -425,18 +425,19 @@
   const AUDIO_VOICE_KEY = 'aryalayl_audio_voice_v1';
 
   const VOICE_PRESETS = [
+    { id: 'preset:story', label: 'Pencerita Kisah (Hangat & Nyaman · 0.92×)', pitch: 0.98, rateMult: 0.92, genderHint: 'any' },
     { id: 'preset:natural', label: 'Suara Standar (Seimbang · 1.0×)', pitch: 1.0, rateMult: 1.0, genderHint: 'any' },
-    { id: 'preset:qari', label: 'Suara Berat / Qari (Dalam · 0.88×)', pitch: 0.82, rateMult: 0.88, genderHint: 'male' },
-    { id: 'preset:soft', label: 'Suara Lembut & Jernih (Cerah · 0.96×)', pitch: 1.15, rateMult: 0.96, genderHint: 'female' },
+    { id: 'preset:qari', label: 'Suara Berat / Qari (Dalam · 0.88×)', pitch: 0.84, rateMult: 0.88, genderHint: 'male' },
+    { id: 'preset:soft', label: 'Suara Lembut & Jernih (Cerah · 0.96×)', pitch: 1.12, rateMult: 0.96, genderHint: 'female' },
     { id: 'preset:tartil', label: 'Narasi Tartil & Khidmat (0.78×)', pitch: 0.95, rateMult: 0.78, genderHint: 'any' },
     { id: 'preset:brisk', label: 'Baca Cepat / Ringkas (1.22×)', pitch: 1.02, rateMult: 1.22, genderHint: 'any' }
   ];
 
   function loadSavedVoiceId() {
     try {
-      return localStorage.getItem(AUDIO_VOICE_KEY) || 'preset:natural';
+      return localStorage.getItem(AUDIO_VOICE_KEY) || 'preset:story';
     } catch {
-      return 'preset:natural';
+      return 'preset:story';
     }
   }
 
@@ -451,6 +452,135 @@
     sessionId: 0,
     onComplete: null
   };
+
+  let chunkGapTimer = null;
+
+  function clearChunkGapTimer() {
+    if (chunkGapTimer) {
+      clearTimeout(chunkGapTimer);
+      chunkGapTimer = null;
+    }
+  }
+
+  function normalizeSpeechText(rawText, langCode = 'id-ID') {
+    let out = String(rawText || '').trim();
+    if (!out) return '';
+
+    const prefix = String(langCode || 'id').toLowerCase().split('-')[0];
+    const isFemaleAhead = /(?:Khadijah|Aisyah|Aishah|Fatimah|Hafshah|Ummu|Sumayyah|Asma|Maryam)/i;
+
+    if (prefix === 'ar') {
+      // Arabic TTS normalization (note: JS \b does not match Arabic letters, so use lookahead boundary)
+      out = out
+        .replace(/ﷺ/g, ' صلى الله عليه وسلم ')
+        .replace(/ﷻ/g, ' جل جلاله ')
+        .replace(/﷽/g, ' بسم الله الرحمن الرحيم ')
+        .replace(/(\d+)\s*[–—-]\s*(\d+)\s*(?:ق\.?\s*هـ|SH)(?=$|[\s.,،؛:()!؟])/gi, ' عام $1 إلى $2 قبل الهجرة ')
+        .replace(/(\d+)\s*[–—-]\s*(\d+)\s*(?:هـ|ه|AH|H)(?=$|[\s.,،؛:()!؟])/gi, ' عام $1 إلى $2 هجرية ')
+        .replace(/(\d+)\s*[–—-]\s*(\d+)\s*(?:م|CE|M)(?=$|[\s.,،؛:()!؟])/gi, ' عام $1 إلى $2 ميلادية ')
+        .replace(/(\d+)\s*(?:ق\.?\s*هـ|SH)(?=$|[\s.,،؛:()!؟])/gi, ' $1 قبل الهجرة ')
+        .replace(/(\d+)\s*(?:هـ|ه|AH|H)(?=$|[\s.,،؛:()!؟])/gi, ' $1 هجرية ')
+        .replace(/(\d+)\s*(?:م|CE|M)(?=$|[\s.,،؛:()!؟])/gi, ' $1 ميلادية ')
+        .replace(/(\d+)\s*\/\s*(\d+)/g, ' $1 من $2 ')
+        .replace(/\(([^)]*[A-Za-z][^)]*)\)/g, ' ')
+        .replace(/[·•«»"“”'’`*_#|~]/g, ' ')
+        .replace(/[–—]/g, '، ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return out;
+    }
+
+    if (prefix === 'en') {
+      // English TTS normalization
+      out = out
+        .replace(/ﷺ/g, ' peace and blessings be upon him ')
+        .replace(/ﷻ/g, ' Exalted is He ')
+        .replace(/﷽/g, ' In the name of Allah, the Most Merciful ')
+        .replace(/\bS\.?A\.?W\.?\b/g, ' peace and blessings be upon him ')
+        .replace(/\bS\.?W\.?T\.?\b/g, ' Exalted is He ')
+        .replace(/([A-Za-z’']+(?:\s+[A-Za-z’']+){0,2})\s+\bR\.?A\.?\b/g, (m, name) =>
+          isFemaleAhead.test(name) ? `${name}, may Allah be pleased with her,` : `${name}, may Allah be pleased with him,`
+        )
+        .replace(/\bA\.?S\.?\b/g, ' peace be upon him ')
+        .replace(/\bQS\.\s*/gi, "Qur'an Surah ")
+        .replace(/\bHR\.\s*/gi, 'Narrated by ')
+        .replace(/\b(?:Hal|Hlm|p)\.\s*/gi, 'Page ')
+        .replace(/\bVol\.\s*/gi, 'Volume ')
+        .replace(/(\d+(?:,\d+)*)\+/g, 'over $1')
+        .replace(/(\d+)\s*[–—-]\s*(\d+)\s*(SH|H|AH|M|CE|BCE)\b/g, (_, a, b, unit) => {
+          const u = unit === 'SH' ? 'before Hijrah' : unit === 'H' || unit === 'AH' ? 'Hijri' : unit === 'BCE' ? 'B C E' : 'Common Era';
+          return `${a} to ${b} ${u}`;
+        })
+        .replace(/(\d+)\s*\bSH\b/g, '$1 before Hijrah')
+        .replace(/(\d+)\s*\b(?:H|AH)\b/g, '$1 Hijri')
+        .replace(/(\d+)\s*\b(?:M|CE)\b/g, '$1 Common Era')
+        .replace(/(\d+)\s*\/\s*(\d+)/g, '$1 of $2');
+    } else {
+      // Indonesian TTS normalization
+      out = out
+        .replace(/ﷺ/g, ' shallallahu alaihi wa sallam ')
+        .replace(/ﷻ/g, ' jalla jalaluhu ')
+        .replace(/﷽/g, ' bismillahirrahmanirrahim ')
+        .replace(/\bS\.?A\.?W\.?\b/g, ' shallallahu alaihi wa sallam ')
+        .replace(/\bS\.?W\.?T\.?\b/g, ' subhanahu wa taala ')
+        .replace(/([A-Za-z’']+(?:\s+[A-Za-z’']+){0,2})\s+\bR\.?A\.?\b/g, (m, name) =>
+          isFemaleAhead.test(name) ? `${name} radhiyallahu anha` : `${name} radhiyallahu anhu`
+        )
+        .replace(/\bR\.?A\.?\b/g, ' radhiyallahu anhu ')
+        .replace(/\bA\.?S\.?\b/g, ' alaihissalam ')
+        .replace(/\bQ\.?S\.?\s*/gi, 'Surah ')
+        .replace(/\bH\.?R\.?\s*/gi, 'Hadits Riwayat ')
+        .replace(/\b(?:Hal|Hlm)\.\s*/gi, 'Halaman ')
+        .replace(/\bJil\.\s*/gi, 'Jilid ')
+        .replace(/\bVol\.\s*/gi, 'Volume ')
+        .replace(/\bdll\.?/gi, 'dan lain-lain')
+        .replace(/\bdsb\.?/gi, 'dan sebagainya')
+        .replace(/\bdkk\.?/gi, 'dan kawan-kawan')
+        .replace(/\bdlm\b/gi, 'dalam')
+        .replace(/(\d+(?:\.\d+)*)\+/g, 'lebih dari $1')
+        .replace(/(\d+)\s*[–—-]\s*(\d+)\s*(SH|S\.H\.|H|M|CE)\b/g, (_, a, b, unit) => {
+          const u = /SH/i.test(unit) ? 'Sebelum Hijrah' : unit === 'H' ? 'Hijriah' : 'Masehi';
+          return `${a} sampai ${b} ${u}`;
+        })
+        .replace(/(\d+)\s*\b(?:S\.H\.|SH)\b/g, '$1 Sebelum Hijrah')
+        .replace(/(\d+)\s*\bH\b/g, '$1 Hijriah')
+        .replace(/(\d+)\s*\bM\b/g, '$1 Masehi')
+        .replace(/(\d+)\s*\/\s*(\d+)/g, '$1 dari $2')
+        .replace(/&/g, ' dan ');
+    }
+
+    // Remove inline Arabic script inside Latin speech so non-Arabic TTS voices never spell Arabic letters
+    out = out
+      .replace(/\([^)]*[\u0600-\u06FF][^)]*\)/g, ' ')
+      .replace(/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+/g, ' ');
+
+    // Normalize scholarly transliteration diacritics so Indonesian/English TTS reads names smoothly
+    const diacriticMap = {
+      'ā': 'a', 'Ā': 'A',
+      'ī': 'i', 'Ī': 'I',
+      'ū': 'u', 'Ū': 'U',
+      'ḥ': 'h', 'Ḥ': 'H',
+      'ṣ': 'sh', 'Ṣ': 'Sh',
+      'ḍ': 'dh', 'Ḍ': 'Dh',
+      'ṭ': 'th', 'Ṭ': 'Th',
+      'ẓ': 'zh', 'Ẓ': 'Zh',
+      'ż': 'dz', 'Ż': 'Dz'
+    };
+    out = out
+      .replace(/[āĀīĪūŪḥḤṣṢḍḌṭṬẓẒżŻ]/g, (ch) => diacriticMap[ch] || ch)
+      .replace(/[‘ʿ]/g, '')
+      .replace(/[’`]/g, "'")
+      .replace(/[“”"«»]/g, '')
+      .replace(/[·•]/g, ', ')
+      .replace(/\s*[–—]\s*/g, ', ')
+      .replace(/\(\s*\)/g, ' ')
+      .replace(/\s+([,.;:!?])/g, '$1')
+      .replace(/,{2,}/g, ',')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    return out;
+  }
 
   const audioListeners = new Set();
 
@@ -543,7 +673,7 @@
 
     for (const part of rawParts) {
       if (!part) continue;
-      if (part.length > 190) {
+      if (part.length > 180) {
         if (buffer) {
           chunks.push(buffer);
           buffer = '';
@@ -551,7 +681,7 @@
         const subParts = part.split(/(?<=[,;،:])\s+/);
         let subBuf = '';
         for (const sp of subParts) {
-          if ((subBuf + ' ' + sp).trim().length <= 190) {
+          if ((subBuf + ' ' + sp).trim().length <= 180) {
             subBuf = (subBuf + ' ' + sp).trim();
           } else {
             if (subBuf) chunks.push(subBuf);
@@ -559,7 +689,7 @@
           }
         }
         if (subBuf) chunks.push(subBuf);
-      } else if ((buffer + ' ' + part).trim().length <= 190) {
+      } else if ((buffer + ' ' + part).trim().length <= 180) {
         buffer = (buffer + ' ' + part).trim();
       } else {
         if (buffer) chunks.push(buffer);
@@ -571,6 +701,7 @@
   }
 
   function speakCurrentChunk(sessionId) {
+    clearChunkGapTimer();
     if (sessionId !== audioState.sessionId || audioState.status !== 'playing') return;
     if (!('speechSynthesis' in window)) return;
 
@@ -590,7 +721,7 @@
     const { voice, preset, useVoiceLang } = pickVoiceForUtterance(audioState.lang, audioState.voiceId);
     if (voice) utter.voice = voice;
     utter.lang = useVoiceLang && voice?.lang ? voice.lang : audioState.lang;
-    const baseRate = String(utter.lang).startsWith('ar') ? 0.9 : 0.98;
+    const baseRate = String(utter.lang).startsWith('ar') ? 0.88 : 0.96;
     utter.rate = Math.max(0.6, Math.min(1.5, baseRate * (preset?.rateMult || 1)));
     utter.pitch = preset?.pitch || 1.0;
 
@@ -599,7 +730,8 @@
       audioState.chunkIndex += 1;
       if (audioState.chunkIndex < audioState.chunks.length) {
         notifyAudioState();
-        speakCurrentChunk(sessionId);
+        // Comfortable 150ms breathing pause between sentences
+        chunkGapTimer = setTimeout(() => speakCurrentChunk(sessionId), 150);
       } else {
         const doneCb = audioState.onComplete;
         audioState.status = 'idle';
@@ -614,6 +746,7 @@
     utter.onerror = (ev) => {
       if (sessionId !== audioState.sessionId) return;
       if (ev?.error === 'interrupted' || ev?.error === 'canceled') return;
+      clearChunkGapTimer();
       audioState.status = 'idle';
       audioState.chunks = [];
       audioState.chunkIndex = 0;
@@ -631,9 +764,11 @@
       return false;
     }
 
-    const chunks = splitIntoChunks(text);
+    const normalizedSpeech = normalizeSpeechText(text, langCode || 'id-ID');
+    const chunks = splitIntoChunks(normalizedSpeech || text);
     if (!chunks.length) return false;
 
+    clearChunkGapTimer();
     audioState.sessionId += 1;
     const session = audioState.sessionId;
     try {
@@ -641,7 +776,7 @@
     } catch {}
 
     audioState.status = 'playing';
-    audioState.text = text;
+    audioState.text = normalizedSpeech;
     audioState.lang = langCode || 'id-ID';
     audioState.label = opts.label || '';
     audioState.chunks = chunks;
@@ -654,6 +789,7 @@
 
   function pauseAudio() {
     if (audioState.status !== 'playing') return false;
+    clearChunkGapTimer();
     audioState.status = 'paused';
     if ('speechSynthesis' in window) {
       try {
@@ -689,6 +825,7 @@
   }
 
   function stopAudio() {
+    clearChunkGapTimer();
     audioState.sessionId += 1;
     audioState.status = 'idle';
     audioState.chunks = [];
@@ -703,7 +840,7 @@
   }
 
   function setVoice(voiceId) {
-    audioState.voiceId = voiceId || 'preset:natural';
+    audioState.voiceId = voiceId || 'preset:story';
     try {
       localStorage.setItem(AUDIO_VOICE_KEY, audioState.voiceId);
     } catch {}
@@ -1064,6 +1201,7 @@
     buildDefaultEbookForVolume,
     translateLoadedPage,
     analyzeWords,
+    normalizeSpeechText,
     speakText,
     pauseAudio,
     resumeAudio,

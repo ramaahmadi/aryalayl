@@ -1095,7 +1095,7 @@
 
     const preferredLang = state.langMode === 'ar' ? 'ar-SA' : state.langMode === 'en' ? 'en-US' : 'id-ID';
     const { presets, systemVoices } = window.AryalaylEbook.getVoiceCatalog(preferredLang);
-    const savedId = window.AryalaylEbook.getVoiceId?.() || 'preset:natural';
+    const savedId = window.AryalaylEbook.getVoiceId?.() || 'preset:story';
 
     const presetOptions = presets
       .map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.label)}</option>`)
@@ -1110,11 +1110,11 @@
 
     select.innerHTML = `
       <optgroup label="Karakter &amp; Gaya Suara">${presetOptions}</optgroup>
-      ${systemVoices.length ? `<optgroup label="Suara Perangkat (${systemVoices.length})">${systemOptions}</optgroup>` : ''}
+      ${systemOptions ? `<optgroup label="Suara Perangkat (${systemVoices.length})">${systemOptions}</optgroup>` : ''}
     `;
 
     const hasSaved = Array.from(select.options).some((opt) => opt.value === savedId);
-    select.value = hasSaved ? savedId : 'preset:natural';
+    select.value = hasSaved ? savedId : 'preset:story';
   }
 
   function playCurrentSpreadAudio() {

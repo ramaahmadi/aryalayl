@@ -62,16 +62,91 @@
     return 'id-ID';
   }
 
-  function buildStopNarration(journey, stop) {
+  function buildStopNarration(journey, stop, opts = {}) {
     const lang = window.AryalaylI18n?.getLang?.() || 'id';
-    const total = journey?.stops?.length || 1;
+    const stops = journey?.stops || [];
+    const total = stops.length || 1;
+    const isFirst = stop.order === 1;
+    const isLast = stop.order >= total;
+    const prevStop = opts.prevStop || (stop.order > 1 ? stops[stop.order - 2] : null);
+    const isRoute = Boolean(opts.autoAdvance);
+
     if (lang === 'ar') {
-      return `المحطة ${stop.order} من ${total} في ${journey.name}: ${stop.city}، عام ${stop.year}. ${stop.event}. ${stop.description}`;
+      let intro = '';
+      if (isRoute && isFirst) {
+        intro = `أهلاً بكم يا عشاق التاريخ الإسلامي في ${journey.name}. نبدأ رحلتنا من المحطة الأولى في ${stop.city}، في عام ${stop.year}.`;
+      } else if (isRoute && prevStop) {
+        const bridges = [
+          `ومن ${prevStop.city}، تتواصل خطوات التاريخ بنا نحو ${stop.city} في عام ${stop.year}.`,
+          `نغادر ${prevStop.city} لنتوقف في محطتنا التالية: ${stop.city}، في عام ${stop.year}.`,
+          `تمتد مسيرة الحضارة من ${prevStop.city} حتى تصل إلى ${stop.city} حول عام ${stop.year}.`
+        ];
+        intro = bridges[(stop.order - 2) % bridges.length];
+      } else {
+        intro = `نستمع الآن إلى قصة ${stop.city}، في عام ${stop.year}.`;
+      }
+
+      const figuresBit = stop.figures ? `ومن أبرز أعلام هذه المرحلة: ${stop.figures}.` : '';
+      const quoteBit = stop.quote?.text ? `وتترك لنا هذه المحطة حكمةً بليغة: ${stop.quote.text}.` : '';
+      const closing = isRoute
+        ? isLast
+          ? `وهكذا نصل إلى ختام ${journey.name}، نسأل الله أن ينفعنا بعبر التاريخ ونوره.`
+          : `دعونا نواصل المسير معاً نحو المحطة القادمة.`
+        : '';
+
+      return [intro, `${stop.event}.`, stop.description, figuresBit, quoteBit, closing].filter(Boolean).join(' ');
     }
+
     if (lang === 'en') {
-      return `Stop ${stop.order} of ${total} on ${journey.name}: ${stop.city}, ${stop.year}. ${stop.event}. ${stop.description}`;
+      let intro = '';
+      if (isRoute && isFirst) {
+        intro = `Welcome, fellow traveler in history. Let us begin ${journey.name}, starting at our first milestone in ${stop.city}, around ${stop.year}.`;
+      } else if (isRoute && prevStop) {
+        const bridges = [
+          `Leaving ${prevStop.city} behind, our journey now brings us to ${stop.city} in ${stop.year}.`,
+          `The chronicle moves onward from ${prevStop.city}, arriving next at ${stop.city}, ${stop.year}.`,
+          `Tracing the footsteps after ${prevStop.city}, we pause now in ${stop.city} around ${stop.year}.`
+        ];
+        intro = bridges[(stop.order - 2) % bridges.length];
+      } else {
+        intro = `Let us listen closely to the story of ${stop.city}, in ${stop.year}.`;
+      }
+
+      const figuresBit = stop.figures ? `Key figures shaping this chapter include ${stop.figures}.` : '';
+      const quoteBit = stop.quote?.text ? `A timeless reflection from this stop reminds us: ${stop.quote.text}.` : '';
+      const closing = isRoute
+        ? isLast
+          ? `And with this final chapter, our guided story along ${journey.name} comes to a close. May its wisdom inspire our steps today.`
+          : `Let us continue together toward the next city on the map.`
+        : '';
+
+      return [intro, `${stop.event}.`, stop.description, figuresBit, quoteBit, closing].filter(Boolean).join(' ');
     }
-    return `Titik ${stop.order} dari ${total} pada ${journey.name}: ${stop.city}, tahun ${stop.year}. ${stop.event}. ${stop.description}`;
+
+    // Bahasa Indonesia — gaya bertutur kisah interaktif, hangat & nyaman didengar
+    let intro = '';
+    if (isRoute && isFirst) {
+      intro = `Assalamu'alaikum sahabat sejarah Aryalayl. Mari kita mulai kisah perjalanan ${journey.name}, diawali dari persinggahan pertama di ${stop.city}, pada ${stop.year}.`;
+    } else if (isRoute && prevStop) {
+      const bridges = [
+        `Dari ${prevStop.city}, langkah sejarah kini membawa kita menuju persinggahan berikutnya di ${stop.city}, pada ${stop.year}.`,
+        `Menyusuri jejak setelah ${prevStop.city}, kisah kita kini singgah di ${stop.city}, sekitar ${stop.year}.`,
+        `Perjalanan terus berlanjut meninggalkan ${prevStop.city}. Sekarang mari kita lihat apa yang terjadi di ${stop.city}, pada ${stop.year}.`
+      ];
+      intro = bridges[(stop.order - 2) % bridges.length];
+    } else {
+      intro = `Mari kita dengarkan kisah sejarah dari ${stop.city}, pada ${stop.year}.`;
+    }
+
+    const figuresBit = stop.figures ? `Di antara tokoh utama dalam babak kisah ini adalah ${stop.figures}.` : '';
+    const quoteBit = stop.quote?.text ? `Sebagai renungan indah dari persinggahan ini: ${stop.quote.text}.` : '';
+    const closing = isRoute
+      ? isLast
+        ? `Itulah persinggahan penutup dari ${journey.name}. Semoga untaian sejarah ini menambah keteduhan hati, ilmu, dan rasa syukur kita bersama.`
+        : `Sekarang, mari kita lanjutkan perjalanan menuju kota berikutnya.`
+      : '';
+
+    return [intro, `${stop.event}.`, stop.description, figuresBit, quoteBit, closing].filter(Boolean).join(' ');
   }
 
   function clearAllTimers() {
@@ -95,10 +170,11 @@
 
     const langCode = getNarrationLangCode();
     const { presets, systemVoices } = window.AryalaylEbook.getVoiceCatalog(langCode);
-    const currentId = window.AryalaylEbook.getVoiceId?.() || 'preset:natural';
+    const currentId = window.AryalaylEbook.getVoiceId?.() || 'preset:story';
     const pick = window.AryalaylI18n?.pick || ((a) => a);
 
     const presetLabels = {
+      'preset:story': pick('Pencerita Kisah (Hangat & Nyaman · 0.92×)', 'راوي القصص (دافئ ومريح · 0.92×)', 'Warm Storyteller (Smooth · 0.92×)'),
       'preset:natural': pick('Standar Seimbang (1.0×)', 'متوازن قياسي (1.0×)', 'Balanced Natural (1.0×)'),
       'preset:qari': pick('Suara Berat / Qari (0.88×)', 'صوت عميق / قارئ (0.88×)', 'Deep Narrator (0.88×)'),
       'preset:soft': pick('Suara Lembut & Jernih (0.96×)', 'صوت هادئ واضح (0.96×)', 'Warm & Clear (0.96×)'),
@@ -128,7 +204,7 @@
     if (Array.from(sel.options).some((o) => o.value === currentId)) {
       sel.value = currentId;
     } else {
-      sel.value = 'preset:natural';
+      sel.value = 'preset:story';
     }
   }
 
@@ -179,7 +255,7 @@
         isTtsPlayingHere && audio.totalChunks > 1
           ? ` (${Math.min(audio.chunkIndex + 1, audio.totalChunks)}/${audio.totalChunks})`
           : '';
-      const modeTag = state.audioEnabled ? '🔊 ' : '';
+      const modeTag = state.audioEnabled ? '🎙️ ' : '';
       badge.textContent = stop
         ? `${modeTag}${t('map.audioPlaying')} · ${stop.order}/${journey.stops.length} ${stop.city}${chunkNote}`
         : t('map.audioPlaying');
@@ -208,9 +284,10 @@
 
     const t = window.AryalaylI18n?.t || ((k) => k);
     if (state.stopIndex < journey.stops.length - 1) {
+      const prevStop = journey.stops[state.stopIndex] || null;
       state.stopIndex += 1;
       renderJourney();
-      narrateCurrentStop({ autoAdvance: true });
+      narrateCurrentStop({ autoAdvance: true, prevStop });
     } else {
       stopPlayback();
       const badge = document.getElementById('mapAudioStatusBadge');
@@ -221,7 +298,7 @@
     }
   }
 
-  function narrateCurrentStop({ autoAdvance = false } = {}) {
+  function narrateCurrentStop({ autoAdvance = false, prevStop = null } = {}) {
     clearAllTimers();
     const journey = getJourneys()[state.journeyIndex];
     const stop = journey?.stops?.[state.stopIndex];
@@ -237,7 +314,7 @@
       return;
     }
 
-    const script = buildStopNarration(journey, stop);
+    const script = buildStopNarration(journey, stop, { autoAdvance, prevStop });
     const langCode = getNarrationLangCode();
     const pointLabel = `${stop.order}/${journey.stops.length} · ${stop.city}`;
 
