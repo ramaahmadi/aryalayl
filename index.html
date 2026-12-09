@@ -24,9 +24,9 @@
     href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/styles.css?v=4" />
-  <link rel="stylesheet" href="css/devices-theme.css?v=4" />
-  <link rel="stylesheet" href="css/playbooks-reader.css?v=4" />
+  <link rel="stylesheet" href="css/styles.css?v=5" />
+  <link rel="stylesheet" href="css/devices-theme.css?v=5" />
+  <link rel="stylesheet" href="css/playbooks-reader.css?v=5" />
 </head>
 <body id="aryalayl-app-root">
   <!-- ======================== HEADER ======================== -->
@@ -649,13 +649,16 @@
         </div>
       </div>
 
-      <!-- 3-Language Selector & Granularity Selector -->
+      <!-- Pilihan Bahasa (Dropdown Bersih) & Mode Baca -->
       <div class="gpb-topbar-center">
-        <div class="gpb-segmented" role="group" aria-label="Pilihan Bahasa E-Book">
-          <button type="button" class="gpb-seg-btn active" data-gpb-lang="all">3 Bahasa</button>
-          <button type="button" class="gpb-seg-btn" data-gpb-lang="ar">العربية</button>
-          <button type="button" class="gpb-seg-btn" data-gpb-lang="id">Indonesia</button>
-          <button type="button" class="gpb-seg-btn" data-gpb-lang="en">English</button>
+        <div class="gpb-lang-picker">
+          <label for="gpbLangSelect" class="sr-only">Pilih Bahasa Buku</label>
+          <select id="gpbLangSelect" class="gpb-lang-select" aria-label="Pilih Bahasa Buku">
+            <option value="id" selected>🌐 Bahasa Indonesia</option>
+            <option value="ar">🌐 العربية (Arab)</option>
+            <option value="en">🌐 English</option>
+            <option value="all">🌐 3 Bahasa (Paralel)</option>
+          </select>
         </div>
 
         <div class="gpb-segmented" role="group" aria-label="Mode Terjemahan">
@@ -850,14 +853,16 @@
   <div class="toast" id="aryalaylToast" role="status" aria-live="polite"></div>
 
   <!-- Modular Scripts -->
-  <script src="js/data-kitab.js?v=4"></script>
-  <script src="js/data-history.js?v=4"></script>
-  <script src="js/data-pemahaman.js?v=4"></script>
-  <script src="js/map-engine.js?v=4"></script>
-  <script src="js/ebook-translator.js?v=4"></script>
-  <script src="js/kitab-reader.js?v=4"></script>
-  <script src="js/share-studio.js?v=4"></script>
-  <script src="js/device-ux.js?v=4"></script>
-  <script src="js/app.js?v=4"></script>
+  <script src="js/data-kitab.js?v=5"></script>
+  <script src="js/data-chapters-bidayah.js?v=5"></script>
+  <script src="js/data-chapters-other.js?v=5"></script>
+  <script src="js/data-history.js?v=5"></script>
+  <script src="js/data-pemahaman.js?v=5"></script>
+  <script src="js/map-engine.js?v=5"></script>
+  <script src="js/ebook-translator.js?v=5"></script>
+  <script src="js/kitab-reader.js?v=5"></script>
+  <script src="js/share-studio.js?v=5"></script>
+  <script src="js/device-ux.js?v=5"></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 </html>

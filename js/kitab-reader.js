@@ -1,17 +1,18 @@
 /* ==========================================================================
    ARYALAYL — Google Play Books–Style Digital E-Book Reader Engine
-   - Tanpa tombol upload (bersih & langsung baca buku digital)
-   - Bentangan 2 halaman buku (Desktop/TV) & 1 halaman geser sentuh (Mobile)
-   - Pilihan 3 Bahasa: 3 Bahasa (Paralel), Arab (AR), Indonesia (ID), English (EN)
-   - Tingkat Terjemahan: Per Paragraf, Per Kalimat (+ Audio TTS), Per Kata (Lafzhiyah)
-   - Kontrol Google Play Books: Tema (Kertas/Sepia/Malam), Font (Aa), Spasi,
-     Daftar Isi & Jilid, Pita Penanda Halaman, Scrubber Progres & Unduh .EPUB/.HTML
+   - Default menampilkan SATU bahasa bersih (Bahasa Indonesia) dengan Dropdown
+     Pilihan Bahasa: Bahasa Indonesia | العربية (Arab) | English | 3 Bahasa Paralel
+   - Nol pencampuran bahasa (judul, tajuk berjalan, isi paragraf murni per bahasa)
+   - Bab mendalam dan panjang untuk seluruh 25 jilid
+   - Bentangan 2 halaman buku (Desktop/TV) & 1 halaman geser (Mobile)
+   - Kontrol Google Play Books: Tema (Kertas/Sepia/Malam), Font (Aa), Daftar Isi,
+     Pita Penanda Halaman, Scrubber Progres, Audio TTS & Unduh .EPUB
    ========================================================================== */
 
 (function () {
   const CHARS_PER_PAGE = 1550;
-  const BOOKMARK_KEY = 'aryalayl_gpb_bookmarks_v3';
-  const PREFS_KEY = 'aryalayl_gpb_prefs_v1';
+  const BOOKMARK_KEY = 'aryalayl_gpb_bookmarks_v4';
+  const PREFS_KEY = 'aryalayl_gpb_prefs_v2';
 
   const fetchedBooks = new Map();
   const manifestAvailableFiles = new Set();
@@ -19,18 +20,19 @@
   const state = {
     kitabId: null,
     volId: null,
-    langMode: 'all', // 'all' | 'ar' | 'id' | 'en'
+    langMode: 'id', // Default: 'id' (single clean language! Options: 'id' | 'ar' | 'en' | 'all')
     granularity: 'paragraph', // 'paragraph' | 'sentence' | 'word'
     bookTheme: 'sepia', // 'paper' | 'sepia' | 'night'
     bookFont: 'serif', // 'serif' | 'classic' | 'sans'
     fontSize: 17,
-    lineHeight: 1.82,
+    lineHeight: 1.85,
     spreadMode: 'spread', // 'spread' | 'single'
-    pageIndex: 0, // 0-based index of the left/current page
-    tocTab: 'chapters', // 'chapters' | 'volumes'
+    pageIndex: 0,
+    tocTab: 'chapters',
     searchQuery: '',
     flipDir: null,
-    pages: [] // array of structured page descriptors for the open volume
+    bookMeta: null,
+    pages: []
   };
 
   function loadPrefs() {
@@ -39,8 +41,8 @@
       if (p.bookTheme) state.bookTheme = p.bookTheme;
       if (p.bookFont) state.bookFont = p.bookFont;
       if (p.fontSize) state.fontSize = p.fontSize;
-      if (p.lineHeight) state.lineHeight = p.lineHeight;
       if (p.spreadMode) state.spreadMode = p.spreadMode;
+      if (p.langMode) state.langMode = p.langMode;
     } catch {}
   }
 
@@ -52,8 +54,8 @@
           bookTheme: state.bookTheme,
           bookFont: state.bookFont,
           fontSize: state.fontSize,
-          lineHeight: state.lineHeight,
-          spreadMode: state.spreadMode
+          spreadMode: state.spreadMode,
+          langMode: state.langMode
         })
       );
     } catch {}
@@ -131,6 +133,13 @@
     );
   }
 
+  function pickLoc(obj, fallback = '') {
+    if (!obj) return fallback;
+    if (typeof obj === 'string') return obj;
+    const lang = state.langMode === 'all' ? 'id' : state.langMode;
+    return obj[lang] || obj.id || obj.en || obj.ar || fallback;
+  }
+
   function parseHtmlToRawPages(rawHtml) {
     let text = '';
     try {
@@ -181,71 +190,40 @@
     return null;
   }
 
-  /**
-   * Build structured Google Play Books pages for a volume:
-   * Page 0: Cover & Bibliographic Title Page
-   * Pages 1..N: Trilingual E-Book Chapters (Petikan, Ikhtisar, Peta Bab + Telaah tiap bab)
-   * Followed by full-text pages if present in kitab-pdf/
-   */
   function buildBookPages(kitab, vol, fullRawPages) {
     const ebookData = window.AryalaylEbook.buildDefaultEbookForVolume(kitab, vol);
+    state.bookMeta = ebookData.meta;
     const pages = [];
 
-    // Page 1: Authentic Book Cover / Title Page
+    // Page 1: Localized Book Cover Page
     pages.push({
       type: 'cover',
-      chapterTitle: 'Halaman Sampul',
+      chapterTitle: { id: 'Halaman Sampul', ar: 'صفحة الغلاف', en: 'Title Page' },
       kitab,
-      vol
+      vol,
+      meta: ebookData.meta
     });
 
-    // Core trilingual chapters from ebookData
+    // Deep multi-paragraph chapter pages (pure ID, AR, EN)
     ebookData.paragraphs.forEach((para, idx) => {
       pages.push({
         type: 'trilingual',
-        chapterTitle: para.title || `Bagian ${idx + 1}`,
+        chapterTitle: para.title,
         para,
         paraIndex: idx
       });
     });
 
-    // Dedicated reading pages for each chapter theme in the volume
-    vol.chapters.forEach((ch, idx) => {
-      const chAr = `الفصل ${idx + 1} من ${kitab.arabicTitle} (${vol.label}): ${ch}. يعرض هذا المبحث خلاصة الروايات والمسائل الموثقة ببيان واضح وأسلوب علمي رصين.`;
-      const chId = `Bab ${idx + 1} — ${ch}. Pada bagian ini, ${kitab.author} menguraikan rangkaian peristiwa, dalil, serta hikmah utama dari pembahasan "${ch}" dalam cakupan ${vol.period} sebagai bagian tak terpisahkan dari ${kitab.title} (${vol.label}).`;
-      const chEn = `Chapter ${idx + 1} — ${ch}. In this section of ${kitab.title} (${vol.label}), ${kitab.author} examines the key historical accounts, scholarly principles, and enduring lessons of "${ch}" within the era of ${vol.period}.`;
-
-      pages.push({
-        type: 'trilingual',
-        chapterTitle: `Bab ${idx + 1}: ${ch}`,
-        para: {
-          title: `Bab ${idx + 1}: ${ch}`,
-          ar: chAr,
-          id: chId,
-          en: chEn,
-          sentences: [
-            {
-              ar: `الفصل ${idx + 1} من ${kitab.arabicTitle} (${vol.label}): ${ch}.`,
-              id: `Bab ${idx + 1} dari ${kitab.title} (${vol.label}): ${ch}.`,
-              en: `Chapter ${idx + 1} of ${kitab.title} (${vol.label}): ${ch}.`
-            },
-            {
-              ar: `يعرض هذا المبحث خلاصة الروايات والمسائل الموثقة ببيان واضح وأسلوب علمي رصين.`,
-              id: `Pembahasan ini menyajikan rangkaian riwayat dan kaidah ilmiah terverifikasi dalam rentang ${vol.period}.`,
-              en: `This section presents verified accounts and scholarly insights spanning ${vol.period}.`
-            }
-          ],
-          words: window.AryalaylEbook.analyzeWords(chAr, chId, chEn)
-        }
-      });
-    });
-
-    // Append full kitab pages if synced in kitab-pdf/
+    // Full text pages if synced in kitab-pdf/
     if (fullRawPages && fullRawPages.length) {
       fullRawPages.forEach((rawText, idx) => {
         pages.push({
           type: 'fulltext',
-          chapterTitle: `Naskah Lengkap · Hal. ${idx + 1}`,
+          chapterTitle: {
+            id: `Naskah Lengkap · Hal. ${idx + 1}`,
+            ar: `النص الكامل · صفحة ${idx + 1}`,
+            en: `Full Manuscript · Page ${idx + 1}`
+          },
           rawText,
           rawIndex: idx,
           isRtl: Boolean(kitab.defaultRtl)
@@ -260,62 +238,101 @@
     return state.spreadMode === 'spread' && window.innerWidth >= 960;
   }
 
+  function getLocalizedBookTitle(kitab) {
+    if (state.langMode === 'ar') return kitab.arabicTitle;
+    return kitab.title;
+  }
+
+  function getLocalizedVolLabel(vol) {
+    return pickLoc(state.bookMeta?.volLabel, vol.label);
+  }
+
+  function getLocalizedPeriod(vol) {
+    return pickLoc(state.bookMeta?.period, vol.period);
+  }
+
+  function getLocalizedSubtitle(vol) {
+    return pickLoc(state.bookMeta?.subtitle, vol.subtitle);
+  }
+
   function renderPageInner(pageObj, pageNumber, kitab, vol) {
+    const isAr = state.langMode === 'ar';
+    const bookTitle = getLocalizedBookTitle(kitab);
+    const volLabel = getLocalizedVolLabel(vol);
+    const dirAttr = isAr ? 'dir="rtl"' : 'dir="ltr"';
+
     if (!pageObj) {
+      const endText =
+        state.langMode === 'ar'
+          ? `نهاية ${volLabel} · ${bookTitle}`
+          : state.langMode === 'en'
+          ? `End of ${volLabel} · ${bookTitle}`
+          : `Akhir ${volLabel} · ${bookTitle}`;
       return `
-        <div class="gpb-page-running-head"><span>${escapeHtml(kitab.title)}</span><span>${escapeHtml(vol.label)}</span></div>
-        <div class="gpb-page-content" style="display:grid;place-items:center;opacity:0.45;text-align:center;">
+        <div class="gpb-page-running-head" ${dirAttr}><span>${escapeHtml(bookTitle)}</span><span>${escapeHtml(volLabel)}</span></div>
+        <div class="gpb-page-content" style="display:grid;place-items:center;opacity:0.5;text-align:center;">
           <div>
-            <div class="arabic" style="font-size:1.8rem;color:var(--gpb-accent);">ارياليل</div>
-            <p style="font-size:0.86rem;margin-top:0.5rem;">Akhir Jilid · ${escapeHtml(kitab.title)} (${escapeHtml(vol.label)})</p>
+            <div class="arabic" style="font-size:2rem;color:var(--gpb-accent);">ارياليل</div>
+            <p style="font-size:0.88rem;margin-top:0.5rem;">${escapeHtml(endText)}</p>
           </div>
         </div>
-        <div class="gpb-page-footer"><span>Aryalayl Digital Books</span><span>${pageNumber}</span></div>
+        <div class="gpb-page-footer" ${dirAttr}><span>Aryalayl Digital Books</span><span>${pageNumber}</span></div>
       `;
     }
 
     if (pageObj.type === 'cover') {
+      const editionNote =
+        state.langMode === 'ar'
+          ? 'طبعة رقمية محققة — مكتبة أرياليل'
+          : state.langMode === 'en'
+          ? 'Digital Book Edition — Aryalayl Library'
+          : state.langMode === 'all'
+          ? 'Edisi Belajar 3 Bahasa (العربية · Indonesia · English)'
+          : 'Edisi Buku Digital — Perpustakaan Aryalayl';
+
       return `
-        <div class="gpb-page-running-head"><span>E-Book Digital 3 Bahasa</span><span>Aryalayl · @aryalayl</span></div>
+        <div class="gpb-page-running-head" ${dirAttr}><span>${escapeHtml(editionNote)}</span><span>@aryalayl</span></div>
         <div class="gpb-page-content">
-          <div class="gpb-cover-page">
+          <div class="gpb-cover-page" ${dirAttr}>
             <div class="gpb-cover-ornament">❖</div>
             <div class="gpb-cover-arabic arabic">${escapeHtml(kitab.arabicTitle)}</div>
-            <h2 class="gpb-cover-title">${escapeHtml(kitab.title)}</h2>
-            <span class="gpb-cover-vol">${escapeHtml(vol.label)} · ${escapeHtml(vol.period)}</span>
-            <p class="gpb-cover-subtitle">${escapeHtml(vol.subtitle)}</p>
+            ${!isAr ? `<h2 class="gpb-cover-title">${escapeHtml(kitab.title)}</h2>` : ''}
+            <span class="gpb-cover-vol">${escapeHtml(volLabel)} · ${escapeHtml(getLocalizedPeriod(vol))}</span>
+            <p class="gpb-cover-subtitle">${escapeHtml(getLocalizedSubtitle(vol))}</p>
             <div class="gpb-cover-author">
               <strong>${escapeHtml(kitab.author)}</strong><br/>
-              <span>Edisi E-Book Digital: العربية · Indonesia · English</span>
+              <span>${escapeHtml(editionNote)}</span>
             </div>
           </div>
         </div>
-        <div class="gpb-page-footer"><span>${escapeHtml(vol.cleanFileName || vol.fileName)}</span><span>${pageNumber}</span></div>
+        <div class="gpb-page-footer" ${dirAttr}><span>${escapeHtml(vol.cleanFileName || vol.fileName)}</span><span>${pageNumber}</span></div>
       `;
     }
 
     if (pageObj.type === 'fulltext') {
       const dirClass = pageObj.isRtl ? 'gpb-prose-ar' : 'gpb-prose-latin';
+      const chTitle = pickLoc(pageObj.chapterTitle);
       return `
-        <div class="gpb-page-running-head">
-          <span>${escapeHtml(kitab.title)} · ${escapeHtml(vol.label)}</span>
-          <span>Naskah Lengkap</span>
+        <div class="gpb-page-running-head" ${dirAttr}>
+          <span>${escapeHtml(bookTitle)} · ${escapeHtml(volLabel)}</span>
+          <span>${escapeHtml(chTitle)}</span>
         </div>
         <div class="gpb-page-content">
-          <h4 class="book-subhead">${escapeHtml(pageObj.chapterTitle)}</h4>
+          <h4 class="book-subhead">${escapeHtml(chTitle)}</h4>
           <div class="${dirClass}" style="font-size:${state.fontSize}px;white-space:pre-wrap;">
             ${highlightText(pageObj.rawText, state.searchQuery)}
           </div>
         </div>
-        <div class="gpb-page-footer">
+        <div class="gpb-page-footer" ${dirAttr}>
           <span>${escapeHtml(vol.cleanFileName || vol.fileName)}</span>
-          <span>Hal. ${pageNumber}</span>
+          <span>${pageNumber}</span>
         </div>
       `;
     }
 
-    // Trilingual Page Content (respects langMode + granularity)
+    // Chapter Content — Pure Single Language by Default, or Optional Parallel 3-Language Study Mode
     const p = pageObj.para;
+    const chTitle = pickLoc(pageObj.chapterTitle);
     const showAr = state.langMode === 'all' || state.langMode === 'ar';
     const showId = state.langMode === 'all' || state.langMode === 'id';
     const showEn = state.langMode === 'all' || state.langMode === 'en';
@@ -325,20 +342,48 @@
 
     if (state.granularity === 'paragraph') {
       if (isSingleLang) {
-        // Pure distraction-free Google Play Books reading typography!
         if (state.langMode === 'ar') {
-          bodyHtml = `<div class="gpb-prose-ar" style="font-size:${state.fontSize + 6}px;">${highlightText(p.ar, state.searchQuery)}</div>`;
+          const arParas = p.arParagraphs || [p.ar];
+          bodyHtml = arParas
+            .map(
+              (paraTxt) =>
+                `<p class="gpb-prose-ar" style="font-size:${state.fontSize + 6}px;">${highlightText(paraTxt, state.searchQuery)}</p>`
+            )
+            .join('');
         } else if (state.langMode === 'id') {
-          bodyHtml = `<p class="gpb-prose-latin" style="font-size:${state.fontSize}px;">${highlightText(p.id, state.searchQuery)}</p>`;
+          const idParas = p.idParagraphs || [p.id];
+          bodyHtml = idParas
+            .map(
+              (paraTxt) =>
+                `<p class="gpb-prose-latin gpb-book-indent" style="font-size:${state.fontSize}px;">${highlightText(paraTxt, state.searchQuery)}</p>`
+            )
+            .join('');
         } else {
-          bodyHtml = `<p class="gpb-prose-latin" style="font-size:${state.fontSize}px;">${highlightText(p.en, state.searchQuery)}</p>`;
+          const enParas = p.enParagraphs || [p.en];
+          bodyHtml = enParas
+            .map(
+              (paraTxt) =>
+                `<p class="gpb-prose-latin gpb-book-indent" style="font-size:${state.fontSize}px;">${highlightText(paraTxt, state.searchQuery)}</p>`
+            )
+            .join('');
         }
       } else {
+        // Explicit 3-Language Parallel Mode (only when user picks '3 Bahasa Paralel' from dropdown)
+        const arBlock = (p.arParagraphs || [p.ar])
+          .map((t) => `<p class="gpb-prose-ar" style="font-size:${state.fontSize + 4}px;margin-bottom:0.55rem;">${highlightText(t, state.searchQuery)}</p>`)
+          .join('');
+        const idBlock = (p.idParagraphs || [p.id])
+          .map((t) => `<p class="gpb-prose-latin" style="font-size:${state.fontSize}px;margin-bottom:0.55rem;">${highlightText(t, state.searchQuery)}</p>`)
+          .join('');
+        const enBlock = (p.enParagraphs || [p.en])
+          .map((t) => `<p style="font-size:${Math.max(14, state.fontSize - 1)}px;margin-bottom:0.5rem;">${highlightText(t, state.searchQuery)}</p>`)
+          .join('');
+
         bodyHtml = `
           <div class="trilingual-stack">
-            ${showAr ? `<div class="tr-lang-block tr-ar"><div class="tr-lang-label">العربية · Arab</div><p class="gpb-prose-ar" style="font-size:${state.fontSize + 5}px;margin:0;">${highlightText(p.ar, state.searchQuery)}</p></div>` : ''}
-            ${showId ? `<div class="tr-lang-block tr-id"><div class="tr-lang-label">Bahasa Indonesia</div><p class="gpb-prose-latin" style="font-size:${state.fontSize}px;margin:0;">${highlightText(p.id, state.searchQuery)}</p></div>` : ''}
-            ${showEn ? `<div class="tr-lang-block tr-en"><div class="tr-lang-label">English</div><p style="font-size:${Math.max(14, state.fontSize - 1)}px;margin:0;">${highlightText(p.en, state.searchQuery)}</p></div>` : ''}
+            <div class="tr-lang-block tr-ar"><div class="tr-lang-label">العربية</div>${arBlock}</div>
+            <div class="tr-lang-block tr-id"><div class="tr-lang-label">Bahasa Indonesia</div>${idBlock}</div>
+            <div class="tr-lang-block tr-en"><div class="tr-lang-label">English</div>${enBlock}</div>
           </div>
         `;
       }
@@ -350,7 +395,7 @@
               (s, i) => `
             <div class="sentence-item">
               <div class="sentence-head">
-                <span class="sentence-num">Kalimat ${i + 1}</span>
+                <span class="sentence-num">${isAr ? `الجملة ${i + 1}` : state.langMode === 'en' ? `Sentence ${i + 1}` : `Kalimat ${i + 1}`}</span>
                 <div class="ebook-audio-actions">
                   ${showAr ? `<button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(s.ar)}" data-speak-lang="ar-SA">🔊 AR</button>` : ''}
                   ${showId ? `<button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(s.id)}" data-speak-lang="id-ID">🔊 ID</button>` : ''}
@@ -358,8 +403,8 @@
                 </div>
               </div>
               ${showAr ? `<p class="arabic sentence-ar" style="font-size:${state.fontSize + 4}px;">${highlightText(s.ar, state.searchQuery)}</p>` : ''}
-              ${showId ? `<p class="sentence-id" style="font-size:${state.fontSize}px;"><strong>ID:</strong> ${highlightText(s.id, state.searchQuery)}</p>` : ''}
-              ${showEn ? `<p class="sentence-en" style="font-size:${Math.max(14, state.fontSize - 1)}px;"><strong>EN:</strong> ${highlightText(s.en, state.searchQuery)}</p>` : ''}
+              ${showId ? `<p class="sentence-id" style="font-size:${state.fontSize}px;">${!isSingleLang ? '<strong>ID:</strong> ' : ''}${highlightText(s.id, state.searchQuery)}</p>` : ''}
+              ${showEn ? `<p class="sentence-en" style="font-size:${Math.max(14, state.fontSize - 1)}px;">${!isSingleLang ? '<strong>EN:</strong> ' : ''}${highlightText(s.en, state.searchQuery)}</p>` : ''}
             </div>
           `
             )
@@ -367,10 +412,16 @@
         </div>
       `;
     } else {
-      // Per Kata (Lafzhiyah)
+      // Per Kata (Lafzhiyah) — always shows Arabic root word + transliteration + chosen language gloss
+      const hint =
+        state.langMode === 'ar'
+          ? 'انقر على أي كلمة للاستماع إلى نطقها ومعناها:'
+          : state.langMode === 'en'
+          ? 'Tap any Arabic word to hear its pronunciation and word-by-word gloss:'
+          : 'Ketuk kata Arab untuk mendengarkan pelafalan dan arti per kata:';
       bodyHtml = `
-        <p style="font-family:var(--font-sans);font-size:0.75rem;color:var(--gpb-ink-muted);margin-bottom:0.65rem;">
-          Ketuk setiap kata Arab untuk mendengarkan pelafalan:
+        <p style="font-family:var(--font-sans);font-size:0.76rem;color:var(--gpb-ink-muted);margin-bottom:0.65rem;" ${dirAttr}>
+          ${hint}
         </p>
         <div class="word-by-word-grid" dir="rtl">
           ${(p.words || [])
@@ -378,10 +429,10 @@
               (w, idx) => `
             <button type="button" class="wbw-tile ${w.verified ? 'verified' : ''}" data-speak-text="${escapeHtml(w.ar)}" data-speak-lang="ar-SA">
               <span class="wbw-index">${idx + 1}</span>
-              ${showAr ? `<span class="wbw-ar arabic">${escapeHtml(w.ar)}</span>` : ''}
+              <span class="wbw-ar arabic">${escapeHtml(w.ar)}</span>
               <span class="wbw-tr" dir="ltr">${escapeHtml(w.translit)}</span>
-              ${showId ? `<span class="wbw-id" dir="ltr">${escapeHtml(w.id)}</span>` : ''}
-              ${showEn ? `<span class="wbw-en" dir="ltr">${escapeHtml(w.en)}</span>` : ''}
+              ${state.langMode === 'id' || state.langMode === 'all' ? `<span class="wbw-id" dir="ltr">${escapeHtml(w.id)}</span>` : ''}
+              ${state.langMode === 'en' || state.langMode === 'all' ? `<span class="wbw-en" dir="ltr">${escapeHtml(w.en)}</span>` : ''}
             </button>
           `
             )
@@ -390,22 +441,36 @@
       `;
     }
 
+    const audioBtn =
+      state.langMode === 'ar'
+        ? `<button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(p.ar)}" data-speak-lang="ar-SA">🔊 استماع</button>`
+        : state.langMode === 'en'
+        ? `<button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(p.en)}" data-speak-lang="en-US">🔊 Listen</button>`
+        : state.langMode === 'id'
+        ? `<button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(p.id)}" data-speak-lang="id-ID">🔊 Dengarkan</button>`
+        : `<button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(p.ar)}" data-speak-lang="ar-SA">🔊 AR</button>
+           <button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(p.id)}" data-speak-lang="id-ID">🔊 ID</button>
+           <button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(p.en)}" data-speak-lang="en-US">🔊 EN</button>`;
+
+    const subLabel =
+      state.langMode === 'ar'
+        ? `${volLabel} · ${state.granularity === 'word' ? 'شرح لفظي' : state.granularity === 'sentence' ? 'جملة بجملة' : 'قراءة الكتاب'}`
+        : state.langMode === 'en'
+        ? `${volLabel} · ${state.granularity === 'word' ? 'Word by Word' : state.granularity === 'sentence' ? 'Sentence by Sentence' : 'Book Reading'}`
+        : `${volLabel} · ${state.granularity === 'word' ? 'Per Kata (Lafzhiyah)' : state.granularity === 'sentence' ? 'Per Kalimat' : 'Tampilan Buku'}`;
+
     return `
-      <div class="gpb-page-running-head">
-        <span>${escapeHtml(kitab.title)} · ${escapeHtml(vol.label)}</span>
-        <div class="ebook-audio-actions">
-          ${showAr ? `<button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(p.ar)}" data-speak-lang="ar-SA" title="Bacakan Arab">🔊 AR</button>` : ''}
-          ${showId ? `<button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(p.id)}" data-speak-lang="id-ID" title="Bacakan Indonesia">🔊 ID</button>` : ''}
-          ${showEn ? `<button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(p.en)}" data-speak-lang="en-US" title="Read English">🔊 EN</button>` : ''}
-        </div>
+      <div class="gpb-page-running-head" ${dirAttr}>
+        <span>${escapeHtml(bookTitle)} · ${escapeHtml(volLabel)}</span>
+        <div class="ebook-audio-actions">${audioBtn}</div>
       </div>
-      <div class="gpb-page-content">
-        <h4 class="book-subhead">${escapeHtml(vol.label)} · ${state.granularity === 'word' ? 'Per Kata (Lafzhiyah)' : state.granularity === 'sentence' ? 'Per Kalimat' : 'Per Paragraf'}</h4>
-        <h2 class="book-chapter-title">${escapeHtml(pageObj.chapterTitle)}</h2>
+      <div class="gpb-page-content" ${dirAttr}>
+        <h4 class="book-subhead">${escapeHtml(subLabel)}</h4>
+        <h2 class="book-chapter-title ${isAr ? 'arabic' : ''}">${escapeHtml(chTitle)}</h2>
         ${bodyHtml}
       </div>
-      <div class="gpb-page-footer">
-        <span>${escapeHtml(pageObj.chapterTitle)}</span>
+      <div class="gpb-page-footer" ${dirAttr}>
+        <span>${escapeHtml(chTitle)}</span>
         <span>${pageNumber}</span>
       </div>
     `;
@@ -433,14 +498,13 @@
     modal.setAttribute('data-book-font', state.bookFont);
     modal.style.setProperty('--gpb-line-height', String(state.lineHeight));
 
-    if (titleEl) titleEl.textContent = `${kitab.title} — ${vol.label}`;
-    if (subEl) subEl.textContent = `${kitab.arabicTitle} · ${vol.subtitle}`;
+    if (titleEl) titleEl.textContent = `${getLocalizedBookTitle(kitab)} — ${getLocalizedVolLabel(vol)}`;
+    if (subEl) subEl.textContent = getLocalizedSubtitle(vol);
 
     const twoPage = isTwoPageSpreadActive();
     const step = twoPage ? 2 : 1;
     const total = state.pages.length;
 
-    // Normalize pageIndex to even number in 2-page spread
     if (twoPage && state.pageIndex % 2 !== 0) {
       state.pageIndex = Math.max(0, state.pageIndex - 1);
     }
@@ -463,14 +527,12 @@
         <article class="gpb-page">${renderPageInner(leftPage, state.pageIndex + 1, kitab, vol)}</article>
       `;
 
-    // Wire audio pronunciation buttons inside rendered pages
     spread.querySelectorAll('[data-speak-text]').forEach((btn) => {
       btn.addEventListener('click', () => {
         window.AryalaylEbook.speakText(btn.dataset.speakText, btn.dataset.speakLang || 'ar-SA');
       });
     });
 
-    // Update arrows & scrubber
     if (prevBtn) prevBtn.disabled = state.pageIndex <= 0;
     if (nextBtn) nextBtn.disabled = state.pageIndex + step >= total;
 
@@ -483,12 +545,14 @@
     const shownEnd = Math.min(total, state.pageIndex + step);
     const pct = total ? Math.round((shownEnd / total) * 100) : 100;
     if (scrubberInfo) {
-      scrubberInfo.textContent = twoPage
-        ? `Hal. ${state.pageIndex + 1}–${shownEnd} dari ${total} · ${pct}%`
-        : `Hal. ${state.pageIndex + 1} dari ${total} · ${pct}%`;
+      scrubberInfo.textContent =
+        state.langMode === 'ar'
+          ? `صفحة ${state.pageIndex + 1}${twoPage ? `–${shownEnd}` : ''} من ${total} · ${pct}%`
+          : state.langMode === 'en'
+          ? `Page ${state.pageIndex + 1}${twoPage ? `–${shownEnd}` : ''} of ${total} · ${pct}%`
+          : `Hal. ${state.pageIndex + 1}${twoPage ? `–${shownEnd}` : ''} dari ${total} · ${pct}%`;
     }
 
-    // Bookmark ribbon state
     const bm = getBookmarks();
     const isBookmarked = bm[vol.id] === state.pageIndex;
     if (ribbon) ribbon.classList.toggle('active', isBookmarked);
@@ -499,9 +563,9 @@
   }
 
   function syncControlsUI() {
-    document.querySelectorAll('[data-gpb-lang]').forEach((b) => {
-      b.classList.toggle('active', b.dataset.gpbLang === state.langMode);
-    });
+    const langSelect = document.getElementById('gpbLangSelect');
+    if (langSelect) langSelect.value = state.langMode;
+
     document.querySelectorAll('[data-gpb-gran]').forEach((b) => {
       b.classList.toggle('active', b.dataset.gpbGran === state.granularity);
     });
@@ -531,8 +595,8 @@
         .map(
           (pg, idx) => `
         <button type="button" class="gpb-toc-item ${idx === state.pageIndex ? 'active' : ''}" data-jump-page="${idx}">
-          <span>${escapeHtml(pg.chapterTitle)}</span>
-          <small>Halaman ${idx + 1}</small>
+          <span>${escapeHtml(pickLoc(pg.chapterTitle))}</span>
+          <small>${state.langMode === 'en' ? 'Page' : state.langMode === 'ar' ? 'صفحة' : 'Halaman'} ${idx + 1}</small>
         </button>
       `
         )
@@ -546,14 +610,17 @@
       });
     } else {
       list.innerHTML = kitab.volumes
-        .map(
-          (v) => `
-        <button type="button" class="gpb-toc-item ${v.id === activeVol.id ? 'active' : ''}" data-switch-vol="${v.id}">
-          <span>${escapeHtml(v.label)}</span>
-          <small>${escapeHtml(v.subtitle)}</small>
-        </button>
-      `
-        )
+        .map((v) => {
+          const deep = (window.ARYALAYL_CHAPTERS || {})[v.id];
+          const vLabel = pickLoc(deep?.volLabel, v.label);
+          const vSub = pickLoc(deep?.subtitle, v.subtitle);
+          return `
+            <button type="button" class="gpb-toc-item ${v.id === activeVol.id ? 'active' : ''}" data-switch-vol="${v.id}">
+              <span>${escapeHtml(vLabel)}</span>
+              <small>${escapeHtml(vSub)}</small>
+            </button>
+          `;
+        })
         .join('');
       list.querySelectorAll('[data-switch-vol]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -621,12 +688,11 @@
     document.getElementById('gpbPrevBtn')?.addEventListener('click', () => turnPage(-1));
     document.getElementById('gpbNextBtn')?.addEventListener('click', () => turnPage(1));
 
-    // Topbar language & granularity switches
-    document.querySelectorAll('[data-gpb-lang]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.langMode = btn.dataset.gpbLang;
-        renderBookSpread();
-      });
+    // Language Dropdown Selector (clean single-language reading by default!)
+    document.getElementById('gpbLangSelect')?.addEventListener('change', (e) => {
+      state.langMode = e.target.value;
+      savePrefs();
+      renderBookSpread();
     });
 
     document.querySelectorAll('[data-gpb-gran]').forEach((btn) => {
@@ -636,7 +702,6 @@
       });
     });
 
-    // TOC drawer toggle & tabs
     document.getElementById('gpbTocBtn')?.addEventListener('click', () => {
       const drawer = document.getElementById('gpbTocDrawer');
       const willOpen = !drawer.classList.contains('open');
@@ -653,7 +718,6 @@
       });
     });
 
-    // Aa Display Popover
     document.getElementById('gpbAaBtn')?.addEventListener('click', () => {
       const pop = document.getElementById('gpbAaPopover');
       const willOpen = !pop.classList.contains('open');
@@ -697,7 +761,6 @@
       renderBookSpread();
     });
 
-    // Search popover
     document.getElementById('gpbSearchBtn')?.addEventListener('click', () => {
       const pop = document.getElementById('gpbSearchPopover');
       const willOpen = !pop.classList.contains('open');
@@ -718,7 +781,7 @@
               ? `${pg.para.ar} ${pg.para.id} ${pg.para.en}`
               : pg.type === 'fulltext'
               ? pg.rawText
-              : pg.chapterTitle;
+              : pickLoc(pg.chapterTitle);
           return (blob || '').toLowerCase().includes(q);
         });
         if (foundIdx >= 0) state.pageIndex = foundIdx;
@@ -726,7 +789,6 @@
       renderBookSpread();
     });
 
-    // Bookmark toggle
     document.getElementById('gpbBookmarkBtn')?.addEventListener('click', () => {
       if (!state.volId) return;
       const added = toggleBookmark(state.volId, state.pageIndex);
@@ -738,13 +800,11 @@
       }
     });
 
-    // Scrubber range slider
     document.getElementById('gpbScrubber')?.addEventListener('input', (e) => {
       state.pageIndex = Number(e.target.value);
       renderBookSpread();
     });
 
-    // Export EPUB & HTML & Share IG Quote
     document.getElementById('gpbExportEpubBtn')?.addEventListener('click', () => {
       const kitab = findKitab(state.kitabId);
       const vol = findVolume(kitab, state.volId);
@@ -772,7 +832,6 @@
       window.AryalaylShare.open(q);
     });
 
-    // Touch swipe page turning for mobile/tablet
     let touchStartX = 0;
     let touchStartY = 0;
     const stage = document.getElementById('gpbStage');
@@ -799,12 +858,11 @@
       );
     }
 
-    // Keyboard page turning & Escape close
     document.addEventListener('keydown', (e) => {
       const modal = document.getElementById('kitabReaderModal');
       if (!modal || !modal.classList.contains('open')) return;
       const tag = document.activeElement?.tagName?.toLowerCase();
-      if (tag === 'input' || tag === 'textarea') return;
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
       if (e.key === 'Escape') close();
       else if (e.key === 'ArrowRight') {
         e.preventDefault();
@@ -815,7 +873,6 @@
       }
     });
 
-    // Re-evaluate 2-page vs 1-page spread on resize
     window.addEventListener('resize', () => {
       const modal = document.getElementById('kitabReaderModal');
       if (modal && modal.classList.contains('open')) renderBookSpread();

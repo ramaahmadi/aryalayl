@@ -816,3 +816,30 @@
 .gpb-backdrop .tr-lang-block.tr-ar {
   border-right-color: var(--gpb-accent);
 }
+
+/* Clean Language Selector Dropdown & Book Paragraph Indentation */
+.gpb-lang-select {
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--gpb-border);
+  background: rgba(128, 140, 145, 0.14);
+  color: var(--gpb-ink);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gpb-lang-select:hover,
+.gpb-lang-select:focus-visible {
+  border-color: var(--gpb-accent);
+}
+
+.gpb-lang-select option {
+  background: var(--gpb-paper);
+  color: var(--gpb-ink);
+}
+
+.gpb-book-indent {
+  text-indent: 1.5em;
+}

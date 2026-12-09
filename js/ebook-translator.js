@@ -259,74 +259,72 @@
 
   /**
    * Build structured Trilingual E-Book representation for any Kitab Volume
-   * Returns { paragraphs: [{ ar, id, en, sentences: [{ ar, id, en }], words: [{ ar, translit, id, en }] }] }
+   * Uses pure 3-language deep chapters from ARYALAYL_CHAPTERS (zero mixed languages!)
    */
   function buildDefaultEbookForVolume(kitab, vol) {
-    // Use curated vol.ebook if explicitly defined, otherwise construct rich trilingual e-book automatically from vol data
-    if (vol.ebook && Array.isArray(vol.ebook.paragraphs) && vol.ebook.paragraphs.length) {
-      return vol.ebook;
+    const deep = (window.ARYALAYL_CHAPTERS || {})[vol.id];
+
+    const excerptParagraph = {
+      title: {
+        id: `Petikan Utama · ${vol.label}`,
+        ar: `مقتطف رئيسي · ${deep?.volLabel?.ar || vol.label}`,
+        en: `Key Excerpt · ${deep?.volLabel?.en || vol.label}`
+      },
+      arParagraphs: [vol.excerptArabic || kitab.quote.arabic],
+      idParagraphs: [vol.excerptId || kitab.quote.text],
+      enParagraphs: [
+        vol.excerptEn ||
+          `Classical scholarly passage from ${kitab.title} reflecting authentic Islamic historiography and wisdom.`
+      ],
+      ar: vol.excerptArabic || kitab.quote.arabic,
+      id: vol.excerptId || kitab.quote.text,
+      en:
+        vol.excerptEn ||
+        `Classical scholarly passage from ${kitab.title} reflecting authentic Islamic historiography and wisdom.`,
+      sentences: alignSentences(
+        vol.excerptArabic || kitab.quote.arabic,
+        vol.excerptId || kitab.quote.text,
+        vol.excerptEn || `Classical passage from ${kitab.title}.`
+      ),
+      words: analyzeWords(
+        vol.excerptArabic || kitab.quote.arabic,
+        vol.excerptId || kitab.quote.text,
+        vol.excerptEn || ''
+      )
+    };
+
+    const paragraphs = [excerptParagraph];
+
+    if (deep && Array.isArray(deep.chapters)) {
+      deep.chapters.forEach((ch) => {
+        const arParas = Array.isArray(ch.ar) ? ch.ar : [ch.ar];
+        const idParas = Array.isArray(ch.id) ? ch.id : [ch.id];
+        const enParas = Array.isArray(ch.en) ? ch.en : [ch.en];
+        const arJoined = arParas.join(' ');
+        const idJoined = idParas.join(' ');
+        const enJoined = enParas.join(' ');
+
+        paragraphs.push({
+          title: ch.title,
+          arParagraphs: arParas,
+          idParagraphs: idParas,
+          enParagraphs: enParas,
+          ar: arJoined,
+          id: idJoined,
+          en: enJoined,
+          sentences: alignSentences(arJoined, idJoined, enJoined),
+          words: analyzeWords(arParas[0] || arJoined, idParas[0] || idJoined, enParas[0] || enJoined)
+        });
+      });
     }
 
-    const arQuote = vol.excerptArabic || kitab.quote.arabic;
-    const idSummary = vol.summary || kitab.description;
-    const enSummary =
-      vol.summaryEn ||
-      `This volume (${vol.label}: ${vol.subtitle}) of ${kitab.title} by ${kitab.author} covers ${vol.period}, presenting classical scholarly accounts and primary chapter themes including ${vol.chapters.slice(0, 3).join('; ')}.`;
-
-    const idExcerpt = vol.excerptId || kitab.quote.text;
-    const enExcerpt =
-      vol.excerptEn ||
-      `Classical passage from ${kitab.title} (${vol.label}), reflecting foundational Islamic scholarship and historical wisdom.`;
-
-    const arWords = analyzeWords(arQuote, idExcerpt, enExcerpt);
-
-    const chaptersAr = vol.chapters
-      .map((c, i) => `الفصل ${i + 1}: ${c}`)
-      .join(' ');
-    const chaptersId = vol.chapters.map((c, i) => `Bab ${i + 1}: ${c}.`).join(' ');
-    const chaptersEn =
-      vol.chaptersEn ||
-      vol.chapters.map((c, i) => `Chapter ${i + 1}: ${c}.`).join(' ');
-
     return {
-      paragraphs: [
-        {
-          title: `Petikan Utama · ${vol.label}`,
-          ar: arQuote,
-          id: idExcerpt,
-          en: enExcerpt,
-          sentences: alignSentences(arQuote, idExcerpt, enExcerpt),
-          words: arWords
-        },
-        {
-          title: `Ikhtisar Ilmiah · ${vol.subtitle}`,
-          ar: `يتناول هذا الجزء (${vol.label}) من كتاب ${kitab.arabicTitle} فترة ${vol.period}، ويعرض أهم الوقائع والمسائل العلمية بمنهجية محققة.`,
-          id: idSummary,
-          en: enSummary,
-          sentences: alignSentences(
-            `يتناول هذا الجزء (${vol.label}) من كتاب ${kitab.arabicTitle} فترة ${vol.period}. ويعرض أهم الوقائع والمسائل العلمية بمنهجية محققة.`,
-            idSummary,
-            enSummary
-          ),
-          words: analyzeWords(
-            `يتناول هذا الجزء من كتاب ${kitab.arabicTitle} أهم الوقائع والمسائل العلمية`,
-            idSummary,
-            enSummary
-          )
-        },
-        {
-          title: `Struktur Bab Utama (${vol.chapters.length} Bahasan)`,
-          ar: chaptersAr,
-          id: chaptersId,
-          en: chaptersEn,
-          sentences: vol.chapters.map((ch, idx) => ({
-            ar: `المحور ${idx + 1}: ${ch}`,
-            id: `Bab ${idx + 1}: ${ch}`,
-            en: `Section ${idx + 1}: ${ch}`
-          })),
-          words: analyzeWords(arQuote, idExcerpt, enExcerpt)
-        }
-      ]
+      meta: deep || {
+        volLabel: { id: vol.label, ar: vol.label, en: vol.label },
+        period: { id: vol.period, ar: vol.period, en: vol.period },
+        subtitle: { id: vol.subtitle, ar: vol.subtitle, en: vol.subtitle }
+      },
+      paragraphs
     };
   }
 
@@ -561,9 +559,14 @@
           )
           .join('');
 
+        const sectionTitle =
+          typeof p.title === 'object' && p.title !== null
+            ? `${p.title.id || ''}${p.title.ar ? ` · ${p.title.ar}` : ''}`
+            : p.title || `Bagian ${idx + 1}`;
+
         return `
         <section class="chapter">
-          <h2>${escapeXml(p.title || `Bagian ${idx + 1}`)}</h2>
+          <h2>${escapeXml(sectionTitle)}</h2>
           <h3>Terjemahan Per Paragraf (Arab · Indonesia · English)</h3>
           <div class="para-box">
             <p class="ar" dir="rtl">${escapeXml(p.ar)}</p>
