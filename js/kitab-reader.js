@@ -27,14 +27,13 @@
     spreadMode: 'spread', // 'spread' | 'single'
     isFullscreen: false,
     isZen: false,
-    audioBarOpen: true,
     pageIndex: 0,
     tocTab: 'chapters',
     searchQuery: '',
     flipDir: null,
     bookVolumesData: [], // [{ vol, ebookData, meta }]
     fullRawText: null,
-    pages: [], // [{ type, volId, volLabel, volSubtitle, chapterTitle, audioText, audioLang, html }]
+    pages: [], // [{ type, volId, volLabel, volSubtitle, chapterTitle, html }]
     tocEntries: [], // [{ title, volId, volLabel, pageIndex }]
     volumeStartPages: {} // { [volId]: pageIndex }
   };
@@ -263,8 +262,6 @@
           volLabel,
           volSubtitle: volSub,
           chapterTitle: `${volLabel} — ${volSub}`,
-          audioText: `${volLabel}. ${volSub}`,
-          audioLang: isAr ? 'ar-SA' : state.langMode === 'en' ? 'en-US' : 'id-ID',
           keepWithNext: true,
           html: `
             <div class="gpb-volume-divider">
@@ -278,10 +275,6 @@
 
       (ebookData?.paragraphs || []).forEach((p, chIdx) => {
         const chTitle = pickLoc(p.title);
-        const audioText =
-          state.langMode === 'ar' ? p.ar : state.langMode === 'en' ? p.en : p.id;
-        const audioLang =
-          state.langMode === 'ar' ? 'ar-SA' : state.langMode === 'en' ? 'en-US' : 'id-ID';
 
         const subLabel =
           state.langMode === 'ar'
@@ -297,8 +290,6 @@
           volLabel,
           volSubtitle: volSub,
           chapterTitle: chTitle,
-          audioText,
-          audioLang,
           keepWithNext: true,
           html: `
             <h4 class="book-subhead">${escapeHtml(subLabel)}</h4>
@@ -315,8 +306,6 @@
             volLabel,
             volSubtitle: volSub,
             chapterTitle: chTitle,
-            audioText,
-            audioLang,
             html: `
               <figure class="gpb-book-plate">
                 <img src="${escapeHtml(p.plate.src)}" alt="${escapeHtml(cap)}" loading="eager" />
@@ -350,8 +339,6 @@
                   volLabel,
                   volSubtitle: volSub,
                   chapterTitle: chTitle,
-                  audioText: piece,
-                  audioLang,
                   html: `<p class="${cls}" style="font-size:${fSize}px;">${highlightText(piece, state.searchQuery)}</p>`
                 });
               });
@@ -369,8 +356,6 @@
                 volLabel,
                 volSubtitle: volSub,
                 chapterTitle: chTitle,
-                audioText: idList[i] || arList[i] || '',
-                audioLang: 'id-ID',
                 html: `
                   <div class="trilingual-stack" style="margin-bottom:0.85rem;">
                     ${arList[i] ? `<div class="tr-lang-block tr-ar"><div class="tr-lang-label">العربية</div><p class="gpb-prose-ar" style="font-size:${state.fontSize + 4}px;margin:0;">${highlightText(arList[i], state.searchQuery)}</p></div>` : ''}
@@ -389,17 +374,10 @@
               volLabel,
               volSubtitle: volSub,
               chapterTitle: chTitle,
-              audioText: state.langMode === 'ar' ? s.ar : state.langMode === 'en' ? s.en : s.id,
-              audioLang,
               html: `
                 <div class="sentence-item" style="margin-bottom:0.65rem;">
                   <div class="sentence-head">
                     <span class="sentence-num">${isAr ? `الجملة ${i + 1}` : state.langMode === 'en' ? `Sentence ${i + 1}` : `Kalimat ${i + 1}`}</span>
-                    <div class="ebook-audio-actions">
-                      ${showAr ? `<button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(s.ar)}" data-speak-lang="ar-SA">🔊 AR</button>` : ''}
-                      ${showId ? `<button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(s.id)}" data-speak-lang="id-ID">🔊 ID</button>` : ''}
-                      ${showEn ? `<button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(s.en)}" data-speak-lang="en-US">🔊 EN</button>` : ''}
-                    </div>
                   </div>
                   ${showAr ? `<p class="arabic sentence-ar" style="font-size:${state.fontSize + 3}px;">${highlightText(s.ar, state.searchQuery)}</p>` : ''}
                   ${showId ? `<p class="sentence-id" style="font-size:${state.fontSize}px;">${!isSingleLang ? '<strong>ID:</strong> ' : ''}${highlightText(s.id, state.searchQuery)}</p>` : ''}
@@ -420,20 +398,18 @@
               volLabel,
               volSubtitle: volSub,
               chapterTitle: chTitle,
-              audioText: p.ar,
-              audioLang: 'ar-SA',
               html: `
                 <div class="word-by-word-grid" dir="rtl" style="margin-bottom:0.6rem;">
                   ${slice
                     .map(
                       (w, offset) => `
-                    <button type="button" class="wbw-tile ${w.verified ? 'verified' : ''}" data-speak-text="${escapeHtml(w.ar)}" data-speak-lang="ar-SA">
+                    <div class="wbw-tile ${w.verified ? 'verified' : ''}">
                       <span class="wbw-index">${i + offset + 1}</span>
                       <span class="wbw-ar arabic">${escapeHtml(w.ar)}</span>
                       <span class="wbw-tr" dir="ltr">${escapeHtml(w.translit)}</span>
                       ${state.langMode === 'id' || state.langMode === 'all' ? `<span class="wbw-id" dir="ltr">${escapeHtml(w.id)}</span>` : ''}
                       ${state.langMode === 'en' || state.langMode === 'all' ? `<span class="wbw-en" dir="ltr">${escapeHtml(w.en)}</span>` : ''}
-                    </button>
+                    </div>
                   `
                     )
                     .join('')}
@@ -460,8 +436,6 @@
         volLabel: activeVol.label,
         volSubtitle: activeVol.subtitle,
         chapterTitle: fullTitle,
-        audioText: state.fullRawText[0],
-        audioLang: kitab.defaultRtl ? 'ar-SA' : 'id-ID',
         keepWithNext: true,
         html: `<h4 class="book-subhead">${escapeHtml(activeVol.label)}</h4><h2 class="book-chapter-title">${escapeHtml(fullTitle)}</h2>`
       });
@@ -475,8 +449,6 @@
             volLabel: activeVol.label,
             volSubtitle: activeVol.subtitle,
             chapterTitle: fullTitle,
-            audioText: piece,
-            audioLang: isRtlFull ? 'ar-SA' : 'id-ID',
             html: `<p class="${isRtlFull ? 'gpb-prose-ar' : 'gpb-prose-latin gpb-book-indent'}" style="font-size:${state.fontSize}px;">${highlightText(piece, state.searchQuery)}</p>`
           });
         });
@@ -574,9 +546,7 @@
       volId: firstVol.id,
       volLabel: firstVolLabel,
       volSubtitle: firstVolSub,
-      chapterTitle: coverTitle,
-      audioText: '',
-      audioLang: 'id-ID'
+      chapterTitle: coverTitle
     };
 
     const flushPage = () => {
@@ -587,8 +557,6 @@
         volLabel: currentMeta.volLabel,
         volSubtitle: currentMeta.volSubtitle,
         chapterTitle: currentMeta.chapterTitle,
-        audioText: currentMeta.audioText,
-        audioLang: currentMeta.audioLang,
         html: currentHtmlParts.join('')
       });
       currentHtmlParts = [];
@@ -636,9 +604,7 @@
           volId: blk.volId,
           volLabel: blk.volLabel,
           volSubtitle: blk.volSubtitle,
-          chapterTitle: blk.chapterTitle,
-          audioText: blk.audioText,
-          audioLang: blk.audioLang
+          chapterTitle: blk.chapterTitle
         };
       }
 
@@ -730,23 +696,11 @@
       `;
     }
 
-    const audioLabel =
-      state.langMode === 'ar' ? '🔊 استماع' : state.langMode === 'en' ? '🔊 Listen' : '🔊 Dengarkan';
-    const pauseLabel =
-      state.langMode === 'ar' ? '⏸ إيقاف مؤقت' : state.langMode === 'en' ? '⏸ Pause' : '⏸ Pause';
     const volLabel = pageObj.volLabel || '';
 
     return `
       <div class="gpb-page-running-head" ${dirAttr}>
         <span>${escapeHtml(bookTitle)}${volLabel ? ` · ${escapeHtml(volLabel)}` : ''}</span>
-        ${
-          pageObj.audioText
-            ? `<div class="gpb-page-audio-group">
-                <button type="button" class="ebook-mini-btn" data-speak-text="${escapeHtml(pageObj.audioText)}" data-speak-lang="${pageObj.audioLang || 'id-ID'}" data-speak-page="${pageNumber}">${audioLabel}</button>
-                <button type="button" class="ebook-mini-btn gpb-inline-pause-btn" data-audio-pause title="Pause / Lanjutkan Audiobook">${pauseLabel}</button>
-              </div>`
-            : ''
-        }
       </div>
       <div class="gpb-page-content" ${dirAttr}>
         ${pageObj.html}
@@ -827,28 +781,6 @@
       : `
         <article class="gpb-page">${renderPageInner(leftPage, state.pageIndex + 1, kitab)}</article>
       `;
-
-    spread.querySelectorAll('[data-speak-text]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const pageNum = btn.dataset.speakPage;
-        window.AryalaylEbook?.speakText?.(btn.dataset.speakText, btn.dataset.speakLang || 'ar-SA', {
-          label: pageNum ? `Hal. ${pageNum}` : ''
-        });
-      });
-    });
-
-    spread.querySelectorAll('[data-audio-pause]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const st = window.AryalaylEbook?.getAudioState?.();
-        if (!st || st.status === 'idle') {
-          playCurrentSpreadAudio();
-        } else {
-          window.AryalaylEbook?.togglePauseAudio?.();
-        }
-      });
-    });
-
-    syncAudioUI();
 
     if (prevBtn) prevBtn.disabled = state.pageIndex <= 0;
     if (nextBtn) nextBtn.disabled = state.pageIndex + step >= total;
@@ -1072,7 +1004,6 @@
     closePopoversAndDrawers();
     syncControlsUI();
 
-    if (typeof populateVoiceSelect === 'function') populateVoiceSelect();
     // Measure after modal layout frame is painted so exact spread dimensions are known!
     requestAnimationFrame(() => {
       paginateBookToViewport(kitab);
@@ -1089,170 +1020,18 @@
     });
   }
 
-  function populateVoiceSelect() {
-    const select = document.getElementById('gpbVoiceSelect');
-    if (!select || !window.AryalaylEbook?.getVoiceCatalog) return;
-
-    const preferredLang = state.langMode === 'ar' ? 'ar-SA' : state.langMode === 'en' ? 'en-US' : 'id-ID';
-    const { presets, systemVoices } = window.AryalaylEbook.getVoiceCatalog(preferredLang);
-    const savedId = window.AryalaylEbook.getVoiceId?.() || 'preset:story';
-
-    const presetOptions = presets
-      .map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.label)}</option>`)
-      .join('');
-
-    const systemOptions = systemVoices
-      .map((v) => {
-        const val = `voice:${v.voiceURI || v.name}`;
-        return `<option value="${escapeHtml(val)}">${escapeHtml(v.name)} (${escapeHtml(v.lang)})</option>`;
-      })
-      .join('');
-
-    select.innerHTML = `
-      <optgroup label="Karakter &amp; Gaya Suara">${presetOptions}</optgroup>
-      ${systemOptions ? `<optgroup label="Suara Perangkat (${systemVoices.length})">${systemOptions}</optgroup>` : ''}
-    `;
-
-    const hasSaved = Array.from(select.options).some((opt) => opt.value === savedId);
-    select.value = hasSaved ? savedId : 'preset:story';
-  }
-
-  function playCurrentSpreadAudio() {
-    const kitab = findKitab(state.kitabId);
-    if (!kitab || !window.AryalaylEbook?.speakText) return;
-
-    const twoPage = isTwoPageSpreadActive();
-    const leftPage = state.pages[state.pageIndex];
-    const rightPage = twoPage ? state.pages[state.pageIndex + 1] : null;
-
-    const queue = [];
-    if (leftPage?.audioText) {
-      queue.push({
-        text: leftPage.audioText,
-        lang: leftPage.audioLang || 'id-ID',
-        label: `Hal. ${state.pageIndex + 1}`
-      });
-    }
-    if (rightPage?.audioText) {
-      queue.push({
-        text: rightPage.audioText,
-        lang: rightPage.audioLang || 'id-ID',
-        label: `Hal. ${state.pageIndex + 2}`
-      });
-    }
-
-    if (!queue.length) {
-      queue.push({
-        text: `${kitab.title}. ${kitab.summary || ''}`,
-        lang: 'id-ID',
-        label: `Sampul`
-      });
-    }
-
-    const playStep = (idx) => {
-      const item = queue[idx];
-      if (!item) return;
-      window.AryalaylEbook.speakText(item.text, item.lang, {
-        label: item.label,
-        onComplete: idx + 1 < queue.length ? () => playStep(idx + 1) : null
-      });
-    };
-
-    playStep(0);
-  }
-
   function syncFloatingOffsets() {
     const modal = document.getElementById('kitabReaderModal');
     if (!modal || !modal.classList.contains('open')) return;
     const topbar = modal.querySelector('.gpb-topbar');
-    const audioBar = document.getElementById('gpbAudioBar');
     const footer = modal.querySelector('.gpb-scrubber-bar');
-    const topH = (topbar?.offsetHeight || 60) + (state.audioBarOpen && audioBar ? audioBar.offsetHeight : 0);
+    const topH = topbar?.offsetHeight || 60;
     const botH = footer?.offsetHeight || 58;
     modal.style.setProperty('--gpb-controls-height', `${topH}px`);
     modal.style.setProperty('--gpb-footer-height', `${botH}px`);
   }
 
-  function syncAudioUI(snapshot) {
-    const audio = snapshot || window.AryalaylEbook?.getAudioState?.() || {
-      status: 'idle',
-      label: '',
-      chunkIndex: 0,
-      totalChunks: 0
-    };
-
-    const statusBadge = document.getElementById('gpbAudioStatusBadge');
-    const playBtn = document.getElementById('gpbAudioPlayBtn');
-    const pauseBtn = document.getElementById('gpbAudioPauseBtn');
-    const stopBtn = document.getElementById('gpbAudioStopBtn');
-    const zenPauseBtn = document.getElementById('gpbZenPauseBtn');
-    const audioBar = document.getElementById('gpbAudioBar');
-    const audioToggleBtn = document.getElementById('gpbAudioToggleBtn');
-
-    if (audioBar) audioBar.classList.toggle('open', state.audioBarOpen);
-    if (audioToggleBtn) {
-      audioToggleBtn.classList.toggle('active', state.audioBarOpen);
-      audioToggleBtn.setAttribute('aria-expanded', String(state.audioBarOpen));
-    }
-    requestAnimationFrame(syncFloatingOffsets);
-
-    const t = window.AryalaylI18n?.t || ((k) => k);
-    const pick = window.AryalaylI18n?.pick || ((a) => a);
-
-    if (statusBadge) {
-      statusBadge.classList.toggle('is-playing', audio.status === 'playing');
-      statusBadge.classList.toggle('is-paused', audio.status === 'paused');
-      if (audio.status === 'playing') {
-        const cur = Math.min(audio.chunkIndex + 1, Math.max(1, audio.totalChunks));
-        const tot = Math.max(1, audio.totalChunks);
-        const playingWord = pick('Memutar', 'جاري التشغيل', 'Playing');
-        statusBadge.textContent = `${audio.label ? `${audio.label} · ` : ''}${playingWord} (${cur}/${tot})`;
-      } else if (audio.status === 'paused') {
-        statusBadge.textContent = `${audio.label ? `${audio.label} · ` : ''}${t('rd.audioPaused')}`;
-      } else {
-        const pageWord = pick('Hal.', 'صفحة', 'Page');
-        statusBadge.textContent = `${t('rd.audioReady')} · ${pageWord} ${state.pageIndex + 1}`;
-      }
-    }
-
-    if (playBtn) {
-      const span = playBtn.querySelector('span');
-      if (span) span.textContent = audio.status === 'paused' ? t('rd.audioResume') : t('rd.audioPlay');
-      playBtn.title = audio.status === 'paused' ? t('rd.audioResume') : t('rd.audioPlay');
-    }
-
-    if (pauseBtn) {
-      pauseBtn.disabled = audio.status === 'idle';
-      pauseBtn.classList.toggle('active', audio.status === 'paused');
-      pauseBtn.setAttribute('aria-pressed', String(audio.status === 'paused'));
-      const span = pauseBtn.querySelector('span');
-      if (span) span.textContent = audio.status === 'paused' ? t('rd.audioPaused') : t('rd.audioPause');
-    }
-
-    if (stopBtn) {
-      stopBtn.disabled = audio.status === 'idle';
-      const span = stopBtn.querySelector('span');
-      if (span) span.textContent = t('rd.audioStop');
-    }
-
-    if (zenPauseBtn) {
-      zenPauseBtn.textContent =
-        audio.status === 'playing'
-          ? `⏸ ${t('rd.audioPause')}`
-          : audio.status === 'paused'
-          ? `▶ ${t('rd.audioResume')}`
-          : `▶ ${t('rd.audioPlay')}`;
-    }
-
-    document.querySelectorAll('.gpb-inline-pause-btn').forEach((btn) => {
-      btn.disabled = audio.status === 'idle';
-      btn.classList.toggle('active', audio.status === 'paused');
-      btn.textContent = audio.status === 'paused' ? `▶ ${t('rd.audioResume')}` : `⏸ ${t('rd.audioPause')}`;
-    });
-  }
-
   function close() {
-    window.AryalaylEbook?.stopAudio?.();
     closePopoversAndDrawers();
 
     const nativeEl = document.fullscreenElement || document.webkitFullscreenElement;
@@ -1276,57 +1055,10 @@
   function init() {
     loadPrefs();
     loadKitabManifest();
-    populateVoiceSelect();
-    syncAudioUI();
-
-    window.AryalaylEbook?.subscribeAudioState?.((snap) => {
-      populateVoiceSelect();
-      syncAudioUI(snap);
-    });
 
     document.getElementById('readerCloseBtn')?.addEventListener('click', close);
     document.getElementById('gpbPrevBtn')?.addEventListener('click', () => turnPage(-1));
     document.getElementById('gpbNextBtn')?.addEventListener('click', () => turnPage(1));
-
-    document.getElementById('gpbAudioToggleBtn')?.addEventListener('click', () => {
-      state.audioBarOpen = !state.audioBarOpen;
-      syncAudioUI();
-      renderBookSpread(true);
-    });
-
-    document.getElementById('gpbAudioPlayBtn')?.addEventListener('click', () => {
-      const st = window.AryalaylEbook?.getAudioState?.();
-      if (st && st.status === 'paused') {
-        window.AryalaylEbook.resumeAudio();
-      } else {
-        playCurrentSpreadAudio();
-      }
-    });
-
-    document.getElementById('gpbAudioPauseBtn')?.addEventListener('click', () => {
-      window.AryalaylEbook?.togglePauseAudio?.();
-    });
-
-    document.getElementById('gpbAudioStopBtn')?.addEventListener('click', () => {
-      window.AryalaylEbook?.stopAudio?.();
-    });
-
-    document.getElementById('gpbVoiceSelect')?.addEventListener('change', (e) => {
-      window.AryalaylEbook?.setVoice?.(e.target.value);
-      if (window.AryalaylToast) {
-        const chosenText = e.target.options[e.target.selectedIndex]?.text || 'Suara diperbarui';
-        window.AryalaylToast(`Suara audiobook: ${chosenText}`);
-      }
-    });
-
-    document.getElementById('gpbZenPauseBtn')?.addEventListener('click', () => {
-      const st = window.AryalaylEbook?.getAudioState?.();
-      if (!st || st.status === 'idle') {
-        playCurrentSpreadAudio();
-      } else {
-        window.AryalaylEbook?.togglePauseAudio?.();
-      }
-    });
 
     document.getElementById('gpbFullscreenBtn')?.addEventListener('click', () => toggleFullscreen());
     document.getElementById('gpbZenBtn')?.addEventListener('click', () => toggleZenMode());
@@ -1359,7 +1091,6 @@
       if (state.langMode === 'id' || state.langMode === 'ar' || state.langMode === 'en') {
         window.AryalaylI18n?.setLanguage?.(state.langMode, { toast: false, syncReader: false });
       }
-      populateVoiceSelect();
       renderBookSpread(true);
     });
 
@@ -1554,12 +1285,9 @@
     savePrefs();
     const sel = document.getElementById('gpbLangSelect');
     if (sel) sel.value = lang;
-    populateVoiceSelect();
     const modal = document.getElementById('kitabReaderModal');
     if (modal && modal.classList.contains('open')) {
       renderBookSpread(true);
-    } else {
-      syncAudioUI();
     }
   }
 

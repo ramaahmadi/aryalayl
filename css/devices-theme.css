@@ -870,8 +870,7 @@ body.keyboard-nav :focus-visible {
 .ebook-tab-row,
 .ebook-export-row,
 .ebook-granularity-group,
-.ebook-lang-toggles,
-.ebook-audio-actions {
+.ebook-lang-toggles {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -959,22 +958,6 @@ body.keyboard-nav :focus-visible {
   letter-spacing: 0.1em;
   color: var(--gold-600);
   font-weight: 700;
-}
-
-.ebook-mini-btn {
-  padding: 0.28rem 0.6rem;
-  border-radius: 6px;
-  font-size: 0.74rem;
-  font-weight: 600;
-  border: 1px solid rgba(229, 201, 143, 0.3);
-  background: rgba(198, 151, 73, 0.12);
-  color: inherit;
-  transition: all var(--transition-fast);
-}
-
-.ebook-mini-btn:hover {
-  background: var(--gold-500);
-  color: #08151a;
 }
 
 /* Per Paragraf Stack */
@@ -1290,52 +1273,6 @@ html[data-theme="parchment"] .section-dark .btn-secondary {
 html[data-theme="parchment"] .section-dark .btn-secondary:hover {
   background: #f3ead7;
   border-color: #8c5e19;
-}
-
-html[data-theme="parchment"] .section-dark .map-audio-toggle.active {
-  background: rgba(156, 110, 38, 0.16);
-  border-color: #9c6e26;
-  color: #7c5012;
-}
-
-html[data-theme="parchment"] .map-audio-bar {
-  background: #fdf9ef;
-  border-color: rgba(156, 110, 38, 0.28);
-  box-shadow: var(--shadow-xs);
-}
-
-html[data-theme="parchment"] .map-audio-badge {
-  background: rgba(156, 110, 38, 0.14);
-  color: #8c5e19;
-  border-color: rgba(156, 110, 38, 0.3);
-}
-
-html[data-theme="parchment"] .map-audio-status {
-  color: #435054;
-}
-
-html[data-theme="parchment"] .map-audio-status.is-playing {
-  color: #8c5e19;
-}
-
-html[data-theme="parchment"] .map-audio-status.is-paused {
-  color: #182428;
-}
-
-html[data-theme="parchment"] .map-audio-voice-wrap label {
-  color: #435054;
-}
-
-html[data-theme="parchment"] .map-voice-select {
-  background: #ffffff;
-  color: #182428;
-  border-color: rgba(156, 110, 38, 0.34);
-}
-
-html[data-theme="parchment"] .map-voice-select option,
-html[data-theme="parchment"] .map-voice-select optgroup {
-  background: #ffffff;
-  color: #182428;
 }
 
 html[data-theme="parchment"] .section-dark .btn-ghost-light {
@@ -1768,7 +1705,6 @@ html[dir="rtl"] .gpb-stage {
 }
 
 html[dir="rtl"] .gpb-topbar,
-html[dir="rtl"] .gpb-audio-bar,
 html[dir="rtl"] .gpb-scrubber-bar,
 html[dir="rtl"] .dossier-card {
   direction: rtl;
