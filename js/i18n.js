@@ -30,7 +30,6 @@
       // Hero & Portal Directory
       'hero.kicker': 'Khazanah Peradaban & Keilmuan Islam',
       'hero.title': 'Menyusuri Cahaya Sejarah & Kitab di Keheningan Malam',
-      'hero.letters': 'Alif · Ra · Ya · Alif · Lam · Ya · Lam',
       'hero.igConnected': 'Terhubung dengan akun resmi',
       'hero.igLink': '@aryalayl di Instagram ↗',
       'hero.leadHtml':
@@ -307,7 +306,6 @@
       // Hero & Portal Directory
       'hero.kicker': 'تراث الحضارة والعلوم الإسلامية',
       'hero.title': 'استلهام أنوار التاريخ والكتب في سكون الليل',
-      'hero.letters': 'ألف · راء · ياء · ألف · لام · ياء · لام',
       'hero.igConnected': 'متصل بالحساب الرسمي',
       'hero.igLink': '@aryalayl على إنستغرام ↗',
       'hero.leadHtml':
@@ -582,7 +580,6 @@
       // Hero & Portal Directory
       'hero.kicker': 'Treasury of Islamic Civilization & Scholarship',
       'hero.title': 'Tracing the Light of History & Classical Books in Night’s Stillness',
-      'hero.letters': 'Alif · Ra · Ya · Alif · Lam · Ya · Lam',
       'hero.igConnected': 'Connected to official account',
       'hero.igLink': '@aryalayl on Instagram ↗',
       'hero.leadHtml':
