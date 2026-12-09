@@ -8,8 +8,6 @@
   const state = {
     journeyIndex: 0,
     stopIndex: 0,
-    isPlaying: false,
-    playTimer: null,
     scale: 1,
     tx: 0,
     ty: 0,
@@ -243,13 +241,11 @@
 
       g.addEventListener('click', (e) => {
         e.stopPropagation();
-        stopPlayback();
         selectStop(idx);
       });
       g.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          stopPlayback();
           selectStop(idx);
         }
       });
@@ -276,7 +272,6 @@
 
     strip.querySelectorAll('.map-step-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
-        stopPlayback();
         selectStop(Number(btn.dataset.step));
       });
     });
@@ -329,7 +324,6 @@
     const shareBtn = document.getElementById('dossierShareBtn');
     if (readBtn) {
       readBtn.addEventListener('click', () => {
-        stopPlayback();
         if (window.AryalaylReader) {
           window.AryalaylReader.open(stop.kitabId, stop.volId);
         }
@@ -352,7 +346,6 @@
   }
 
   function selectJourney(index) {
-    stopPlayback();
     state.journeyIndex = index;
     state.stopIndex = 0;
     resetView();
@@ -361,40 +354,6 @@
       tab.classList.toggle('active', idx === index);
     });
     renderJourney();
-  }
-
-  function togglePlayback() {
-    if (state.isPlaying) {
-      stopPlayback();
-      return;
-    }
-    state.isPlaying = true;
-    updatePlayButton();
-    const advance = () => {
-      const journey = getJourneys()[state.journeyIndex];
-      if (!journey) return;
-      const next = (state.stopIndex + 1) % journey.stops.length;
-      selectStop(next);
-    };
-    state.playTimer = setInterval(advance, 3200);
-  }
-
-  function stopPlayback() {
-    state.isPlaying = false;
-    if (state.playTimer) {
-      clearInterval(state.playTimer);
-      state.playTimer = null;
-    }
-    updatePlayButton();
-  }
-
-  function updatePlayButton() {
-    const btn = document.getElementById('mapPlayBtn');
-    if (!btn) return;
-    const t = window.AryalaylI18n?.t || ((k) => k);
-    btn.innerHTML = state.isPlaying
-      ? `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>${t('map.pause')}</span>`
-      : `<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg><span>${t('map.play')}</span>`;
   }
 
   function zoom(delta) {
@@ -435,12 +394,10 @@
   function rerender() {
     const svg = document.getElementById('historyMapSvg');
     if (!svg) return;
-    stopPlayback();
     renderJourneyTabs();
     renderMapBase(svg);
     applyTransform();
     renderJourney();
-    updatePlayButton();
   }
 
   function initMapEngine() {
@@ -451,23 +408,18 @@
     renderJourneyTabs();
     renderMapBase(svg);
     renderJourney();
-    updatePlayButton();
 
-    // Playback & step buttons
-    const playBtn = document.getElementById('mapPlayBtn');
+    // Step buttons
     const prevBtn = document.getElementById('mapPrevBtn');
     const nextBtn = document.getElementById('mapNextBtn');
-    if (playBtn) playBtn.addEventListener('click', togglePlayback);
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
-        stopPlayback();
         const total = getJourneys()[state.journeyIndex].stops.length;
         selectStop((state.stopIndex - 1 + total) % total);
       });
     }
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
-        stopPlayback();
         const total = getJourneys()[state.journeyIndex].stops.length;
         selectStop((state.stopIndex + 1) % total);
       });
@@ -509,7 +461,6 @@
   window.AryalaylMap = {
     init: initMapEngine,
     selectJourney,
-    stopPlayback,
     rerender
   };
 })();

@@ -81,9 +81,7 @@
       'map.eyebrow': 'Atlas Kartografi Interaktif',
       'map.title': 'Peta Perjalanan Sejarah Islam',
       'map.subtitle':
-        'Ikuti lintasan dakwah dari Makkah dan Madinah menuju Damaskus, Baghdad, Kairo, Cordoba, Samarkand, hingga Samudra Pasai dan Demak. Klik setiap kota atau putar linimasa kronologisnya.',
-      'map.play': 'Putar Perjalanan',
-      'map.pause': 'Jeda Perjalanan',
+        'Ikuti lintasan dakwah dari Makkah dan Madinah menuju Damaskus, Baghdad, Kairo, Cordoba, Samarkand, hingga Samudra Pasai dan Demak. Klik setiap kota atau gunakan panah untuk menjelajahi kronik setiap titik.',
       'map.legendHint': 'Klik kota atau gunakan panah untuk membuka kronik',
       'map.point': 'Titik',
       'map.figuresLabel': 'Tokoh Utama',
@@ -350,8 +348,6 @@
       'map.title': 'خريطة مسارات التاريخ الإسلامي',
       'map.subtitle':
         'تتبع مسارات الدعوة والحضارة من مكة والمدينة نحو دمشق وبغداد والقاهرة وقرطبة وسمرقند إلى سامودرا باساي ودماك.',
-      'map.play': 'تشغيل المسار',
-      'map.pause': 'إيقاف مؤقت',
       'map.legendHint': 'انقر على أي مدينة أو استخدم الأسهم لعرض السجل التاريخي',
       'map.point': 'محطة',
       'map.figuresLabel': 'أبرز الشخصيات',
@@ -615,9 +611,7 @@
       'map.eyebrow': 'Interactive Historical Cartography',
       'map.title': 'Islamic Historical Journey Map',
       'map.subtitle':
-        'Trace scholarly and da‘wah routes from Mecca and Medina to Damascus, Baghdad, Cairo, Cordoba, Samarkand, Samudra Pasai, and Demak. Click any city or play the timeline.',
-      'map.play': 'Play Journey',
-      'map.pause': 'Pause Journey',
+        'Trace scholarly and da‘wah routes from Mecca and Medina to Damascus, Baghdad, Cairo, Cordoba, Samarkand, Samudra Pasai, and Demak. Click any city or use the arrows to explore its historical chronicle.',
       'map.legendHint': 'Click a city or use arrows to open its historical chronicle',
       'map.point': 'Stop',
       'map.figuresLabel': 'Key Figures',
