@@ -1096,3 +1096,438 @@ body.tv-mode .tv-remote-hint {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ==========================================================================
+   6. Complete Cross-Page Light (parchment) & Dark (night) Adaptation
+   Ensures Header, All 6 Pages, Map, Cards, Stepper, Footer & Modals adapt cleanly
+   ========================================================================== */
+
+/* --- Dark Mode (night) Completeness Fixes --- */
+html[data-theme="night"] .library-banner h3,
+html[data-theme="night"] .madzhab-head h3,
+html[data-theme="night"] .pemahaman-panel-head h3 {
+  color: #ffffff;
+}
+
+html[data-theme="night"] .modal-header {
+  background: #08151a;
+}
+
+html[data-theme="night"] .share-textarea,
+html[data-theme="night"] .reader-search-input {
+  background: #0a181e;
+  color: #f4efe4;
+  border-color: rgba(229, 201, 143, 0.24);
+}
+
+html[data-theme="night"] .donate-bank-item {
+  border-color: rgba(244, 239, 228, 0.14);
+  background: #0f242c;
+}
+
+/* --- Light Mode (parchment / Manuskrip Klasik) Adaptation Across All 6 Pages --- */
+html[data-theme="parchment"] body {
+  background-color: var(--bg-parchment);
+  color: var(--ink-primary);
+}
+
+/* Header & Mobile Drawer */
+html[data-theme="parchment"] .site-header {
+  background: rgba(247, 243, 234, 0.92);
+  border-bottom-color: rgba(156, 110, 38, 0.2);
+}
+
+html[data-theme="parchment"] .site-header.scrolled {
+  background: rgba(247, 243, 234, 0.97);
+  border-bottom-color: rgba(156, 110, 38, 0.28);
+  box-shadow: 0 8px 26px rgba(24, 36, 40, 0.08);
+}
+
+html[data-theme="parchment"] .brand-name {
+  color: #182428;
+}
+
+html[data-theme="parchment"] .brand-arabic {
+  color: #8c5e19;
+}
+
+html[data-theme="parchment"] .brand-tagline {
+  color: #5d686c;
+}
+
+html[data-theme="parchment"] .nav-link {
+  color: #2c3a3e;
+}
+
+html[data-theme="parchment"] .nav-link:hover,
+html[data-theme="parchment"] .nav-link.active {
+  color: #8c5e19;
+  background: rgba(156, 110, 38, 0.14);
+}
+
+html[data-theme="parchment"] .header-util-btn,
+html[data-theme="parchment"] .header-ig-link,
+html[data-theme="parchment"] .header-donate-btn,
+html[data-theme="parchment"] .mobile-menu-btn {
+  color: #243439;
+  background: rgba(156, 110, 38, 0.1);
+  border-color: rgba(156, 110, 38, 0.3);
+}
+
+html[data-theme="parchment"] .header-util-btn:hover,
+html[data-theme="parchment"] .header-util-btn.active,
+html[data-theme="parchment"] .header-ig-link:hover,
+html[data-theme="parchment"] .header-donate-btn:hover {
+  background: rgba(156, 110, 38, 0.22);
+  color: #182428;
+  border-color: #8c5e19;
+}
+
+@media (max-width: 760px) {
+  html[data-theme="parchment"] .nav-links {
+    background: rgba(247, 243, 234, 0.98);
+    border-bottom-color: rgba(156, 110, 38, 0.24);
+  }
+}
+
+/* Halaman 1: Beranda Directory & Support Banner */
+html[data-theme="parchment"] .support-banner {
+  background: linear-gradient(135deg, #fdfaf3 0%, #efe4cc 100%);
+  border-color: rgba(156, 110, 38, 0.32);
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-theme="parchment"] .support-banner-left h3 {
+  color: #182428;
+}
+
+html[data-theme="parchment"] .support-banner-left p {
+  color: #435054;
+}
+
+html[data-theme="parchment"] .support-banner .filter-chip {
+  background: #ffffff;
+  color: #8c5e19;
+  border-color: rgba(156, 110, 38, 0.34);
+}
+
+html[data-theme="parchment"] .support-banner .filter-chip:hover {
+  background: var(--gold-500);
+  color: #09161b;
+}
+
+/* Halaman 2 (#peta-sejarah) & Halaman 6 (#studio-kutipan): Adapt .section-dark to Light Parchment */
+html[data-theme="parchment"] .section-dark {
+  background-color: var(--bg-parchment);
+  color: var(--ink-primary);
+}
+
+html[data-theme="parchment"] .section-dark .section-eyebrow {
+  color: #8c5e19;
+}
+
+html[data-theme="parchment"] .section-dark .section-title {
+  color: #182428;
+}
+
+html[data-theme="parchment"] .section-dark .section-subtitle {
+  color: #435054;
+}
+
+html[data-theme="parchment"] .section-dark .page-breadcrumb {
+  color: #8c5e19;
+  background: rgba(156, 110, 38, 0.11);
+  border-color: rgba(156, 110, 38, 0.28);
+}
+
+html[data-theme="parchment"] .section-dark .journey-tab {
+  background: #ffffff;
+  color: #364448;
+  border-color: rgba(24, 36, 40, 0.14);
+}
+
+html[data-theme="parchment"] .section-dark .journey-tab:hover {
+  color: #182428;
+  border-color: #9c6e26;
+}
+
+html[data-theme="parchment"] .section-dark .journey-tab.active {
+  background: var(--gold-500);
+  color: #0b1c22;
+  border-color: var(--gold-500);
+}
+
+html[data-theme="parchment"] .section-dark .btn-secondary {
+  background: #ffffff;
+  color: #182428;
+  border-color: rgba(156, 110, 38, 0.35);
+}
+
+html[data-theme="parchment"] .section-dark .btn-secondary:hover {
+  background: #f3ead7;
+  border-color: #8c5e19;
+}
+
+html[data-theme="parchment"] .section-dark .btn-ghost-light {
+  color: #8c5e19;
+  background: rgba(156, 110, 38, 0.1);
+  border-color: rgba(156, 110, 38, 0.28);
+}
+
+html[data-theme="parchment"] .section-dark .btn-ghost-light:hover {
+  background: rgba(156, 110, 38, 0.22);
+  color: #182428;
+}
+
+/* Antique Parchment Cartography Map in Light Mode */
+html[data-theme="parchment"] .map-stage {
+  background: radial-gradient(circle at 48% 45%, #f5eedc 0%, #e4d7bc 100%);
+  border-color: rgba(156, 110, 38, 0.34);
+  box-shadow: var(--shadow-md);
+}
+
+html[data-theme="parchment"] .map-land {
+  fill: #d4c09b;
+  stroke: rgba(120, 84, 30, 0.34);
+}
+
+html[data-theme="parchment"] .map-land-highlight {
+  fill: #c6af82;
+  stroke: rgba(120, 84, 30, 0.5);
+}
+
+html[data-theme="parchment"] .map-graticule {
+  stroke: rgba(24, 36, 40, 0.08);
+}
+
+html[data-theme="parchment"] .map-sea-label {
+  fill: rgba(24, 36, 40, 0.34);
+}
+
+html[data-theme="parchment"] .map-route-base {
+  stroke: rgba(140, 94, 25, 0.32);
+}
+
+html[data-theme="parchment"] .map-route-active {
+  stroke: #9c6e26;
+  filter: drop-shadow(0 0 4px rgba(156, 110, 38, 0.35));
+}
+
+html[data-theme="parchment"] .map-node-dot {
+  fill: #9c6e26;
+  stroke: #ffffff;
+}
+
+html[data-theme="parchment"] .map-node.active .map-node-dot,
+html[data-theme="parchment"] .map-node:hover .map-node-dot {
+  fill: #182428;
+}
+
+html[data-theme="parchment"] .map-node-label {
+  fill: #182428;
+  stroke: #f5eedc;
+}
+
+html[data-theme="parchment"] .map-node.active .map-node-label {
+  fill: #7d5210;
+}
+
+html[data-theme="parchment"] .map-tool-btn {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(156, 110, 38, 0.32);
+  color: #182428;
+}
+
+html[data-theme="parchment"] .map-legend {
+  background: rgba(247, 243, 234, 0.94);
+  border-top-color: rgba(24, 36, 40, 0.1);
+  color: #435054;
+}
+
+html[data-theme="parchment"] .map-step-pill {
+  color: #435054;
+  background: rgba(24, 36, 40, 0.06);
+}
+
+html[data-theme="parchment"] .map-step-pill:hover {
+  color: #182428;
+  border-color: #9c6e26;
+}
+
+html[data-theme="parchment"] .map-step-pill.active {
+  background: rgba(156, 110, 38, 0.18);
+  color: #8c5e19;
+  border-color: rgba(156, 110, 38, 0.45);
+}
+
+/* Dossier Card in Light Mode */
+html[data-theme="parchment"] .dossier-card {
+  background: #ffffff;
+  border-color: rgba(156, 110, 38, 0.28);
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-theme="parchment"] .dossier-meta,
+html[data-theme="parchment"] .dossier-arabic {
+  color: #8c5e19;
+}
+
+html[data-theme="parchment"] .dossier-city,
+html[data-theme="parchment"] .dossier-event-title,
+html[data-theme="parchment"] .dossier-detail-box strong {
+  color: #182428;
+}
+
+html[data-theme="parchment"] .dossier-desc,
+html[data-theme="parchment"] .dossier-detail-box span {
+  color: #435054;
+}
+
+html[data-theme="parchment"] .dossier-details,
+html[data-theme="parchment"] .dossier-actions {
+  border-color: rgba(24, 36, 40, 0.1);
+}
+
+html[data-theme="parchment"] .dossier-quote-box {
+  background: #faf6ec;
+  border-left-color: #9c6e26;
+}
+
+html[data-theme="parchment"] .dossier-quote-box p {
+  color: #182428;
+}
+
+html[data-theme="parchment"] .dossier-quote-box small {
+  color: #8c5e19;
+}
+
+/* Halaman 6 (#studio-kutipan): IG Banner & Quote Cards in Light Mode */
+html[data-theme="parchment"] .ig-official-banner {
+  background: linear-gradient(135deg, #fdfaf3 0%, #f1e6cf 100%);
+  border-color: rgba(156, 110, 38, 0.34);
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-theme="parchment"] .ig-official-info strong {
+  color: #182428;
+}
+
+html[data-theme="parchment"] .ig-official-info strong span {
+  color: #8c5e19 !important;
+  background: rgba(156, 110, 38, 0.14) !important;
+}
+
+html[data-theme="parchment"] .ig-official-info p {
+  color: #435054;
+}
+
+html[data-theme="parchment"] .quote-card {
+  background: #ffffff;
+  border-color: rgba(24, 36, 40, 0.12);
+  box-shadow: var(--shadow-xs);
+}
+
+html[data-theme="parchment"] .quote-card:hover {
+  border-color: #9c6e26;
+  box-shadow: var(--shadow-md);
+}
+
+html[data-theme="parchment"] .quote-card-category {
+  color: #8c5e19;
+}
+
+html[data-theme="parchment"] .quote-card-arabic,
+html[data-theme="parchment"] .quote-card-text {
+  color: #182428;
+}
+
+html[data-theme="parchment"] .quote-card-source {
+  color: #5d686c;
+}
+
+html[data-theme="parchment"] .quote-card-footer {
+  border-top-color: rgba(24, 36, 40, 0.1);
+}
+
+/* Page Stepper Bar, Footer, Mobile Nav & Modals in Light Mode */
+html[data-theme="parchment"] .page-stepper-bar {
+  background: #eee5d2;
+  border-top-color: rgba(156, 110, 38, 0.24);
+  border-bottom-color: rgba(156, 110, 38, 0.2);
+}
+
+html[data-theme="parchment"] .page-stepper-btn {
+  background: #ffffff;
+  color: #182428;
+  border-color: rgba(156, 110, 38, 0.34);
+}
+
+html[data-theme="parchment"] .page-step-pill {
+  color: #435054;
+  border-color: rgba(24, 36, 40, 0.16);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+html[data-theme="parchment"] .page-step-pill:hover {
+  color: #8c5e19;
+  border-color: #9c6e26;
+}
+
+html[data-theme="parchment"] .page-step-pill.active {
+  background: #9c6e26;
+  color: #ffffff;
+  border-color: #9c6e26;
+}
+
+html[data-theme="parchment"] .site-footer {
+  background: #e6dcc7;
+  color: #435054;
+  border-top-color: rgba(156, 110, 38, 0.25);
+}
+
+html[data-theme="parchment"] .footer-col h4 {
+  color: #182428;
+}
+
+html[data-theme="parchment"] .footer-grid {
+  border-bottom-color: rgba(24, 36, 40, 0.12);
+}
+
+html[data-theme="parchment"] .footer-links a:hover {
+  color: #8c5e19;
+}
+
+html[data-theme="parchment"] .site-footer .arabic {
+  color: #8c5e19 !important;
+}
+
+html[data-theme="parchment"] .site-footer .btn-ghost-light {
+  color: #182428;
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(156, 110, 38, 0.34);
+}
+
+html[data-theme="parchment"] .mobile-bottom-nav {
+  background: rgba(247, 243, 234, 0.96);
+  border-top-color: rgba(156, 110, 38, 0.24);
+}
+
+html[data-theme="parchment"] .mobile-bottom-item {
+  color: #5d686c;
+}
+
+html[data-theme="parchment"] .mobile-bottom-item.active {
+  color: #8c5e19;
+}
+
+html[data-theme="parchment"] .donate-summary-pill strong,
+html[data-theme="parchment"] .donate-direct-ig-note strong,
+html[data-theme="parchment"] .donate-blessing-head .arabic {
+  color: #8c5e19 !important;
+}
+
+html[data-theme="parchment"] .toast {
+  background: #faf6ec;
+  color: #182428;
+  border-color: rgba(156, 110, 38, 0.45);
+}
