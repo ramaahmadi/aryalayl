@@ -15,6 +15,9 @@
   }
 
   function getQuotesList() {
+    if (window.AryalaylDailyQuotes?.getAllQuotesForToday) {
+      return window.AryalaylDailyQuotes.getAllQuotesForToday();
+    }
     return window.ARYALAYL_DATA_I18N?.getLocalizedQuotes?.() || window.ARYALAYL_QUOTES || [];
   }
 
@@ -361,9 +364,55 @@
     renderPemahamanAll();
   }
 
-  /* ---------- Quotes Gallery Section ---------- */
+  /* ---------- Quotes Gallery & Daily Relatable Youth Spotlight ---------- */
+  function renderDailyQuoteSpotlight() {
+    const box = document.getElementById('dailyQuoteSpotlight');
+    const dailyApi = window.AryalaylDailyQuotes;
+    if (!box || !dailyApi) return;
+
+    const q = dailyApi.getDailyYouthQuote();
+    const dateStr = dailyApi.getFormattedToday();
+    const editionNum = dailyApi.getDailyEditionNumber();
+    const totalEd = (window.ARYALAYL_DAILY_QUOTES_BANK || []).length || 31;
+
+    box.innerHTML = `
+      <div class="daily-quote-top">
+        <div class="daily-quote-badges">
+          <span class="daily-badge-primary">✦ ${t('qt.dailyBadge')}</span>
+          <span class="daily-badge-meta">${t('qt.dailyEdition')} #${editionNum}/${totalEd} · ${dateStr}</span>
+        </div>
+        <span class="daily-refresh-pill">↻ ${t('qt.dailyRefreshNote')}</span>
+      </div>
+
+      <div class="daily-quote-body">
+        <div class="daily-quote-arabic arabic">${q.arabic}</div>
+        <p class="daily-quote-text">“${q.text}”</p>
+        <div class="daily-quote-source">— ${q.source} · <em>${q.category}</em></div>
+      </div>
+
+      <div class="daily-quote-actions">
+        <button type="button" class="btn btn-primary" id="dailyQuoteShareBtn">
+          ${t('qt.designShare')}
+        </button>
+        <button type="button" class="btn-ghost-light" id="dailyQuoteCopyBtn">
+          ${t('qt.copy')}
+        </button>
+      </div>
+    `;
+
+    document.getElementById('dailyQuoteShareBtn')?.addEventListener('click', () => {
+      if (window.AryalaylShare) window.AryalaylShare.open(q);
+    });
+    document.getElementById('dailyQuoteCopyBtn')?.addEventListener('click', () => {
+      const txt = `${q.arabic}\n\n“${q.text}”\n— ${q.source}\n\n${q.hashtags}`;
+      navigator.clipboard?.writeText(txt).then(() => showToast(t('qt.copiedToast')));
+    });
+  }
+
   function renderQuotes(componentFilter = activeQuotesFilter) {
     activeQuotesFilter = componentFilter || 'semua';
+    renderDailyQuoteSpotlight();
+
     const grid = document.getElementById('quotesGrid');
     const allQuotes = getQuotesList();
     if (!grid || !allQuotes.length) return;
@@ -597,6 +646,27 @@
     navigateToPage(resolveInitialPage(), false);
   }
 
+  function startDailyQuoteWatcher() {
+    if (!window.AryalaylDailyQuotes?.getLocalDateKey) return;
+    let lastDateKey = window.AryalaylDailyQuotes.getLocalDateKey();
+
+    const checkDayRollover = () => {
+      const nowKey = window.AryalaylDailyQuotes.getLocalDateKey();
+      if (nowKey !== lastDateKey) {
+        lastDateKey = nowKey;
+        heroQuoteIndex = 0;
+        renderHeroQuote();
+        renderQuotes(activeQuotesFilter);
+        showToast(t('qt.dailyUpdatedToast'));
+      }
+    };
+
+    setInterval(checkDayRollover, 30000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) checkDayRollover();
+    });
+  }
+
   function rerenderAll() {
     renderHeroQuote();
     renderTimeline(activeTimelineFilter);
@@ -614,6 +684,7 @@
     renderKitabShowcase();
     initPemahaman();
     initQuotes();
+    startDailyQuoteWatcher();
     initNavigation();
     if (window.AryalaylReader) window.AryalaylReader.init();
     if (window.AryalaylShare) window.AryalaylShare.init();
