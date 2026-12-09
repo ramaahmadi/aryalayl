@@ -239,16 +239,307 @@
     ctx.fillText('instagram.com/aryalayl · Sejarah & Khazanah Islam', W / 2, footerY + 82);
   }
 
+  const CAPTION_REFLECTIONS = {
+    tawakal: {
+      id: [
+        'Kadang yang membuat hati terasa penuh sesak bukanlah beratnya kenyataan hari ini, melainkan skenario kekhawatiran tentang hari esok yang belum tentu terjadi. Tenang saja—kamu tidak diminta mengendalikan seluruh hasil akhir, cukup tunaikan bagian terbaikmu hari ini dengan niat yang lurus.',
+        'Melalui pengingat lembut ini, mari belajar meletakkan rasa cemas di tempat yang semestinya: dalam doa dan tawakal yang tenang kepada Sang Pemilik Takdir. Tarik napas dalam, perbaiki langkah kecilmu malam ini, lalu biarkan Allah menjaga sisanya.'
+      ],
+      ar: [
+        'غالباً لا يُتعب القلب ثقلُ اللحظة الحاضرة بقدر ما تُتعبه مخاوف الغد وتوقعاته المرهقة. لم يُطلب منك أن تضمن النتائج كاملة، بل أن تسعى بصدق اليوم وتُحسن الظن بربك.',
+        'اترك مساحةً للسكينة في قلبك هذه الليلة، وافتح نافذةً للرجاء والدعاء، واثقاً أن تدبير الله لك ألطف وأحكم مما تتصوّر.'
+      ],
+      en: [
+        'Most of the exhaustion we carry comes not from today’s real weight, but from replaying tomorrow’s anxieties before they even arrive. You are only asked to show up with sincere effort today and leave outcomes in wiser hands.',
+        'Take a quiet breath tonight, release the urge to control every detail, and trust that the One who guided you this far knows exactly how to carry you through.'
+      ]
+    },
+    ketenangan: {
+      id: [
+        'Di tengah derasnya linimasa yang tak pernah berhenti bergerak, jiwa kita diam-diam merindukan ruang jeda yang hening dan jujur. Terlalu sering menatap pencapaian orang lain hanya membuat kita lupa mensyukuri perjalanan indah yang sedang Allah rangkai untuk kita.',
+        'Luangkan beberapa menit sebelum terlelap untuk meletakkan layar, menenangkan pikiran, dan menyapa Allah lewat dzikir yang pelan. Ketenangan yang sejati selalu tumbuh dari hati yang ingat kepada Penciptanya.'
+      ],
+      ar: [
+        'وسط ضجيج المنصات وسرعة الأخبار اليومية، يشتاق القلب إلى لحظة صدقٍ وسكون بعيداً عن المقارنات المتعبة. كثيراً ما تنبع الطمأنينة حين نتوقف عن الركض ونعود بقلوبنا إلى ذكر الله.',
+        'امنح نفسك دقائق هادئة بعيداً عن الشاشة الليلة، واستعد توازن روحك بدعاءٍ صادق يملأ صدرك سكينةً ورضا.'
+      ],
+      en: [
+        'Amid endless feeds and curated highlights, our souls quietly ache for stillness and honesty. Comparing your behind-the-scenes chapter to someone else’s highlight reel only drains gratitude.',
+        'Step back from the screen for a few minutes tonight, breathe slowly, and reconnect your heart with remembrance and quiet prayer.'
+      ]
+    },
+    lelah: {
+      id: [
+        'Ada hari-hari ketika tugas kuliah, pekerjaan, dan tanggung jawab hidup terasa menumpuk di waktu yang bersamaan. Wajar jika raga merasa letih—bahkan para pejuang terbaik pun butuh waktu untuk menarik napas sebelum melangkah lagi.',
+        'Yang perlu selalu kita ingat adalah bahwa setiap keringat, rasa penat, dan sabar yang dijalani di jalan yang halal sedang dihitung oleh Allah sebagai amal baik. Istirahatkan dirimu secukupnya, lalu lanjutkan dengan hati yang lebih lapang.'
+      ],
+      ar: [
+        'تمرّ أيام تتزاحم فيها مسؤوليات الدراسة والعمل حتى يشعر المرء بضيق الوقت وثقل الطريق. والتعب البشري طبيعي، لكن الأجمل أن يتحوّل هذا الجهد بالنية الصالحة إلى عبادةٍ وأجر.',
+        'خذ قسطاً من الراحة، وجدّد نيتك لله، وتذكّر أن الله لا يضيع تعب من أحسن السعي وصبر.'
+      ],
+      en: [
+        'Some seasons pile study, work, and responsibilities onto the same week, leaving both mind and shoulders heavy. Feeling tired does not mean you are failing; it simply means you are human.',
+        'Remember that every honest effort made with pure intention carries lasting worth with Allah. Rest briefly, renew your purpose, and keep stepping forward gently.'
+      ]
+    },
+    ikhlaskan: {
+      id: [
+        'Tidak semua hal yang kita inginkan ternyata cocok untuk menjaga keutuhan hati dan masa depan kita. Ketika satu pintu tertutup atau rencana yang disusun rapi berbelok arah, di balik layar ada kasih sayang Allah yang sedang melindungi langkah kita.',
+        'Belajar mengikhlaskan memang tidak pernah instan, tetapi kepercayaan kepada hikmah Allah selalu memberi ruang bagi harapan baru yang jauh lebih menenangkan.'
+      ],
+      ar: [
+        'ليست كل الأشياء التي نتمناها خيرًا لقلوبنا ومستقبلنا؛ فكثيراً ما يحمل المنع في طيّاته حفظاً ولطفاً خفياً لا ندركه إلا بعد حين.',
+        'حين تتسع ثقتك بحكمة الله، يصبح الرضا باباً للطمأنينة وبدايةً لأقدار أجمل مما خطّطت له.'
+      ],
+      en: [
+        'Not everything we hope for is meant to stay, because sometimes what walks away was quietly protecting our peace. When doors close or plans shift unexpectedly, unseen mercy is often at work.',
+        'Letting go takes patience, yet trusting Allah’s broader view slowly clears the ache and makes room for what truly fits your soul.'
+      ]
+    },
+    bangkit: {
+      id: [
+        'Setiap manusia pernah tergelincir, menunda kebaikan, atau merasa jauh dari versi terbaik dirinya sendiri. Namun pintu kembali kepada Allah tidak pernah dikunci selama kita masih mau mengetuknya dengan penyesalan yang jujur.',
+        'Jangan biarkan rasa bersalah menghentikan langkah hijrahmu. Mulailah lagi hari ini dari satu amalan ringan yang konsisten, karena rahmat Allah selalu jauh lebih luas daripada masa lalu kita.'
+      ],
+      ar: [
+        'كل إنسان معرّض للتعثر والفتور، لكن أجمل ما في رحلة الإيمان أن باب العودة إلى الله مفتوح دائماً لمن أقبل بصدق وندم.',
+        'لا تدع أخطاء الأمس تقعدك عن البداية الجديدة؛ خطوة صادقة اليوم قد تغيّر مسار حياتك كله نحو النور.'
+      ],
+      en: [
+        'Everyone stumbles, drifts, or feels miles away from their best intentions at times. What matters most is never letting shame keep you from returning to the One who loves sincere repentance.',
+        'Begin again today with one honest step—no past chapter is too heavy for Allah’s mercy to rewrite with light.'
+      ]
+    },
+    sahabat: {
+      id: [
+        'Lingkungan dan teman terdekat perlahan membentuk cara kita berpikir, berbicara, hingga memandang arah hidup. Di usia muda yang penuh persimpangan, memiliki sahabat yang berani mengingatkan kita saat mulai lalai adalah rezeki yang tak ternilai.',
+        'Mari terus menjadi teman yang membawa kesejukan sekaligus menjaga hati bersama-sama dalam kebaikan—baik di dunia nyata maupun di ruang digital.'
+      ],
+      ar: [
+        'الصحبة الصالحة تصنع أثراً عميقاً في ثبات القلب واستقامة الفكر، ووجود صديق يذكّرك بالخير عند الغفلة نعمةٌ لا تُقدّر بثمن.',
+        'احرص على أن تكون قريباً ممن يرفعون همتك نحو العلم والعمل الصالح، وكن أنت أيضاً ذلك الصديق المضيء لغيرك.'
+      ],
+      en: [
+        'The company you keep quietly shapes your habits, your standards, and the direction of your heart. Having even a small circle that pulls you gently toward goodness is a priceless blessing.',
+        'Strive to walk alongside friends who remind you of purpose, and be that steady, uplifting presence for the people around you too.'
+      ]
+    },
+    waktuTakdir: {
+      id: [
+        'Fase usia dua puluhan dan pencarian jati diri sering membuat kita cemas saat melihat pencapaian orang lain tampak lebih cepat. Padahal setiap orang berjalan di jalur dan jam takdir yang berbeda, yang dirancang khusus sesuai kebutuhannya masing-masing.',
+        'Fokuslah mematangkan diri, merawat doa, dan mengerjakan amanah di depan mata—sebab apa yang sudah ditakdirkan untukmu tak akan pernah tersesat mencari waktunya.'
+      ],
+      ar: [
+        'المقارنة بتوقيت الآخرين تسرق بهجة السعي؛ فلكل شخص مسارٌ وزمنٌ كتبه الله له بحكمة بالغة، وما قُدّر لك لن يسبقه أحد إليك.',
+        'ركّز على بناء نفسك اليوم وإتقان ما بين يديك، فالأرزاق والفرص تأتي في وقتها الأجمل لا قبل أوانها.'
+      ],
+      en: [
+        'Your twenties and seasons of transition easily tempt you to measure your pace against someone else’s calendar. Yet every soul unfolds on a timeline tailored by divine wisdom.',
+        'Keep nurturing your skills, prayer, and character right where you are—what is truly written for you will never miss its appointed moment.'
+      ]
+    },
+    malam: {
+      id: [
+        'Nama Aryalayl (ارياليل) terinspirasi dari keheningan malam—waktu ketika hiruk-pikuk dunia mereda dan doa terasa begitu dekat ke langit. Di saat mata dunia terpejam, sujud serta munajat yang lirih sering kali menjadi awal ketenangan jiwa.',
+        'Simpan catatan kecil malam ini untuk berbincang dengan Allah tanpa perlu merangkai kata yang indah, cukup sampaikan seluruh harap dan lelahmu dengan tulus.'
+      ],
+      ar: [
+        'اسم «أرياليل» يستلهم من سكون الليل حين تهدأ الأصوات وتصفو القلوب لمناجاة رب العالمين. في تلك اللحظات الخالصة يجد التعبُ راحته والقلقُ سكينته.',
+        'اجعل لك خلوةً قصيرة مع الله هذه الليلة، وابثث فيها دعاءك بصدق؛ فالدعوات الصامتة في جوف الليل تفتح أبواب الفرج.'
+      ],
+      en: [
+        'The name Aryalayl draws from the quiet stillness of night—the hour when worldly noise fades and heartfelt prayer rises unobstructed. In those peaceful moments, weary hearts rediscover clarity and strength.',
+        'Set aside a few unhurried minutes tonight to speak candidly with Allah; sincere whispers in the dark often become tomorrow’s answered light.'
+      ]
+    },
+    sirah: {
+      id: [
+        'Perjalanan Sirah Nabawiyah mengajarkan bahwa keteguhan iman bukan berarti bebas dari rintangan, melainkan keberanian melangkah bersama keyakinan penuh kepada pertolongan Allah. Dari lembah Makkah hingga cahaya Madinah, setiap fase penuh dengan keteladanan strategis sekaligus kelembutan akhlak.',
+        'Pelajari kronologi lengkap hijrah dan perjalanan dakwah Nabi ﷺ pada peta interaktif dan ensiklopedia kitab di Aryalayl agar sejarah tidak sekadar terbaca, tetapi hidup di hati kita.'
+      ],
+      ar: [
+        'تعلّمنا السيرة النبوية أن الثبات على الحق لا يعني غياب التحديات، بل يعني اليقين بمعية الله ولطفه في أشد الساعات، كما ظهر في رحلة الهجرة من مكة إلى المدينة.',
+        'تأمّل محطات السيرة على الخريطة التفاعلية وفي صفحات المكتبة الرقمية بأرياليل لتستلهم من هدي النبوة نوراً لخطواتك اليوم.'
+      ],
+      en: [
+        'The Prophetic Sirah shows us that steadfast faith is not the absence of hardship, but unwavering trust in Allah’s company through every narrow pass—from Makkah to the flourishing society of Madinah.',
+        'Explore the full journey across our interactive historical atlas and multi-volume Sirah library on Aryalayl.'
+      ]
+    },
+    sejarah: {
+      id: [
+        'Membaca sejarah peradaban Islam membuka cakrawala berpikir kita agar tidak terjebak pada pandangan sesaat. Karya para sejarawan besar seperti Imam Ibnu Katsir dan Ibnu Iyas merangkai pelajaran dari kebangkitan hingga kejatuhan negeri-negeri terdahulu sebagai cermin kebijaksanaan.',
+        'Jadikan kisah masa lalu sebagai kompas masa depan: ambillah hikmah ketekunan para ulama, keikhlasan para perintis, dan kerendahan hati menghadapi putaran zaman.'
+      ],
+      ar: [
+        'قراءة التاريخ الإسلامي توسّع مدارك العقل وتمنح البصيرة عمقاً في فهم سنن الله في الأمم والدول، كما دوّنها كبار المؤرخين كابن كثير وابن إياس.',
+        'تصفّح موسوعة البداية والنهاية وبدائع الزهور كاملة في أرياليل لتستخلص العبر وتستنير بتجارب الحضارة الإسلامية.'
+      ],
+      en: [
+        'Studying Islamic history widens our perspective beyond fleeting headlines, letting us trace patterns of rise, resilience, and renewal recorded by masters like Ibn Kathir and Ibn Iyas.',
+        'Browse complete historical chronicles and route maps on Aryalayl so past wisdom becomes clarity for the road ahead.'
+      ]
+    },
+    fikih: {
+      id: [
+        'Keindahan khazanah Fikih Empat Madzhab menunjukkan betapa luasnya keluasan ilmu dan adab para ulama salaf dalam memahami wahyu. Perbedaan pendapat dalam cabang ibadah bukan ruang perpecahan, melainkan kekayaan metodologi yang melatih sikap lapang dada dan saling menghormati.',
+        'Dengan memahami dalil di balik setiap pandangan madzhab Hanafi, Maliki, Syafi’i, dan Hanbali, ibadah kita menjadi lebih tenang, berilmu, dan penuh adab.'
+      ],
+      ar: [
+        'تُبرز دراسة الفقه على المذاهب الأربعة سعةَ أفق علمائنا الأجلاء وأدبهم الرفيع في الاستنباط ومراعاة الدليل، حيث يغدو الاختلاف المعتبر رحمةً وتيسيراً لا سبباً للتفرقة.',
+        'تعمّق في كتاب الفقه على المذاهب الأربعة في أرياليل لتؤدي عبادتك على بصيرة وعلم وخشوع.'
+      ],
+      en: [
+        'Exploring Comparative Fiqh across the four classical schools reveals the intellectual rigor and deep humility of our scholars. Respectful difference in legal details is a legacy of breadth and mercy, never division.',
+        'Read the full 6-volume Jurisprudence of the Four Madhhabs on Aryalayl to worship with deeper understanding and grace.'
+      ]
+    },
+    ilmu: {
+      id: [
+        'Menuntut ilmu adalah perjalanan seumur hidup yang memuliakan akal sekaligus melembutkan hati. Dari rihlah para pencari hadits melintasi gurun dan lautan hingga kesungguhan kita membaca hari ini, niat yang tulus selalu mengubah proses belajar menjadi tangga menuju keberkahan.',
+        'Jangan berkecil hati jika kemajuanmu terasa pelan—teruslah membaca, menyimak audio kajian, dan mengamalkan ilmu sedikit demi sedikit secara konsisten.'
+      ],
+      ar: [
+        'طلبُ العلم رحلةٌ ممتدة مدى الحياة تُنير العقل وتُزكّي الروح، ومن صدق في سلوكه يسّر الله له أبواب الفهم والبركة.',
+        'واصل القراءة والتعلم والاستماع بانتظام في أرياليل، ولو بخطوات يسيرة يومياً؛ فإن قليل العلم الدائم يثمر أثراً عظيماً.'
+      ],
+      en: [
+        'Seeking beneficial knowledge is a lifelong journey that sharpens the mind while softening the heart. Every sincere step toward learning transforms ordinary effort into lasting barakah.',
+        'Stay steady in reading, reflecting, and practicing one insight at a time—consistency always outlasts rushed intensity.'
+      ]
+    },
+    adabAkhlak: {
+      id: [
+        'Pada akhirnya, kedalaman ilmu dan banyaknya ibadah paling tampak melalui kelembutan akhlak, kejujuran hati, serta cara kita memperlakukan sesama. Kemampuan menahan amarah, memilih kata yang baik di media sosial, serta menjaga ketulusan di ruang sepi adalah cermin kedewasaan iman.',
+        'Semoga Allah menghiasi lisan kita dengan tutur kata yang meneduhkan dan menjaga hati kita agar senantiasa bersih dari kesombongan.'
+      ],
+      ar: [
+        'الغاية الكبرى من العلم والعبادة هي تزكية النفس وحسن الخلق، فيظهر أثر الإيمان في لين الكلمة، وضبط الغضب، ومراقبة الله في السر والعلن.',
+        'نسأل الله أن يجمّل أخلاقنا، ويطهر قلوبنا من الكبر والغل، ويجعلنا مفاتيح للخير أينما حللنا.'
+      ],
+      en: [
+        'Ultimately, the fruit of faith and knowledge shines through character: gentle speech, patience under pressure, and quiet integrity when nobody is watching.',
+        'Ask Allah to refine our hearts, guard our tongues online and offline, and make our presence a source of calm for others.'
+      ]
+    },
+    remaja: {
+      id: [
+        'Masa muda adalah fase paling berharga untuk menanam benih kebiasaan baik, keberanian bermimpi besar, dan kedekatan yang akrab dengan Al-Qur’an. Tidak apa-apa jika saat ini kamu masih merintis dari nol—yang terpenting adalah arah langkahmu terus mengarah pada rida Allah.',
+        'Jadikan setiap langkah hari ini bernilai ibadah dan manfaat seluas mungkin bagi keluarga serta sekitarmu. Simpan dan bagikan pengingat harian ini kepada teman perjuanganmu.'
+      ],
+      ar: [
+        'مرحلة الشباب هي أنفسُ سنوات العمر لبناء العادات الصالحة، وترسيخ الهمة العالية، وربط القلب بالقرآن والعلم النافع.',
+        'لا تستصغر ما تبدأ به اليوم؛ فبذور الخير التي تغرسها في شبابك ستؤتي أكلها نوراً وبركة في حياتك كلها.'
+      ],
+      en: [
+        'Youth is a golden window to plant steady habits, nurture noble ambitions, and anchor your life around purpose. You do not need everything figured out today—simply keep walking in the right direction.',
+        'Turn today’s energy into meaningful growth and quiet service, and share this daily reminder with someone walking a similar path.'
+      ]
+    }
+  };
+
+  function resolveCaptionThemeKey(q) {
+    const id = String(q.id || '').toLowerCase();
+    const textBlob = `${q.category || ''} ${q.source || ''} ${q.component || ''}`.toLowerCase();
+
+    const byId = {
+      'qy-01': 'tawakal',
+      'qy-02': 'ketenangan',
+      'qy-03': 'lelah',
+      'qy-04': 'ikhlaskan',
+      'qy-05': 'bangkit',
+      'qy-06': 'sahabat',
+      'qy-07': 'waktuTakdir',
+      'qy-08': 'adabAkhlak',
+      'qy-09': 'malam',
+      'qy-10': 'adabAkhlak',
+      'qy-11': 'ilmu',
+      'qy-12': 'adabAkhlak',
+      'qy-13': 'waktuTakdir',
+      'qy-14': 'tawakal',
+      'qy-15': 'malam',
+      'qy-16': 'lelah',
+      'qy-17': 'ikhlaskan',
+      'qy-18': 'ketenangan',
+      'qy-19': 'adabAkhlak',
+      'qy-20': 'waktuTakdir',
+      'qy-21': 'remaja',
+      'qy-22': 'ketenangan',
+      'qy-23': 'adabAkhlak',
+      'qy-24': 'remaja',
+      'qy-25': 'tawakal',
+      'qy-26': 'remaja',
+      'qy-27': 'remaja',
+      'qy-28': 'bangkit',
+      'qy-29': 'bangkit',
+      'qy-30': 'ketenangan',
+      'qy-31': 'malam',
+      'q-aryalayl-1': 'malam',
+      'q-sirah-1': 'sirah',
+      'q-bidayah-1': 'sejarah',
+      'q-badai-1': 'sejarah',
+      'q-fikih-1': 'fikih',
+      'q-peta-1': 'ilmu',
+      'q-pemahaman-1': 'adabAkhlak',
+      'q-fikih-2': 'fikih',
+      'q-sejarah-2': 'sirah'
+    };
+    if (byId[id]) return byId[id];
+
+    if (textBlob.includes('sirah') || textBlob.includes('hijrah') || textBlob.includes('fathu') || textBlob.includes('السيرة')) return 'sirah';
+    if (textBlob.includes('fikih') || textBlob.includes('madzhab') || textBlob.includes('syafi') || textBlob.includes('الفقه')) return 'fikih';
+    if (textBlob.includes('bidayah') || textBlob.includes('badai') || textBlob.includes('bada\'i') || textBlob.includes('sejarah') || textBlob.includes('التاريخ')) return 'sejarah';
+    if (textBlob.includes('malam') || textBlob.includes('tahajud') || textBlob.includes('aryalayl') || textBlob.includes('الليل')) return 'malam';
+    if (textBlob.includes('ilmu') || textBlob.includes('rihlah') || textBlob.includes('العلم')) return 'ilmu';
+    if (textBlob.includes('pemahaman') || textBlob.includes('tazkiyatun') || textBlob.includes('hati') || textBlob.includes('adab')) return 'adabAkhlak';
+    if (textBlob.includes('remaja') || textBlob.includes('شباب') || textBlob.includes('youth')) return 'remaja';
+    return 'ilmu';
+  }
+
   function buildCaption() {
     if (!state.quote) return '';
+    const lang = window.AryalaylI18n?.getLang?.() || 'id';
+    const themeKey = resolveCaptionThemeKey(state.quote);
+    const themePack = CAPTION_REFLECTIONS[themeKey] || CAPTION_REFLECTIONS.ilmu;
+    const paras = themePack[lang] || themePack.id;
+    const cleanCat = (state.quote.category || 'Aryalayl · Renungan Islami').trim();
+    const sourceLine = state.quote.source ? state.quote.source.trim() : 'Aryalayl (ارياليل)';
+
     const parts = [];
-    if (state.quote.arabic) parts.push(state.quote.arabic);
-    parts.push(`“${state.quote.text}”`);
-    parts.push(`— ${state.quote.source}`);
+    if (lang === 'ar') {
+      parts.push(`✨ تأملات أرياليل | ${cleanCat}`);
+      parts.push('');
+      parts.push(paras[0]);
+      parts.push('');
+      parts.push(paras[1]);
+      parts.push('');
+      parts.push(`📖 المرجع الملهم: ${sourceLine}`);
+      parts.push('🌙 اكتشف الخرائط التاريخية وموسوعة الـ 25 كتاباً عبر أرياليل (ارياليل) · @aryalayl');
+      parts.push('🔗 https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA==');
+    } else if (lang === 'en') {
+      parts.push(`✨ Aryalayl Evening Reflection | ${cleanCat}`);
+      parts.push('');
+      parts.push(paras[0]);
+      parts.push('');
+      parts.push(paras[1]);
+      parts.push('');
+      parts.push(`📖 Inspired by: ${sourceLine}`);
+      parts.push('🌙 Explore the interactive Islamic atlas & 25-volume classic library on Aryalayl (ارياليل) · @aryalayl');
+      parts.push('🔗 https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA==');
+    } else {
+      parts.push(`✨ Renungan Malam Aryalayl | ${cleanCat}`);
+      parts.push('');
+      parts.push(paras[0]);
+      parts.push('');
+      parts.push(paras[1]);
+      parts.push('');
+      parts.push(`📖 Terinspirasi dari: ${sourceLine}`);
+      parts.push('🌙 Simpan, amalkan & jelajahi peta sejarah serta 25 jilid kitab klasik lengkap di Aryalayl (ارياليل) · @aryalayl');
+      parts.push('🔗 https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA==');
+    }
+
     parts.push('');
-    parts.push('Dibagikan dari Aryalayl (ارياليل) · Follow & tag @aryalayl');
-    parts.push('https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA==');
-    parts.push(state.quote.hashtags || '#Aryalayl #QuotesIslami #SejarahIslam #KitabKlasik');
+    parts.push(state.quote.hashtags || '#Aryalayl #RenunganIslami #SejarahIslam #KitabKlasik');
     return parts.join('\n');
   }
 
@@ -360,6 +651,8 @@
 
   function open(quoteObj) {
     state.quote = {
+      id: quoteObj.id || quoteObj.quoteId || '',
+      component: quoteObj.component || '',
       category: quoteObj.category || 'Aryalayl · Kutipan Islami',
       arabic: quoteObj.arabic || '',
       text: quoteObj.text || '',
@@ -479,6 +772,7 @@
   function rerender() {
     renderFormatAndThemePills();
     if (state.quote) {
+      syncCaptionBox();
       renderInstagramCanvas();
     }
   }

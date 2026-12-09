@@ -14,6 +14,7 @@
     whatsappDisplay: '0899-9700-096',
     whatsappBaseUrl: 'https://wa.me/628999700096',
     instagramUrl: 'https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA==',
+    instagramDmUrl: 'https://ig.me/m/aryalayl',
     instagramHandle: '@aryalayl',
     qrisImageUrl: '',
     saweriaUrl: '',
@@ -170,9 +171,9 @@
           <div class="donate-bank-item">
             <div>
               <strong>${t('dn.igTitle')}</strong>
-              <span>${ARYALAYL_DONATE_CONFIG.instagramHandle} · instagram.com/aryalayl</span>
+              <span>${ARYALAYL_DONATE_CONFIG.instagramHandle} · ig.me/m/aryalayl</span>
             </div>
-            <a href="${ARYALAYL_DONATE_CONFIG.instagramUrl}" target="_blank" rel="noopener noreferrer" class="btn-ghost-gold">${t('dn.openDm')}</a>
+            <a href="${ARYALAYL_DONATE_CONFIG.instagramDmUrl}" id="donateIgQuickLink" target="_blank" rel="noopener noreferrer" class="btn-ghost-gold">${t('dn.openDm')}</a>
           </div>
         </div>
       </div>
@@ -186,6 +187,25 @@
         });
       });
     });
+
+    box.querySelector('#donateIgQuickLink')?.addEventListener('click', copyForDirectInstagramDm);
+  }
+
+  function copyForDirectInstagramDm() {
+    const pick = window.AryalaylI18n?.pick || ((a) => a);
+    const msg = buildConfirmationText();
+    try {
+      navigator.clipboard?.writeText(msg).catch(() => {});
+    } catch {}
+    if (window.AryalaylToast) {
+      window.AryalaylToast(
+        pick(
+          'Pesan donasi disalin! Membuka chat DM @aryalayl — tinggal tempel (Paste) lalu kirim.',
+          'تم نسخ رسالة التبرع! جارٍ فتح محادثة @aryalayl المباشرة — الصق الرسالة وأرسلها.',
+          'Donation message copied! Opening @aryalayl DM chat — just paste and send.'
+        )
+      );
+    }
   }
 
   function syncDonateUI() {
@@ -232,6 +252,16 @@
     const waQuickLink = document.getElementById('donateWaQuickLink');
     if (waQuickLink) {
       waQuickLink.href = buildWhatsappConfirmUrl();
+    }
+
+    const igConfirmBtn = document.getElementById('donateIgConfirmBtn');
+    if (igConfirmBtn) {
+      igConfirmBtn.href = ARYALAYL_DONATE_CONFIG.instagramDmUrl;
+    }
+
+    const igQuickLink = document.getElementById('donateIgQuickLink');
+    if (igQuickLink) {
+      igQuickLink.href = ARYALAYL_DONATE_CONFIG.instagramDmUrl;
     }
 
     const resultCard = document.getElementById('donateConfirmStage');
@@ -384,6 +414,8 @@
       state.confirmed = false;
       syncDonateUI();
     });
+
+    document.getElementById('donateIgConfirmBtn')?.addEventListener('click', copyForDirectInstagramDm);
 
     document.getElementById('donateCopyConfirmBtn')?.addEventListener('click', () => {
       navigator.clipboard?.writeText(buildConfirmationText()).then(() => {
