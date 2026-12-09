@@ -2250,3 +2250,240 @@ button {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ==========================================================================
+   Multi-Page Architecture (6 Independent Pages)
+   ========================================================================== */
+.app-page {
+  display: none;
+}
+
+.app-page.active {
+  display: block;
+  animation: aryalaylPageEnter 260ms var(--ease-out);
+}
+
+@keyframes aryalaylPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-subpage {
+  min-height: calc(100vh - 200px);
+  padding-top: calc(var(--header-height) + 2.8rem);
+}
+
+.page-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1.35rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(198, 151, 73, 0.12);
+  border: 1px solid rgba(198, 151, 73, 0.28);
+  color: var(--gold-600);
+}
+
+.section-dark .page-breadcrumb,
+html[data-theme="night"] .page-breadcrumb {
+  color: var(--gold-300);
+  background: rgba(229, 201, 143, 0.1);
+  border-color: rgba(229, 201, 143, 0.24);
+}
+
+.page-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* Beranda Directory Portal Cards */
+.portal-directory {
+  padding: 3.75rem 0 4.5rem;
+  background: var(--bg-sand);
+  border-top: 1px solid var(--border-light);
+}
+
+html[data-theme="night"] .portal-directory {
+  background: #0d1d23;
+  border-top-color: rgba(244, 239, 228, 0.08);
+}
+
+.portal-dir-head {
+  margin-bottom: 2rem;
+}
+
+.portal-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.portal-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.55rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+html[data-theme="night"] .portal-card {
+  background: #13252d;
+  border-color: rgba(244, 239, 228, 0.1);
+}
+
+.portal-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-500);
+  box-shadow: var(--shadow-md);
+}
+
+.portal-card-num {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+  margin-bottom: 0.45rem;
+}
+
+html[data-theme="night"] .portal-card-num {
+  color: var(--gold-300);
+}
+
+.portal-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-bottom: 0.45rem;
+}
+
+html[data-theme="night"] .portal-card h3 {
+  color: #ffffff;
+}
+
+.portal-card p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+html[data-theme="night"] .portal-card p {
+  color: var(--ink-on-dark-muted);
+}
+
+.portal-card-cta {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--gold-600);
+}
+
+html[data-theme="night"] .portal-card-cta {
+  color: var(--gold-300);
+}
+
+/* Bottom Page Stepper Bar */
+.page-stepper-bar {
+  background: #0a171c;
+  border-top: 1px solid rgba(244, 239, 228, 0.1);
+  border-bottom: 1px solid rgba(244, 239, 228, 0.08);
+  padding: 1.25rem 0;
+}
+
+.page-stepper-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.page-stepper-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(229, 201, 143, 0.28);
+  background: rgba(19, 37, 45, 0.9);
+  color: var(--ink-on-dark);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.page-stepper-btn:hover:not(:disabled) {
+  background: var(--gold-500);
+  color: #09161b;
+  border-color: var(--gold-500);
+}
+
+.page-stepper-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.page-stepper-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.page-step-pill {
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-on-dark-muted);
+  border: 1px solid rgba(244, 239, 228, 0.14);
+  transition: all var(--transition-fast);
+}
+
+.page-step-pill:hover {
+  color: var(--gold-300);
+  border-color: rgba(229, 201, 143, 0.35);
+}
+
+.page-step-pill.active {
+  background: var(--gold-500);
+  color: #09161b;
+  border-color: var(--gold-500);
+}
+
+@media (max-width: 1080px) {
+  .portal-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .portal-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-subpage {
+    padding-top: calc(var(--header-height) + 1.8rem);
+  }
+
+  .page-stepper-pills {
+    order: -1;
+    width: 100%;
+  }
+}

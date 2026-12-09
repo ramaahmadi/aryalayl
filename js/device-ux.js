@@ -194,32 +194,19 @@
     });
   }
 
-  /* ---------- Mobile Bottom Navigation Scrollspy ---------- */
+  /* ---------- Mobile Bottom Navigation Multi-Page Sync ---------- */
   function initMobileBottomNav() {
     const items = Array.from(document.querySelectorAll('.mobile-bottom-item[data-section]'));
-    if (!items.length || !('IntersectionObserver' in window)) return;
-
-    const sectionMap = new Map();
+    if (!items.length) return;
     items.forEach((item) => {
-      const sec = document.getElementById(item.dataset.section);
-      if (sec) sectionMap.set(sec, item);
+      item.addEventListener('click', (e) => {
+        const targetPage = item.dataset.pageLink || item.dataset.section;
+        if (targetPage && window.AryalaylApp && window.AryalaylApp.navigateToPage) {
+          e.preventDefault();
+          window.AryalaylApp.navigateToPage(targetPage);
+        }
+      });
     });
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const activeItem = sectionMap.get(entry.target);
-            if (activeItem) {
-              items.forEach((i) => i.classList.toggle('active', i === activeItem));
-            }
-          }
-        });
-      },
-      { rootMargin: '-35% 0px -55% 0px', threshold: 0.01 }
-    );
-
-    sectionMap.forEach((_, sec) => observer.observe(sec));
   }
 
   function init() {

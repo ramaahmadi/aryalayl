@@ -24,7 +24,7 @@
     href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/styles.css?v=8" />
+  <link rel="stylesheet" href="css/styles.css?v=11" />
   <link rel="stylesheet" href="css/devices-theme.css?v=8" />
   <link rel="stylesheet" href="css/playbooks-reader.css?v=9" />
 </head>
@@ -32,7 +32,7 @@
   <!-- ======================== HEADER ======================== -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#beranda" class="brand" aria-label="Aryalayl Beranda">
+      <a href="#beranda" class="brand" data-page-link="beranda" aria-label="Aryalayl Beranda">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
             <rect x="6" y="6" width="16" height="16" rx="1.5" />
@@ -49,12 +49,13 @@
         </span>
       </a>
 
-      <nav class="nav-links" id="navLinks" aria-label="Navigasi Utama">
-        <a href="#peta-sejarah" class="nav-link">Peta Perjalanan</a>
-        <a href="#lini-masa" class="nav-link">Sejarah</a>
-        <a href="#perpustakaan-kitab" class="nav-link">Perpustakaan Kitab</a>
-        <a href="#pemahaman-islam" class="nav-link">Pemahaman Islam</a>
-        <a href="#studio-kutipan" class="nav-link">Quotes &amp; IG</a>
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi Halaman Utama">
+        <a href="#beranda" class="nav-link active" data-page-link="beranda">Beranda</a>
+        <a href="#peta-sejarah" class="nav-link" data-page-link="peta-sejarah">Peta Perjalanan</a>
+        <a href="#lini-masa" class="nav-link" data-page-link="lini-masa">Sejarah</a>
+        <a href="#perpustakaan-kitab" class="nav-link" data-page-link="perpustakaan-kitab">Perpustakaan Kitab</a>
+        <a href="#pemahaman-islam" class="nav-link" data-page-link="pemahaman-islam">Pemahaman Islam</a>
+        <a href="#studio-kutipan" class="nav-link" data-page-link="studio-kutipan">Quotes &amp; IG</a>
       </nav>
 
       <div class="header-actions">
@@ -127,117 +128,174 @@
     </div>
   </header>
 
-  <main>
-    <!-- ======================== HERO ======================== -->
-    <section class="hero" id="beranda">
-      <div class="hero-bg" aria-hidden="true">
-        <img
-          src="assets/images/hero-aryalayl.jpg"
-          alt="Pelataran arsitektur Islam klasik pada malam hari bermandikan cahaya lentera dan bulan sabit"
-        />
-      </div>
-
-      <div class="container hero-grid">
-        <div>
-          <div class="hero-kicker">
-            <span class="hero-kicker-line" aria-hidden="true"></span>
-            <span>Khazanah Peradaban &amp; Keilmuan Islam</span>
-          </div>
-
-          <h1 class="hero-title">
-            Menyusuri Cahaya Sejarah &amp; Kitab di Keheningan Malam
-          </h1>
-
-          <div class="hero-arabic-calligraphy">
-            <span class="arabic">ارياليل</span>
-            <span class="hero-letters-breakdown">Alif · Ra · Ya · Alif · Lam · Ya · Lam</span>
-          </div>
-
-          <div class="hero-ig-strip">
-            <span>Terhubung dengan akun resmi</span>
-            <a
-              href="https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA=="
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-              </svg>
-              @aryalayl di Instagram ↗
-            </a>
-          </div>
-
-          <p class="hero-lead">
-            Aryalayl menghimpun peta perjalanan sejarah Islam lintas benua, pembaca kitab klasik lengkap—dari
-            <em>Al-Bidayah wa an-Nihayah</em>, <em>Bada’i az-Zuhur</em>, <em>Fikih Empat Madzhab</em>, hingga
-            <em>Sirah Nabawiyah</em>—serta studio kutipan Islami yang selaras dengan nuansa malam <strong>@aryalayl</strong>,
-            adaptif di Mobile, Tablet, Desktop, hingga Smart TV.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#peta-sejarah" class="btn btn-primary">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
-                <line x1="8" y1="2" x2="8" y2="18" />
-                <line x1="16" y1="6" x2="16" y2="22" />
-              </svg>
-              Jelajahi Peta Sejarah
-            </a>
-            <a href="#perpustakaan-kitab" class="btn btn-secondary">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-              </svg>
-              Buka 25 Jilid Kitab
-            </a>
-          </div>
-
-          <div class="hero-metrics">
-            <div class="metric-item">
-              <strong>25</strong>
-              <span>Berkas &amp; Jilid Kitab</span>
-            </div>
-            <div class="metric-item">
-              <strong>4 Rute</strong>
-              <span>Atlas Perjalanan Sejarah</span>
-            </div>
-            <div class="metric-item">
-              <strong>4 Madzhab</strong>
-              <span>Perbandingan Fikih</span>
-            </div>
-            <div class="metric-item">
-              <strong>All Devices</strong>
-              <span>Mobile · Desktop · TV</span>
-            </div>
-          </div>
+  <main id="aryalaylPagesMain">
+    <!-- ======================== HALAMAN 1: BERANDA ======================== -->
+    <section class="app-page active" id="beranda" data-page="beranda" data-page-title="Beranda">
+      <div class="hero">
+        <div class="hero-bg" aria-hidden="true">
+          <img
+            src="assets/images/hero-aryalayl.jpg"
+            alt="Pelataran arsitektur Islam klasik pada malam hari bermandikan cahaya lentera dan bulan sabit"
+          />
         </div>
 
-        <!-- Contextual Islamic Quote Card in Hero -->
-        <aside class="hero-quote-panel" aria-label="Kutipan Islami Pilihan">
-          <div class="quote-panel-top">
-            <span class="quote-tag" id="heroQuoteTag">Filosofi Aryalayl</span>
-            <button type="button" class="btn-ghost-light" id="heroQuoteNextBtn">
-              Kutipan Lain →
-            </button>
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-kicker">
+              <span class="hero-kicker-line" aria-hidden="true"></span>
+              <span>Khazanah Peradaban &amp; Keilmuan Islam</span>
+            </div>
+
+            <h1 class="hero-title">
+              Menyusuri Cahaya Sejarah &amp; Kitab di Keheningan Malam
+            </h1>
+
+            <div class="hero-arabic-calligraphy">
+              <span class="arabic">ارياليل</span>
+              <span class="hero-letters-breakdown">Alif · Ra · Ya · Alif · Lam · Ya · Lam</span>
+            </div>
+
+            <div class="hero-ig-strip">
+              <span>Terhubung dengan akun resmi</span>
+              <a
+                href="https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA=="
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+                @aryalayl di Instagram ↗
+              </a>
+            </div>
+
+            <p class="hero-lead">
+              Aryalayl menghimpun peta perjalanan sejarah Islam lintas benua, pembaca kitab klasik lengkap—dari
+              <em>Al-Bidayah wa an-Nihayah</em>, <em>Bada’i az-Zuhur</em>, <em>Fikih Empat Madzhab</em>, hingga
+              <em>Sirah Nabawiyah</em>—serta studio kutipan Islami yang selaras dengan nuansa malam <strong>@aryalayl</strong>,
+              adaptif di Mobile, Tablet, Desktop, hingga Smart TV.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#peta-sejarah" class="btn btn-primary" data-page-link="peta-sejarah">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+                  <line x1="8" y1="2" x2="8" y2="18" />
+                  <line x1="16" y1="6" x2="16" y2="22" />
+                </svg>
+                Buka Halaman Peta Sejarah
+              </a>
+              <a href="#perpustakaan-kitab" class="btn btn-secondary" data-page-link="perpustakaan-kitab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+                Buka Halaman Kitab (25 Jilid)
+              </a>
+            </div>
+
+            <div class="hero-metrics">
+              <div class="metric-item">
+                <strong>25</strong>
+                <span>Berkas &amp; Jilid Kitab</span>
+              </div>
+              <div class="metric-item">
+                <strong>4 Rute</strong>
+                <span>Atlas Perjalanan Sejarah</span>
+              </div>
+              <div class="metric-item">
+                <strong>4 Madzhab</strong>
+                <span>Perbandingan Fikih</span>
+              </div>
+              <div class="metric-item">
+                <strong>6 Halaman</strong>
+                <span>Portal Terstruktur</span>
+              </div>
+            </div>
           </div>
-          <div class="quote-panel-arabic arabic" id="heroQuoteArabic"></div>
-          <p class="quote-panel-translation" id="heroQuoteText"></p>
-          <div class="quote-panel-source" id="heroQuoteSource"></div>
-          <div class="quote-panel-footer">
-            <span style="font-size:0.78rem;color:var(--ink-on-dark-muted);">Watermark @aryalayl · 9:16 &amp; 4:5</span>
-            <button type="button" class="btn btn-primary" id="heroQuoteShareBtn">
-              Bagikan ke Instagram
-            </button>
+
+          <!-- Contextual Islamic Quote Card in Hero -->
+          <aside class="hero-quote-panel" aria-label="Kutipan Islami Pilihan">
+            <div class="quote-panel-top">
+              <span class="quote-tag" id="heroQuoteTag">Filosofi Aryalayl</span>
+              <button type="button" class="btn-ghost-light" id="heroQuoteNextBtn">
+                Kutipan Lain →
+              </button>
+            </div>
+            <div class="quote-panel-arabic arabic" id="heroQuoteArabic"></div>
+            <p class="quote-panel-translation" id="heroQuoteText"></p>
+            <div class="quote-panel-source" id="heroQuoteSource"></div>
+            <div class="quote-panel-footer">
+              <span style="font-size:0.78rem;color:var(--ink-on-dark-muted);">Watermark @aryalayl · 9:16 &amp; 4:5</span>
+              <button type="button" class="btn btn-primary" id="heroQuoteShareBtn">
+                Bagikan ke Instagram
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Direktori Halaman Aryalayl (Gateway Cards menuju tiap halaman khusus) -->
+      <div class="portal-directory">
+        <div class="container">
+          <div class="portal-dir-head">
+            <div>
+              <div class="section-eyebrow">Jelajahi Bagian Website</div>
+              <h2 class="section-title" style="font-size:clamp(1.7rem,2.6vw,2.35rem);">Direktori Halaman Aryalayl</h2>
+              <p class="section-subtitle">Pilih ruang baca atau topik yang ingin Anda kunjungi secara fokus pada halaman tersendiri.</p>
+            </div>
           </div>
-        </aside>
+
+          <div class="portal-cards-grid">
+            <a href="#peta-sejarah" class="portal-card" data-page-link="peta-sejarah">
+              <span class="portal-card-num">Halaman 02 · Atlas Kartografi</span>
+              <h3>Peta Perjalanan Sejarah</h3>
+              <p>Telusuri 4 rute dakwah &amp; peradaban dari Makkah, Madinah, Baghdad, Kairo, Cordoba hingga Nusantara.</p>
+              <span class="portal-card-cta">Buka Halaman →</span>
+            </a>
+
+            <a href="#lini-masa" class="portal-card" data-page-link="lini-masa">
+              <span class="portal-card-num">Halaman 03 · Kronologi</span>
+              <h3>Lini Masa Sejarah Islam</h3>
+              <p>Filter era Kenabian, Khulafaur Rasyidin, Umayyah–Abbasiyah, Mamluk, Utsmani &amp; Nusantara.</p>
+              <span class="portal-card-cta">Buka Halaman →</span>
+            </a>
+
+            <a href="#perpustakaan-kitab" class="portal-card" data-page-link="perpustakaan-kitab">
+              <span class="portal-card-num">Halaman 04 · 25 Jilid E-Book</span>
+              <h3>Perpustakaan Kitab Klasik</h3>
+              <p>Baca 4 kitab monumental (421–665+ halaman per kitab) dalam bahasa Arab, Indonesia &amp; Inggris.</p>
+              <span class="portal-card-cta">Buka Halaman →</span>
+            </a>
+
+            <a href="#pemahaman-islam" class="portal-card" data-page-link="pemahaman-islam">
+              <span class="portal-card-num">Halaman 05 · Disiplin Ilmu</span>
+              <h3>Pemahaman &amp; 4 Madzhab</h3>
+              <p>Pelajari Aqidah, Ulumul Qur’an–Hadits, Tasawuf serta matriks perbandingan fikih empat madzhab.</p>
+              <span class="portal-card-cta">Buka Halaman →</span>
+            </a>
+
+            <a href="#studio-kutipan" class="portal-card" data-page-link="studio-kutipan">
+              <span class="portal-card-num">Halaman 06 · @aryalayl</span>
+              <h3>Quotes &amp; Studio Instagram</h3>
+              <p>Galeri kutipan Islami pilihan &amp; generator kartu 1080p untuk Story, Feed, dan media sosial.</p>
+              <span class="portal-card-cta">Buka Halaman →</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ======================== SECTION 1: INTERACTIVE HISTORICAL JOURNEY MAP ======================== -->
-    <section class="section section-dark" id="peta-sejarah">
+    <!-- ======================== HALAMAN 2: PETA PERJALANAN SEJARAH ======================== -->
+    <section class="section section-dark app-page app-subpage" id="peta-sejarah" data-page="peta-sejarah" data-page-title="Peta Perjalanan Sejarah">
       <div class="container">
+        <div class="page-breadcrumb">
+          <a href="#beranda" data-page-link="beranda">Beranda</a>
+          <span aria-hidden="true">/</span>
+          <span>Halaman 2 · Peta Perjalanan Sejarah</span>
+        </div>
         <div class="section-header reveal">
           <div>
             <div class="section-eyebrow">Atlas Kartografi Interaktif</div>
@@ -292,9 +350,14 @@
       </div>
     </section>
 
-    <!-- ======================== SECTION 2: HISTORICAL TIMELINE ======================== -->
-    <section class="section" id="lini-masa">
+    <!-- ======================== HALAMAN 3: LINI MASA SEJARAH ======================== -->
+    <section class="section app-page app-subpage" id="lini-masa" data-page="lini-masa" data-page-title="Lini Masa Sejarah Islam">
       <div class="container">
+        <div class="page-breadcrumb">
+          <a href="#beranda" data-page-link="beranda">Beranda</a>
+          <span aria-hidden="true">/</span>
+          <span>Halaman 3 · Lini Masa Sejarah Islam</span>
+        </div>
         <div class="section-header reveal">
           <div>
             <div class="section-eyebrow">Kronologi Peradaban</div>
@@ -317,9 +380,14 @@
       </div>
     </section>
 
-    <!-- ======================== SECTION 3: KITAB LIBRARY (4 WORKS, 25 VOLUMES) ======================== -->
-    <section class="section section-sand" id="perpustakaan-kitab">
+    <!-- ======================== HALAMAN 4: PERPUSTAKAAN KITAB (4 WORKS, 25 VOLUMES) ======================== -->
+    <section class="section section-sand app-page app-subpage" id="perpustakaan-kitab" data-page="perpustakaan-kitab" data-page-title="Perpustakaan Kitab">
       <div class="container">
+        <div class="page-breadcrumb">
+          <a href="#beranda" data-page-link="beranda">Beranda</a>
+          <span aria-hidden="true">/</span>
+          <span>Halaman 4 · Perpustakaan Kitab Klasik</span>
+        </div>
         <div class="section-header reveal">
           <div>
             <div class="section-eyebrow">Perpustakaan Digital Terkurasi</div>
@@ -337,8 +405,8 @@
             <p>
               Nikmati pengalaman membaca seluruh 25 jilid kitab layaknya <strong>Google Play Books</strong>—dengan
               bentangan 2 halaman buku, pilihan tema kertas (<em>Putih, Sepia, Malam</em>), pengatur tipografi
-              <strong>Aa</strong>, pita penanda halaman, serta pilihan <strong>3 Bahasa</strong> lengkap dengan
-              terjemahan <strong>Per Paragraf</strong>, <strong>Per Kalimat</strong>, <strong>Per Kata (Lafzhiyah)</strong>,
+              <strong>Aa</strong>, pita penanda halaman, mode <strong>Layar Penuh</strong>, serta pilihan <strong>3 Bahasa</strong>
+              lengkap dengan terjemahan <strong>Per Paragraf</strong>, <strong>Per Kalimat</strong>, <strong>Per Kata (Lafzhiyah)</strong>,
               dan unduh <strong>.EPUB</strong>.
             </p>
             <div class="local-sync-status">
@@ -365,9 +433,14 @@
       </div>
     </section>
 
-    <!-- ======================== SECTION 4: PEMAHAMAN ISLAM & 4 MADZHAB ======================== -->
-    <section class="section" id="pemahaman-islam">
+    <!-- ======================== HALAMAN 5: PEMAHAMAN ISLAM & 4 MADZHAB ======================== -->
+    <section class="section app-page app-subpage" id="pemahaman-islam" data-page="pemahaman-islam" data-page-title="Pemahaman Islam & 4 Madzhab">
       <div class="container">
+        <div class="page-breadcrumb">
+          <a href="#beranda" data-page-link="beranda">Beranda</a>
+          <span aria-hidden="true">/</span>
+          <span>Halaman 5 · Pemahaman Islam &amp; 4 Madzhab</span>
+        </div>
         <div class="section-header reveal">
           <div>
             <div class="section-eyebrow">Khazanah Disiplin Ilmu</div>
@@ -400,9 +473,14 @@
       </div>
     </section>
 
-    <!-- ======================== SECTION 5: QUOTES ISLAMI & INSTAGRAM STUDIO ======================== -->
-    <section class="section section-dark" id="studio-kutipan">
+    <!-- ======================== HALAMAN 6: QUOTES ISLAMI & INSTAGRAM STUDIO ======================== -->
+    <section class="section section-dark app-page app-subpage" id="studio-kutipan" data-page="studio-kutipan" data-page-title="Quotes & Studio Instagram">
       <div class="container">
+        <div class="page-breadcrumb">
+          <a href="#beranda" data-page-link="beranda">Beranda</a>
+          <span aria-hidden="true">/</span>
+          <span>Halaman 6 · Studio Quotes &amp; Instagram @aryalayl</span>
+        </div>
         <div class="section-header reveal">
           <div>
             <div class="section-eyebrow">Studio Kutipan &amp; Media Sosial</div>
@@ -492,6 +570,9 @@
         </div>
       </div>
     </section>
+
+    <!-- Bottom Multi-Page Navigation Stepper Bar -->
+    <nav class="page-stepper-bar" id="pageStepperBar" aria-label="Navigasi Antar Halaman"></nav>
   </main>
 
   <!-- ======================== FOOTER ======================== -->
@@ -528,22 +609,23 @@
         </div>
 
         <div class="footer-col">
-          <h4>Eksplorasi</h4>
+          <h4>Halaman Website</h4>
           <ul class="footer-links">
-            <li><a href="#peta-sejarah">Atlas Peta Perjalanan</a></li>
-            <li><a href="#lini-masa">Lini Masa Sejarah Islam</a></li>
-            <li><a href="#pemahaman-islam">Pemahaman &amp; 4 Madzhab</a></li>
-            <li><a href="#studio-kutipan">Studio Quotes Instagram</a></li>
+            <li><a href="#beranda" data-page-link="beranda">Beranda Utama</a></li>
+            <li><a href="#peta-sejarah" data-page-link="peta-sejarah">Atlas Peta Perjalanan</a></li>
+            <li><a href="#lini-masa" data-page-link="lini-masa">Lini Masa Sejarah Islam</a></li>
+            <li><a href="#pemahaman-islam" data-page-link="pemahaman-islam">Pemahaman &amp; 4 Madzhab</a></li>
+            <li><a href="#studio-kutipan" data-page-link="studio-kutipan">Studio Quotes Instagram</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>Koleksi Kitab (25 Berkas)</h4>
           <ul class="footer-links">
-            <li><a href="#perpustakaan-kitab">Al-Bidayah wa an-Nihayah (11 Jilid)</a></li>
-            <li><a href="#perpustakaan-kitab">Bada’i az-Zuhur (7 Berkas)</a></li>
-            <li><a href="#perpustakaan-kitab">Fikih Empat Madzhab (6 Jilid)</a></li>
-            <li><a href="#perpustakaan-kitab">Sirah Nabawiyah Lengkap</a></li>
+            <li><a href="#perpustakaan-kitab" data-page-link="perpustakaan-kitab">Al-Bidayah wa an-Nihayah (11 Jilid)</a></li>
+            <li><a href="#perpustakaan-kitab" data-page-link="perpustakaan-kitab">Bada’i az-Zuhur (7 Berkas)</a></li>
+            <li><a href="#perpustakaan-kitab" data-page-link="perpustakaan-kitab">Fikih Empat Madzhab (6 Jilid)</a></li>
+            <li><a href="#perpustakaan-kitab" data-page-link="perpustakaan-kitab">Sirah Nabawiyah Lengkap</a></li>
           </ul>
         </div>
 
@@ -575,26 +657,26 @@
 
   <!-- ======================== MOBILE BOTTOM NAVIGATION BAR ======================== -->
   <nav class="mobile-bottom-nav" aria-label="Navigasi Cepat Mobile">
-    <a href="#beranda" class="mobile-bottom-item active" data-section="beranda">
+    <a href="#beranda" class="mobile-bottom-item active" data-section="beranda" data-page-link="beranda">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
       </svg>
       <span>Beranda</span>
     </a>
-    <a href="#peta-sejarah" class="mobile-bottom-item" data-section="peta-sejarah">
+    <a href="#peta-sejarah" class="mobile-bottom-item" data-section="peta-sejarah" data-page-link="peta-sejarah">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
       </svg>
       <span>Peta</span>
     </a>
-    <a href="#perpustakaan-kitab" class="mobile-bottom-item" data-section="perpustakaan-kitab">
+    <a href="#perpustakaan-kitab" class="mobile-bottom-item" data-section="perpustakaan-kitab" data-page-link="perpustakaan-kitab">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
       </svg>
       <span>Kitab</span>
     </a>
-    <a href="#pemahaman-islam" class="mobile-bottom-item" data-section="pemahaman-islam">
+    <a href="#pemahaman-islam" class="mobile-bottom-item" data-section="pemahaman-islam" data-page-link="pemahaman-islam">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="12" cy="12" r="10" />
         <line x1="12" y1="8" x2="12" y2="12" />
@@ -602,7 +684,7 @@
       </svg>
       <span>Ilmu</span>
     </a>
-    <a href="#studio-kutipan" class="mobile-bottom-item" data-section="studio-kutipan">
+    <a href="#studio-kutipan" class="mobile-bottom-item" data-section="studio-kutipan" data-page-link="studio-kutipan">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
         <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
@@ -896,7 +978,7 @@
   <script src="js/ebook-translator.js?v=8"></script>
   <script src="js/kitab-reader.js?v=10"></script>
   <script src="js/share-studio.js?v=8"></script>
-  <script src="js/device-ux.js?v=8"></script>
-  <script src="js/app.js?v=8"></script>
+  <script src="js/device-ux.js?v=11"></script>
+  <script src="js/app.js?v=11"></script>
 </body>
 </html>

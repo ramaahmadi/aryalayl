@@ -383,7 +383,111 @@
     }
   }
 
-  /* ---------- Navigation, Scroll & Reveal ---------- */
+  /* ---------- Multi-Page Router, Navigation & Reveal ---------- */
+  const PAGE_META = [
+    { id: 'beranda', short: 'Beranda', label: '1. Beranda' },
+    { id: 'peta-sejarah', short: 'Peta Perjalanan', label: '2. Peta' },
+    { id: 'lini-masa', short: 'Lini Masa Sejarah', label: '3. Sejarah' },
+    { id: 'perpustakaan-kitab', short: 'Perpustakaan Kitab', label: '4. Kitab' },
+    { id: 'pemahaman-islam', short: 'Pemahaman Islam', label: '5. Ilmu' },
+    { id: 'studio-kutipan', short: 'Quotes & Studio IG', label: '6. Quotes IG' }
+  ];
+
+  let currentPageId = 'beranda';
+
+  function resolveInitialPage() {
+    const params = new URLSearchParams(window.location.search);
+    const qPage = (params.get('page') || '').trim();
+    const hPage = (window.location.hash || '').replace(/^#/, '').trim();
+    const candidate = qPage || hPage;
+    if (PAGE_META.some((p) => p.id === candidate)) return candidate;
+    return 'beranda';
+  }
+
+  function renderPageStepper(activeId) {
+    const bar = document.getElementById('pageStepperBar');
+    if (!bar) return;
+    const idx = PAGE_META.findIndex((p) => p.id === activeId);
+    const prev = idx > 0 ? PAGE_META[idx - 1] : null;
+    const next = idx < PAGE_META.length - 1 ? PAGE_META[idx + 1] : null;
+
+    bar.innerHTML = `
+      <div class="container page-stepper-inner">
+        <button type="button" class="page-stepper-btn" ${prev ? `data-step-page="${prev.id}"` : 'disabled'}>
+          ← ${prev ? prev.short : 'Halaman Awal'}
+        </button>
+
+        <div class="page-stepper-pills" role="navigation" aria-label="Pindah Halaman">
+          ${PAGE_META.map(
+            (p) => `
+            <button type="button" class="page-step-pill ${p.id === activeId ? 'active' : ''}" data-step-page="${p.id}">
+              ${p.label}
+            </button>
+          `
+          ).join('')}
+        </div>
+
+        <button type="button" class="page-stepper-btn" ${next ? `data-step-page="${next.id}"` : 'data-step-page="beranda"'}>
+          ${next ? `${next.short} →` : 'Kembali ke Beranda →'}
+        </button>
+      </div>
+    `;
+
+    bar.querySelectorAll('[data-step-page]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        navigateToPage(btn.dataset.stepPage);
+      });
+    });
+  }
+
+  function navigateToPage(pageId, updateHash = true) {
+    const valid = PAGE_META.some((p) => p.id === pageId) ? pageId : 'beranda';
+    currentPageId = valid;
+
+    document.querySelectorAll('.app-page').forEach((sec) => {
+      const isMatch = sec.dataset.page === valid;
+      sec.classList.toggle('active', isMatch);
+      if (isMatch) {
+        sec.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+      }
+    });
+
+    document.querySelectorAll('[data-page-link]').forEach((link) => {
+      link.classList.toggle('active', link.dataset.pageLink === valid);
+    });
+
+    document.querySelectorAll('.mobile-bottom-item[data-section]').forEach((item) => {
+      item.classList.toggle('active', item.dataset.section === valid);
+    });
+
+    const activeSection = document.querySelector(`.app-page[data-page="${valid}"]`);
+    const pageTitle = activeSection?.dataset?.pageTitle;
+    document.title =
+      valid === 'beranda' || !pageTitle
+        ? 'Aryalayl (ارياليل) — Atlas Sejarah, Khazanah Kitab Klasik & Pemahaman Islam'
+        : `${pageTitle} — Aryalayl (ارياليل)`;
+
+    if (updateHash && window.location.hash !== `#${valid}`) {
+      if (history.pushState) {
+        history.pushState({ page: valid }, '', `#${valid}`);
+      } else {
+        window.location.hash = valid;
+      }
+    }
+
+    const navLinks = document.getElementById('navLinks');
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    navLinks?.classList.remove('open');
+    mobileBtn?.setAttribute('aria-expanded', 'false');
+
+    renderPageStepper(valid);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+
+    if (valid === 'peta-sejarah') {
+      requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+    }
+  }
+
   function initNavigation() {
     const header = document.getElementById('siteHeader');
     const mobileBtn = document.getElementById('mobileMenuBtn');
@@ -402,47 +506,48 @@
         const expanded = navLinks.classList.toggle('open');
         mobileBtn.setAttribute('aria-expanded', String(expanded));
       });
-      navLinks.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          navLinks.classList.remove('open');
-          mobileBtn.setAttribute('aria-expanded', 'false');
-        });
-      });
     }
 
-    // Scroll reveal observer
-    const reveals = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08 }
-      );
-      reveals.forEach((el) => observer.observe(el));
-    } else {
-      reveals.forEach((el) => el.classList.add('visible'));
-    }
+    // Intercept all internal page navigation links
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[data-page-link]');
+      if (!link) return;
+      e.preventDefault();
+      navigateToPage(link.dataset.pageLink);
+    });
+
+    window.addEventListener('hashchange', () => {
+      const target = (window.location.hash || '').replace(/^#/, '').trim();
+      if (PAGE_META.some((p) => p.id === target) && target !== currentPageId) {
+        navigateToPage(target, false);
+      }
+    });
+
+    window.addEventListener('popstate', () => {
+      const target = resolveInitialPage();
+      if (target !== currentPageId) {
+        navigateToPage(target, false);
+      }
+    });
+
+    // Activate initial page from URL (?page=... or #...)
+    navigateToPage(resolveInitialPage(), false);
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    initNavigation();
     initHeroQuote();
     if (window.AryalaylMap) window.AryalaylMap.init();
     initTimeline();
     renderKitabShowcase();
     initPemahaman();
     initQuotes();
+    initNavigation();
     if (window.AryalaylReader) window.AryalaylReader.init();
     if (window.AryalaylShare) window.AryalaylShare.init();
   });
 
   window.AryalaylApp = {
-    refreshKitabIndicators: renderKitabShowcase
+    refreshKitabIndicators: renderKitabShowcase,
+    navigateToPage
   };
 })();
