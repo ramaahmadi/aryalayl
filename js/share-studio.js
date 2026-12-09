@@ -500,6 +500,11 @@
     const paras = themePack[lang] || themePack.id;
     const cleanCat = (state.quote.category || 'ارياليل · Renungan Islami').trim();
     const sourceLine = state.quote.source ? state.quote.source.trim() : 'ارياليل';
+    const rawOrigin = typeof window !== 'undefined' ? window.location.origin : '';
+    const siteUrl =
+      /^https?:\/\//i.test(rawOrigin) && !/localhost|127\.0\.0\.1/i.test(rawOrigin)
+        ? rawOrigin
+        : 'https://aryalayl.vercel.app';
 
     const parts = [];
     if (lang === 'ar') {
@@ -511,7 +516,7 @@
       parts.push('');
       parts.push(`📖 المرجع الملهم: ${sourceLine}`);
       parts.push('🌙 اكتشف الخرائط التاريخية وموسوعة الـ 25 كتاباً عبر أرياليل · @aryalayl');
-      parts.push('🔗 https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA==');
+      parts.push(`🔗 ${siteUrl}`);
     } else if (lang === 'en') {
       parts.push(`✨ ارياليل Evening Reflection | ${cleanCat}`);
       parts.push('');
@@ -521,7 +526,7 @@
       parts.push('');
       parts.push(`📖 Inspired by: ${sourceLine}`);
       parts.push('🌙 Explore the interactive Islamic atlas & 25-volume classic library on ارياليل · @aryalayl');
-      parts.push('🔗 https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA==');
+      parts.push(`🔗 ${siteUrl}`);
     } else {
       parts.push(`✨ Renungan Malam ارياليل | ${cleanCat}`);
       parts.push('');
@@ -531,7 +536,7 @@
       parts.push('');
       parts.push(`📖 Terinspirasi dari: ${sourceLine}`);
       parts.push('🌙 Simpan, amalkan & jelajahi peta sejarah serta 25 jilid kitab klasik lengkap di ارياليل · @aryalayl');
-      parts.push('🔗 https://www.instagram.com/aryalayl?fqnt=MWRhN3BuanVkYjVpeA==');
+      parts.push(`🔗 ${siteUrl}`);
     }
 
     parts.push('');
