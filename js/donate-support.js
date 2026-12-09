@@ -1,14 +1,11 @@
 /* ==========================================================================
-   ARYALAYL — Support & Donation System (Dukung Keberlanjutan Ilmu)
-   - Konfigurasi terpusat di ARYALAYL_DONATE_CONFIG agar pemilik web mudah
-     menambahkan QRIS, Saweria, Trakteer, Ko-fi, atau Rekening Bank Syariah.
-   - Tanpa mengarang nomor rekening palsu: jika saluran pembayaran belum diisi,
-     donatur diarahkan ke konfirmasi resmi langsung melalui WhatsApp 08999700096
-     + mendapat Kartu Apresiasi "Sahabat Ilmu ارياليل" yang bisa diunduh.
+   ARYALAYL — Ruang Jariyah & Apresiasi Ilmu (Tanpa Patokan, Seikhlas Hati)
+   - Bebas menentukan bentuk dan nilai titipan tanpa batas minimum maupun USD.
+   - Saluran konfirmasi langsung melalui WhatsApp resmi 08999700096
+     + Kartu Apresiasi "Sahabat Ilmu ارياليل" yang bisa diunduh.
    ========================================================================== */
 
 (function () {
-  // Pemilik web dapat mengisi tautan / rekening resmi di sini kapan saja:
   const ARYALAYL_DONATE_CONFIG = {
     whatsappNumber: '08999700096',
     whatsappDisplay: '0899-9700-096',
@@ -21,80 +18,49 @@
   };
 
   const state = {
-    amountIdr: 50000,
-    purpose: 'Operasional Server & Pustaka 25 Kitab',
+    giftNote: '',
     donorName: '',
     donorNote: '',
     confirmed: false
   };
 
-  function formatIdr(num) {
-    const val = Math.max(1000, Number(num) || 0);
-    return `Rp ${val.toLocaleString('id-ID')}`;
-  }
-
-  function formatUsdApprox(idr) {
-    const usd = Math.max(1, Math.round((Number(idr) || 0) / 16000));
-    return `≈ US$${usd}`;
-  }
-
-  function localizedPurpose(purpose) {
-    const map = {
-      'Operasional Server & Pustaka 25 Kitab': {
-        ar: 'تشغيل الخوادم ومكتبة الـ25 كتاباً',
-        en: 'Server Operations & 25-Volume Library'
-      },
-      'Riset Terjemahan 3 Bahasa': {
-        ar: 'أبحاث الترجمة ثلاثية اللغات',
-        en: 'Trilingual Translation Research'
-      },
-      'Ilustrasi & Peta Sejarah': {
-        ar: 'الرسوم التوضيحية وخرائط التاريخ',
-        en: 'Illustrations & Historical Maps'
-      },
-      'Pengembangan Umum ارياليل': {
-        ar: 'التطوير العام لمنصة أرياليل',
-        en: 'General ارياليل Development'
-      }
-    };
-    const lang = window.AryalaylI18n?.getLang?.() || 'id';
-    return map[purpose]?.[lang] || purpose;
-  }
-
   function buildConfirmationText() {
     const lang = window.AryalaylI18n?.getLang?.() || 'id';
-    const purp = localizedPurpose(state.purpose);
+    const gift = state.giftNote.trim();
     const note = state.donorNote.trim();
+
     if (lang === 'ar') {
-      const sender = state.donorName.trim() || 'فاعل خير';
-      const noteLine = note ? `\nالدعاء / الرسالة: "${note}"` : '';
+      const sender = state.donorName.trim() || 'محبّ للعلم';
+      const giftLine = gift ? `\n• صيغة الإهداء: ${gift}` : '';
+      const noteLine = note ? `\n• دعاء أو كلمة: "${note}"` : '';
       return (
-        `السلام عليكم ورحمة الله إدارة أرياليل،\n` +
-        `أرغب (${sender}) في التبرع لدعم تطوير موقع أرياليل:\n` +
-        `• القيمة: ${formatIdr(state.amountIdr)} (${formatUsdApprox(state.amountIdr)})\n` +
-        `• التخصيص: ${purp}${noteLine}\n\n` +
-        `يرجى تزويدي بوسيلة التحويل الرسمية. جزاكم الله خيراً كثيراً.`
+        `السلام عليكم ورحمة الله إخوتي في أرياليل،\n` +
+        `يسعدني (${sender}) أن أشارككم بغرسٍ من الخير وصدقةٍ جاريةٍ في واحة العلم بما تيسّر عن طيب نفس.` +
+        `${giftLine}${noteLine}\n\n` +
+        `بارك الله في المسعى وجمعنا على نور المعرفة.`
       );
     }
+
     if (lang === 'en') {
       const sender = state.donorName.trim() || 'Servant of Allah';
-      const noteLine = note ? `\nPrayer / Note: "${note}"` : '';
+      const giftLine = gift ? `\n• Gift Note: ${gift}` : '';
+      const noteLine = note ? `\n• Prayer / Wish: "${note}"` : '';
       return (
-        `Assalamu'alaikum ارياليل Admin,\n` +
-        `I (${sender}) would like to make a donation to support ارياليل:\n` +
-        `• Amount: ${formatIdr(state.amountIdr)} (${formatUsdApprox(state.amountIdr)})\n` +
-        `• Focus: ${purp}${noteLine}\n\n` +
-        `Please share the official transfer / QRIS details. Jazakumullahu khairan katsiran.`
+        `Assalamu'alaikum Friends at ارياليل,\n` +
+        `I (${sender}) would love to share a freewill gift toward the ارياليل sanctuary of learning, in whatever measure feels easeful for me.` +
+        `${giftLine}${noteLine}\n\n` +
+        `May Allah place lasting light and barakah in this shared path of knowledge.`
       );
     }
+
     const sender = state.donorName.trim() || 'Hamba Allah';
-    const noteLine = note ? `\nDoa / Pesan: "${note}"` : '';
+    const giftLine = gift ? `\n• Catatan Titipan: ${gift}` : '';
+    const noteLine = note ? `\n• Doa / Pesan: "${note}"` : '';
     return (
-      `Assalamu'alaikum Admin ارياليل,\n` +
-      `Saya (${sender}) ingin berdonasi untuk pengembangan website ارياليل:\n` +
-      `• Nominal: ${formatIdr(state.amountIdr)} (${formatUsdApprox(state.amountIdr)})\n` +
-      `• Fokus: ${state.purpose}${noteLine}\n\n` +
-      `Mohon info metode transfer/QRIS tujuan resminya. Jazakumullahu khairan katsiran.`
+      `Assalamu'alaikum Sahabat ارياليل,\n` +
+      `Saya (${sender}) ingin menitipkan hadiah kebaikan / jariyah ilmu di taman belajar ارياليل secara tulus dan seikhlasnya.` +
+      `${giftLine}${noteLine}\n\n` +
+      `Semoga menjadi amal jariyah yang menerangi langkah bersama. Silakan kabari cara penyaluran yang paling nyaman.`
     );
   }
 
@@ -180,34 +146,9 @@
   }
 
   function syncDonateUI() {
-    const pick = window.AryalaylI18n?.pick || ((a) => a);
-
-    const presetVals = [25000, 50000, 100000, 250000, 500000];
-    document.querySelectorAll('[data-donate-amount]').forEach((btn) => {
-      const val = Number(btn.dataset.donateAmount);
-      btn.classList.toggle('active', val === state.amountIdr);
-    });
-    const customBtn = document.getElementById('donateCustomTrigger');
-    if (customBtn) {
-      customBtn.classList.toggle('active', !presetVals.includes(state.amountIdr));
-    }
-
-    document.querySelectorAll('[data-donate-purpose]').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.donatePurpose === state.purpose);
-    });
-
-    const customInput = document.getElementById('donateCustomInput');
-    if (customInput && Number(customInput.value) !== state.amountIdr) {
-      customInput.value = String(state.amountIdr);
-    }
-
-    const summaryEl = document.getElementById('donateSummaryLive');
-    if (summaryEl) {
-      const donateShort = pick('Donasi ارياليل', 'تبرع أرياليل', 'ارياليل Donation');
-      summaryEl.innerHTML = `
-        <span>${donateShort}</span>
-        <strong>${formatIdr(state.amountIdr)} <small>(${formatUsdApprox(state.amountIdr)})</small></strong>
-      `;
+    const giftInput = document.getElementById('donateGiftInput');
+    if (giftInput && giftInput.value !== state.giftNote) {
+      giftInput.value = state.giftNote;
     }
 
     const msgBox = document.getElementById('donateConfirmMessage');
@@ -275,10 +216,13 @@
 
     ctx.fillStyle = '#dcd5c6';
     ctx.font = '400 28px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(`Donasi Ilmu · ${formatIdr(state.amountIdr)}`, 540, 565);
-    ctx.fillStyle = '#9db2b5';
-    ctx.font = '400 24px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(`Fokus: ${state.purpose}`, 540, 615);
+    ctx.fillText('Titipan Kebaikan · Jariyah Cahaya Ilmu', 540, 565);
+
+    if (state.giftNote.trim()) {
+      ctx.fillStyle = '#9db2b5';
+      ctx.font = '400 24px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(state.giftNote.trim().slice(0, 52), 540, 615);
+    }
 
     ctx.fillStyle = '#e5c98f';
     ctx.font = '400 44px "Amiri", Georgia, serif';
@@ -299,8 +243,7 @@
     if (window.AryalaylToast) window.AryalaylToast('Kartu Sahabat Ilmu berhasil diunduh!');
   }
 
-  function open(presetAmount = null) {
-    if (presetAmount) state.amountIdr = Number(presetAmount) || 50000;
+  function open() {
     state.confirmed = false;
     const modal = document.getElementById('donateModal');
     if (modal) {
@@ -321,10 +264,7 @@
 
   function init() {
     document.querySelectorAll('[data-open-donate]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const amt = btn.dataset.openDonate ? Number(btn.dataset.openDonate) : null;
-        open(amt || null);
-      });
+      btn.addEventListener('click', () => open());
     });
 
     document.getElementById('donateCloseBtn')?.addEventListener('click', close);
@@ -332,28 +272,9 @@
       if (e.target.id === 'donateModal') close();
     });
 
-    document.querySelectorAll('[data-donate-amount]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.amountIdr = Number(btn.dataset.donateAmount) || 50000;
-        syncDonateUI();
-      });
-    });
-
-    document.getElementById('donateCustomTrigger')?.addEventListener('click', () => {
-      document.getElementById('donateCustomInput')?.focus();
-    });
-
-    document.getElementById('donateCustomInput')?.addEventListener('input', (e) => {
-      const raw = Number(String(e.target.value).replace(/[^\d]/g, ''));
-      if (raw >= 1000) state.amountIdr = raw;
+    document.getElementById('donateGiftInput')?.addEventListener('input', (e) => {
+      state.giftNote = e.target.value;
       syncDonateUI();
-    });
-
-    document.querySelectorAll('[data-donate-purpose]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.purpose = btn.dataset.donatePurpose;
-        syncDonateUI();
-      });
     });
 
     document.getElementById('donateNameInput')?.addEventListener('input', (e) => {
@@ -379,7 +300,7 @@
     document.getElementById('donateCopyConfirmBtn')?.addEventListener('click', () => {
       navigator.clipboard?.writeText(buildConfirmationText()).then(() => {
         if (window.AryalaylToast) {
-          window.AryalaylToast('Pesan konfirmasi donasi disalin — siap dikirim ke WhatsApp 08999700096!');
+          window.AryalaylToast('Salam kebaikan disalin — siap dikirim ke WhatsApp 08999700096!');
         }
       });
     });

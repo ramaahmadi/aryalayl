@@ -25,8 +25,8 @@
     rel="stylesheet"
   />
   <link rel="icon" type="image/svg+xml" href="assets/images/aryalayl-logo.svg" />
-  <link rel="stylesheet" href="css/styles.css?v=18" />
-  <link rel="stylesheet" href="css/devices-theme.css?v=25" />
+  <link rel="stylesheet" href="css/styles.css?v=19" />
+  <link rel="stylesheet" href="css/devices-theme.css?v=26" />
   <link rel="stylesheet" href="css/playbooks-reader.css?v=21" />
 </head>
 <body id="aryalayl-app-root">
@@ -92,11 +92,11 @@
           </svg>
         </button>
 
-        <button type="button" class="header-donate-btn" id="headerDonateBtn" data-open-donate aria-label="Dukung dan Donasi untuk ارياليل">
+        <button type="button" class="header-donate-btn" id="headerDonateBtn" data-open-donate aria-label="Titipan Jariyah Ilmu untuk ارياليل">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
           </svg>
-          <span data-i18n="header.donate">Donasi</span>
+          <span data-i18n="header.donate">Jariyah Ilmu</span>
         </button>
 
         <button type="button" class="btn btn-primary" id="headerShareStudioBtn">
@@ -292,22 +292,17 @@
             <div class="support-banner-left">
               <img src="assets/images/aryalayl-logo.svg" alt="Logo ارياليل" class="support-logo-emblem" />
               <div>
-                <span class="section-eyebrow" style="margin-bottom:0.35rem;" data-i18n="support.eyebrow">Wakaf &amp; Dukungan Komunitas</span>
-                <h3 data-i18n="support.title">Dukung Keberlanjutan ارياليل</h3>
+                <span class="section-eyebrow" style="margin-bottom:0.35rem;" data-i18n="support.eyebrow">Ruang Jariyah &amp; Apresiasi</span>
+                <h3 data-i18n="support.title">Menanam Cahaya Ilmu Bersama ارياليل</h3>
                 <p data-i18n-html="support.descHtml">
-                  Seluruh kitab klasik (25 jilid), peta sejarah, dan studio kutipan ini disediakan gratis tanpa iklan.
-                  Donasi dukungan dapat dikirim langsung melalui <strong>WhatsApp 08999700096</strong>.
+                  Seluruh kitab, peta perjalanan sejarah, dan kutipan di sini hadir terbuka sebagai taman belajar bersama.
+                  Bila hati tergerak menitipkan hadiah kebaikan atau sedekah jariyah seikhlasnya—berapa pun dan dengan cara apa pun—sapa kami langsung lewat <strong>WhatsApp 08999700096</strong>.
                 </p>
               </div>
             </div>
             <div class="support-banner-actions">
-              <div class="support-quick-pills">
-                <button type="button" class="filter-chip" data-open-donate="25000" data-i18n="support.p25">Rp 25rb</button>
-                <button type="button" class="filter-chip" data-open-donate="50000" data-i18n="support.p50">Rp 50rb</button>
-                <button type="button" class="filter-chip" data-open-donate="100000" data-i18n="support.p100">Rp 100rb</button>
-              </div>
               <button type="button" class="btn btn-primary" data-open-donate data-i18n="support.cta">
-                ♥ Donasi &amp; Support Web
+                ✦ Titipkan Hadiah Ilmu
               </button>
             </div>
           </div>
@@ -673,7 +668,7 @@
               <span class="theme-btn-label" data-i18n="ft.themeNight">Tema: Malam @aryalayl</span>
             </button>
             <button type="button" class="btn-ghost-gold" data-open-donate data-i18n="ft.donateBtn">
-              ♥ Dukung &amp; Donasi
+              ✦ Jariyah Ilmu
             </button>
           </div>
         </div>
@@ -992,40 +987,25 @@
         <div class="donate-header-brand">
           <img src="assets/images/aryalayl-logo.svg" alt="Logo Kaligrafi Arab ارياليل" class="donate-modal-logo" />
           <div class="modal-title-wrap">
-            <h3 id="donateModalTitle" data-i18n="dn.title">Dukung &amp; Wakaf Pengembangan ارياليل</h3>
-            <span data-i18n="dn.sub">Jariyah Ilmu · Menjaga 25 Kitab Klasik, Atlas Sejarah &amp; Konten Gratis Tanpa Iklan</span>
+            <h3 id="donateModalTitle" data-i18n="dn.title">Titipan Kebaikan &amp; Jariyah Ilmu</h3>
+            <span data-i18n="dn.sub">Ketulusan Tanpa Batas · Bebas Menentukan Cara &amp; Nilai Berbagi</span>
           </div>
         </div>
-        <button type="button" class="modal-close" id="donateCloseBtn" aria-label="Tutup jendela donasi">✕</button>
+        <button type="button" class="modal-close" id="donateCloseBtn" aria-label="Tutup jendela titipan kebaikan">✕</button>
       </div>
 
       <div class="donate-modal-body">
         <div class="donate-form-stage" id="donateFormStage">
           <div class="control-block">
-            <label data-i18n="dn.s2">1. Pilih Nominal Donasi</label>
-            <div class="pill-selector">
-              <button type="button" class="pill-option" data-donate-amount="25000">Rp 25.000</button>
-              <button type="button" class="pill-option active" data-donate-amount="50000">Rp 50.000</button>
-              <button type="button" class="pill-option" data-donate-amount="100000">Rp 100.000</button>
-              <button type="button" class="pill-option" data-donate-amount="250000">Rp 250.000</button>
-              <button type="button" class="pill-option" data-donate-amount="500000">Rp 500.000</button>
-              <button type="button" class="pill-option" id="donateCustomTrigger" data-i18n="dn.otherAmount">Nominal Lain</button>
-            </div>
-            <div class="donate-custom-row">
-              <span class="donate-currency-prefix">Rp</span>
-              <input type="number" id="donateCustomInput" class="reader-search-input" min="5000" step="5000" value="50000" aria-label="Nominal donasi custom dalam Rupiah" />
-              <div class="donate-summary-pill" id="donateSummaryLive"></div>
-            </div>
-          </div>
-
-          <div class="control-block">
-            <label data-i18n="dn.s3">2. Fokus Alokasi Donasi</label>
-            <div class="pill-selector">
-              <button type="button" class="pill-option active" data-donate-purpose="Operasional Server & Pustaka 25 Kitab" data-i18n="dn.p1">Server &amp; 25 Kitab</button>
-              <button type="button" class="pill-option" data-donate-purpose="Riset Terjemahan 3 Bahasa" data-i18n="dn.p2">Riset &amp; Terjemahan</button>
-              <button type="button" class="pill-option" data-donate-purpose="Ilustrasi & Peta Sejarah" data-i18n="dn.p3">Ilustrasi &amp; Peta</button>
-              <button type="button" class="pill-option" data-donate-purpose="Pengembangan Umum ارياليل" data-i18n="dn.p4">Pengembangan Umum</button>
-            </div>
+            <label for="donateGiftInput" data-i18n="dn.s2">Bentuk atau Nilai Titipan (Opsional — Seikhlasnya)</label>
+            <input
+              type="text"
+              id="donateGiftInput"
+              class="reader-search-input"
+              style="width:100%;"
+              placeholder="Kosongkan bila seikhlasnya, atau tulis bebas (tanpa batas &amp; tanpa patokan)"
+              data-i18n-placeholder="dn.amountPh"
+            />
           </div>
 
           <div class="donate-inputs-grid">
@@ -1034,8 +1014,8 @@
               <input type="text" id="donateNameInput" class="reader-search-input" style="width:100%;" placeholder="Contoh: Hamba Allah / Ahmad" data-i18n-placeholder="dn.namePh" />
             </div>
             <div class="control-block">
-              <label for="donateNoteInput" data-i18n="dn.noteLbl">Doa atau Pesan Dukungan (Opsional)</label>
-              <input type="text" id="donateNoteInput" class="reader-search-input" style="width:100%;" placeholder="Semoga bermanfaat bagi umat..." data-i18n-placeholder="dn.notePh" />
+              <label for="donateNoteInput" data-i18n="dn.noteLbl">Doa atau Pesan Baik (Opsional)</label>
+              <input type="text" id="donateNoteInput" class="reader-search-input" style="width:100%;" placeholder="Titipkan doa terbaik untuk sesama penuntut ilmu..." data-i18n-placeholder="dn.notePh" />
             </div>
           </div>
 
@@ -1043,7 +1023,7 @@
 
           <div class="donate-submit-row">
             <button type="button" class="btn btn-primary" id="donateProceedBtn" style="flex:1;" data-i18n="dn.proceed">
-              Lanjutkan &amp; Buat Konfirmasi Donasi →
+              Siapkan Salam Kebaikan →
             </button>
           </div>
         </div>
@@ -1051,8 +1031,8 @@
         <div class="donate-confirm-stage" id="donateConfirmStage" style="display:none;">
           <div class="donate-blessing-head">
             <div class="arabic" style="font-size:1.75rem;color:var(--gold-300);">جَزَاكُمُ اللَّهُ خَيْرًا كَثِيرًا</div>
-            <h4 data-i18n="dn.thanks">Terima Kasih atas Niat Mulia Anda</h4>
-            <p data-i18n-html="dn.confirmDescHtml">Kirim pesan konfirmasi di bawah langsung ke <strong>WhatsApp 08999700096</strong>, lalu unduh Kartu Apresiasi Sahabat Ilmu Anda.</p>
+            <h4 data-i18n="dn.thanks">Terima Kasih atas Ketulusan Hati Anda</h4>
+            <p data-i18n-html="dn.confirmDescHtml">Sampaikan salam titipan di bawah langsung melalui <strong>WhatsApp 08999700096</strong>, lalu simpan Kartu Apresiasi Sahabat Ilmu Anda.</p>
           </div>
 
           <textarea id="donateConfirmMessage" class="share-textarea" readonly style="min-height:135px;"></textarea>
@@ -1068,13 +1048,13 @@
               WhatsApp (08999700096) ↗
             </a>
             <button type="button" class="btn-ghost-gold" id="donateCopyConfirmBtn" data-i18n="dn.copyMsg">
-              Salin Pesan
+              Salin Salam
             </button>
             <button type="button" class="btn-ghost-gold" id="donateDownloadBadgeBtn" data-i18n="dn.dlBadge">
-              Unduh Kartu Sahabat Ilmu (PNG)
+              Simpan Kartu Sahabat Ilmu (PNG)
             </button>
             <button type="button" class="btn btn-outline" id="donateEditBackBtn" data-i18n="dn.backBtn">
-              ← Ubah Nominal
+              ← Sunting Catatan
             </button>
           </div>
         </div>
@@ -1100,12 +1080,12 @@
   <script src="js/data-pemahaman.js?v=9"></script>
   <script src="js/i18n-data.js?v=19"></script>
   <script src="js/data-daily-quotes.js?v=21"></script>
-  <script src="js/i18n.js?v=26"></script>
+  <script src="js/i18n.js?v=27"></script>
   <script src="js/map-engine.js?v=22"></script>
   <script src="js/ebook-translator.js?v=21"></script>
   <script src="js/kitab-reader.js?v=22"></script>
   <script src="js/share-studio.js?v=21"></script>
-  <script src="js/donate-support.js?v=22"></script>
+  <script src="js/donate-support.js?v=23"></script>
   <script src="js/device-ux.js?v=18"></script>
   <script src="js/app.js?v=23"></script>
 </body>

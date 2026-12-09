@@ -2583,12 +2583,6 @@ html[data-theme="night"] .portal-card-cta {
   gap: 0.7rem;
 }
 
-.support-quick-pills {
-  display: flex;
-  gap: 0.45rem;
-  flex-wrap: wrap;
-}
-
 .support-banner .filter-chip {
   background: rgba(9, 22, 27, 0.72);
   color: var(--gold-300);
@@ -2628,41 +2622,6 @@ html[data-theme="night"] .portal-card-cta {
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
-}
-
-.donate-custom-row {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  margin-top: 0.65rem;
-  flex-wrap: wrap;
-}
-
-.donate-currency-prefix {
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: var(--gold-600);
-}
-
-html[data-theme="night"] .donate-currency-prefix {
-  color: var(--gold-300);
-}
-
-.donate-summary-pill {
-  margin-left: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  padding: 0.45rem 0.85rem;
-  border-radius: var(--radius-sm);
-  background: rgba(198, 151, 73, 0.14);
-  border: 1px solid rgba(198, 151, 73, 0.3);
-  font-size: 0.78rem;
-}
-
-.donate-summary-pill strong {
-  color: var(--gold-300);
-  font-size: 0.96rem;
 }
 
 .donate-inputs-grid {
