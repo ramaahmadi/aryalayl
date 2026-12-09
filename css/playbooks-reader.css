@@ -843,3 +843,67 @@
 .gpb-book-indent {
   text-indent: 1.5em;
 }
+
+/* --------------------------------------------------------------------------
+   Zero-Scroll True Book Pagination & Framed Manuscript Illustration Plates
+   -------------------------------------------------------------------------- */
+.gpb-page-content {
+  overflow: hidden !important;
+  padding-right: 0 !important;
+}
+
+.gpb-book-plate {
+  margin: 0.35rem 0 0.9rem;
+  padding: 0.45rem;
+  border-radius: 8px;
+  border: 1px solid var(--gpb-border);
+  background: rgba(198, 151, 73, 0.06);
+  text-align: center;
+}
+
+.gpb-book-plate img {
+  width: 100%;
+  max-height: 198px;
+  object-fit: cover;
+  border-radius: 5px;
+  display: block;
+  margin: 0 auto;
+}
+
+.gpb-book-plate figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--gpb-ink-muted);
+  margin-top: 0.4rem;
+  font-style: italic;
+}
+
+.gpb-book-plate.plate-cover {
+  padding: 0.32rem;
+  margin: 0 0 0.55rem !important;
+}
+
+.gpb-book-plate.plate-cover img {
+  max-height: 122px;
+}
+
+.gpb-cover-page {
+  padding: 0.95rem 0.9rem;
+}
+
+/* Offscreen invisible paginator matching exact page inner width & typography */
+.gpb-paginator-sandbox {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@media (max-width: 960px) {
+  .gpb-book-plate img {
+    max-height: 165px;
+  }
+}

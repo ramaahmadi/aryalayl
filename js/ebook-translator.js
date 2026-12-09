@@ -306,6 +306,7 @@
 
         paragraphs.push({
           title: ch.title,
+          plate: ch.plate || null,
           arParagraphs: arParas,
           idParagraphs: idParas,
           enParagraphs: enParas,
