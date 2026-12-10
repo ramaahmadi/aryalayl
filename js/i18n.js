@@ -70,8 +70,9 @@
       'support.eyebrow': 'Ruang Jariyah & Apresiasi',
       'support.title': 'Menanam Cahaya Ilmu Bersama ارياليل',
       'support.descHtml':
-        'Seluruh kitab, peta perjalanan sejarah, dan kutipan di sini hadir terbuka sebagai taman belajar bersama. Bila hati tergerak menitipkan hadiah kebaikan atau sedekah jariyah seikhlasnya—berapa pun dan dengan cara apa pun—sapa kami langsung lewat <strong>WhatsApp 08999700096</strong>.',
+        'Seluruh kitab, peta perjalanan sejarah, dan kutipan di sini hadir terbuka sebagai taman belajar bersama. Dukung website ini dengan membagikan tautannya kepada sahabat, atau titipkan hadiah kebaikan seikhlasnya lewat <strong>WhatsApp 08999700096</strong>.',
       'support.cta': '✦ Titipkan Hadiah Ilmu',
+      'support.shareSite': '↗ Bagikan Website Ini',
 
       // Page 2: Map
       'map.bc': 'Halaman 2 · Peta Perjalanan Sejarah',
@@ -180,6 +181,7 @@
       'ft.themeNight': 'Tema: Malam @aryalayl',
       'ft.themeDay': 'Tema: Manuskrip',
       'ft.donateBtn': '✦ Jariyah Ilmu',
+      'ft.shareSiteBtn': '↗ Bagikan Web Ini',
       'ft.copy': '© 2026 ارياليل (@aryalayl). Khazanah Sejarah, Kitab & Pemahaman Islam.',
       'ft.devices': 'Adaptif untuk Mobile, Tablet, Laptop & Desktop.',
 
@@ -237,6 +239,23 @@
       'dn.waTitle': 'WhatsApp Resmi ارياليل',
       'dn.copyWa': 'Salin Nomor',
       'dn.chatWa': 'Sapa via WA ↗',
+
+      // Share Website Modal & Inline Box
+      'ss.title': 'Bagikan Website ارياليل',
+      'ss.sub': 'Dukung penyebaran cahaya ilmu dengan mengajak sahabat mengunjungi ارياليل',
+      'ss.supportHeading': 'Mengapa Berbagi Sangat Berarti?',
+      'ss.supportNote':
+        'Setiap tautan website yang Anda bagikan membuka jalan bagi lebih banyak pembaca untuk mengenal sejarah peradaban Islam, kitab klasik 3 bahasa, dan kutipan kebaikan—sebagai dukungan jariyah ilmu tanpa batas.',
+      'ss.urlLbl': 'Tautan Resmi Website ارياليل',
+      'ss.copyUrl': 'Salin Tautan',
+      'ss.msgLbl': 'Pesan Ajakan (Siap Bagikan)',
+      'ss.nativeBtn': '↗ Bagikan Langsung',
+      'ss.copyMsgBtn': 'Salin Pesan & Link',
+      'ss.platformsLbl': 'Bagikan Melalui Media Sosial & Pesan',
+      'ss.inlineTitle': 'Dukung Juga dengan Membagikan Website Ini',
+      'ss.inlineDesc':
+        'Mengajak sahabat membaca peta sejarah dan kitab klasik di ارياليل juga merupakan dukungan jariyah ilmu yang amat berharga.',
+      'ss.inlineMoreBtn': 'Opsi Lengkap ↗',
 
       // Reader UI
       'rd.title': 'Pembaca E-Book ارياليل',
@@ -326,8 +345,9 @@
       'support.eyebrow': 'مساحة العطاء والمعرفة',
       'support.title': 'شارك في غرسِ نور العلم مع أرياليل',
       'support.descHtml':
-        'تُفتح هذه الواحة من الكتب والخرائط والآثار للجميع رحابةً وودّاً. ومن انشرح صدره لإهداء مساهمةٍ أو صدقةٍ جاريةٍ عن طيب نفسٍ وبأي قدرٍ شاء، يسعدنا تواصله مباشرة عبر <strong>واتساب 08999700096</strong>.',
+        'تُفتح هذه الواحة من الكتب والخرائط والآثار للجميع رحابةً وودّاً. ادعم استمرار هذا الموقع بمشاركة رابطه مع الأحبة، أو إهداء مساهمةٍ علميةٍ عن طيب نفسٍ عبر <strong>واتساب 08999700096</strong>.',
       'support.cta': '✦ إهداء مساهمة علمية',
+      'support.shareSite': '↗ شارك هذا الموقع',
 
       // Page 2: Map
       'map.bc': 'الصفحة 2 · خريطة رحلات التاريخ',
@@ -435,6 +455,7 @@
       'ft.themeNight': 'السمة: ليل @aryalayl',
       'ft.themeDay': 'السمة: مخطوطة مضيئة',
       'ft.donateBtn': '✦ غرسُ العلم',
+      'ft.shareSiteBtn': '↗ مشاركة الموقع',
       'ft.copy': '© 2026 أرياليل (@aryalayl). خزانة التاريخ والكتب والعلوم الإسلامية.',
       'ft.devices': 'متجاوب مع الجوال والتابلت واللابتوب وسطح المكتب.',
 
@@ -491,6 +512,23 @@
       'dn.waTitle': 'واتساب أرياليل المباشر',
       'dn.copyWa': 'نسخ الرقم',
       'dn.chatWa': 'مراسلة واتساب ↗',
+
+      // Share Website Modal & Inline Box
+      'ss.title': 'مشاركة موقع أرياليل',
+      'ss.sub': 'ادعم نشر نور العلم عبر دعوة أصدقائك لزيارة أرياليل',
+      'ss.supportHeading': 'لماذا تُعدّ المشاركة دعماً عظيماً؟',
+      'ss.supportNote':
+        'كل رابطٍ تشاركه يفتح الباب لقارئٍ جديد للتعرف على تاريخ الحضارة الإسلامية والكتب التراثية باللغات الثلاث — وهي صدقةٌ جاريةٌ في نشر المعرفة.',
+      'ss.urlLbl': 'الرابط الرسمي لموقع أرياليل',
+      'ss.copyUrl': 'نسخ الرابط',
+      'ss.msgLbl': 'رسالة الدعوة (جاهزة للمشاركة)',
+      'ss.nativeBtn': '↗ مشاركة مباشرة',
+      'ss.copyMsgBtn': 'نسخ الرسالة والرابط',
+      'ss.platformsLbl': 'المشاركة عبر منصات التواصل والرسائل',
+      'ss.inlineTitle': 'ادعمنا أيضاً بمشاركة هذا الموقع',
+      'ss.inlineDesc':
+        'مشاركة أرياليل مع الأهل والأصدقاء مساهمةٌ جميلة لنشر العلم والتاريخ الإسلامي.',
+      'ss.inlineMoreBtn': 'خيارات كاملة ↗',
 
       // Reader UI
       'rd.title': 'قارئ الكتب الرقمي أرياليل',
@@ -580,8 +618,9 @@
       'support.eyebrow': 'Sanctuary of Generosity',
       'support.title': 'Plant a Seed of Shared Light with ارياليل',
       'support.descHtml':
-        'Every book, map, and reflection here stays open as a shared garden of learning. Should your heart move you to offer a freewill gift or sadaqah jariyah—in whatever measure or manner feels right to you—reach us directly on <strong>WhatsApp 08999700096</strong>.',
+        'Every book, map, and reflection here stays open as a shared garden of learning. Support this sanctuary by sharing the website link with friends, or offer a freewill gift via <strong>WhatsApp 08999700096</strong>.',
       'support.cta': '✦ Offer a Freewill Gift',
+      'support.shareSite': '↗ Share This Website',
 
       // Page 2: Map
       'map.bc': 'Page 2 · Historical Journey Map',
@@ -690,6 +729,7 @@
       'ft.themeNight': 'Theme: Night @aryalayl',
       'ft.themeDay': 'Theme: Manuscript',
       'ft.donateBtn': '✦ Share in Light',
+      'ft.shareSiteBtn': '↗ Share Website',
       'ft.copy': '© 2026 ارياليل (@aryalayl). History, Classical Books & Islamic Studies.',
       'ft.devices': 'Adaptive across Mobile, Tablet, Laptop & Desktop.',
 
@@ -747,6 +787,23 @@
       'dn.waTitle': 'Official ارياليل WhatsApp',
       'dn.copyWa': 'Copy Number',
       'dn.chatWa': 'Message on WA ↗',
+
+      // Share Website Modal & Inline Box
+      'ss.title': 'Share ارياليل Website',
+      'ss.sub': 'Support spreading beneficial knowledge by inviting friends to ارياليل',
+      'ss.supportHeading': 'Why Sharing Matters',
+      'ss.supportNote':
+        'Every website link you share opens the door for more readers to explore Islamic civilization maps, trilingual classical books, and dignified reflections—as lasting sadaqah jariyah in knowledge.',
+      'ss.urlLbl': 'Official ارياليل Website Link',
+      'ss.copyUrl': 'Copy Link',
+      'ss.msgLbl': 'Invitation Message (Ready to Share)',
+      'ss.nativeBtn': '↗ Share Directly',
+      'ss.copyMsgBtn': 'Copy Message & Link',
+      'ss.platformsLbl': 'Share via Social Media & Messaging',
+      'ss.inlineTitle': 'Support Also by Sharing This Website',
+      'ss.inlineDesc':
+        'Inviting friends to explore historical maps and classical books on ارياليل is a meaningful form of shared light.',
+      'ss.inlineMoreBtn': 'Full Options ↗',
 
       // Reader UI
       'rd.title': 'ارياليل E-Book Reader',

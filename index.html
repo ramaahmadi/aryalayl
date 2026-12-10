@@ -25,8 +25,8 @@
     rel="stylesheet"
   />
   <link rel="icon" type="image/svg+xml" href="assets/images/aryalayl-logo.svg" />
-  <link rel="stylesheet" href="css/styles.css?v=19" />
-  <link rel="stylesheet" href="css/devices-theme.css?v=26" />
+  <link rel="stylesheet" href="css/styles.css?v=20" />
+  <link rel="stylesheet" href="css/devices-theme.css?v=27" />
   <link rel="stylesheet" href="css/playbooks-reader.css?v=21" />
 </head>
 <body id="aryalayl-app-root">
@@ -296,13 +296,16 @@
                 <h3 data-i18n="support.title">Menanam Cahaya Ilmu Bersama ارياليل</h3>
                 <p data-i18n-html="support.descHtml">
                   Seluruh kitab, peta perjalanan sejarah, dan kutipan di sini hadir terbuka sebagai taman belajar bersama.
-                  Bila hati tergerak menitipkan hadiah kebaikan atau sedekah jariyah seikhlasnya—berapa pun dan dengan cara apa pun—sapa kami langsung lewat <strong>WhatsApp 08999700096</strong>.
+                  Dukung website ini dengan membagikan tautannya kepada sahabat, atau titipkan hadiah kebaikan seikhlasnya lewat <strong>WhatsApp 08999700096</strong>.
                 </p>
               </div>
             </div>
             <div class="support-banner-actions">
               <button type="button" class="btn btn-primary" data-open-donate data-i18n="support.cta">
                 ✦ Titipkan Hadiah Ilmu
+              </button>
+              <button type="button" class="btn btn-secondary" id="supportShareSiteBtn" data-open-share-site data-i18n="support.shareSite">
+                ↗ Bagikan Website Ini
               </button>
             </div>
           </div>
@@ -668,6 +671,9 @@
             <button type="button" class="btn-ghost-gold" data-open-donate data-i18n="ft.donateBtn">
               ✦ Jariyah Ilmu
             </button>
+            <button type="button" class="btn-ghost-gold" id="footerShareSiteBtn" data-open-share-site data-i18n="ft.shareSiteBtn">
+              ↗ Bagikan Web Ini
+            </button>
           </div>
         </div>
       </div>
@@ -1019,6 +1025,8 @@
 
           <div id="donateChannelsBox"></div>
 
+          <div id="donateShareSiteBox" class="donate-share-site-box"></div>
+
           <div class="donate-submit-row">
             <button type="button" class="btn btn-primary" id="donateProceedBtn" style="flex:1;" data-i18n="dn.proceed">
               Siapkan Salam Kebaikan →
@@ -1060,6 +1068,67 @@
     </div>
   </div>
 
+  <!-- ======================== MODAL 4: SHARE WEBSITE ARYALAYL ======================== -->
+  <div class="modal-backdrop" id="shareSiteModal" role="dialog" aria-modal="true" aria-labelledby="shareSiteModalTitle">
+    <div class="modal-dialog donate-modal-dialog">
+      <div class="modal-header">
+        <div class="donate-header-brand">
+          <img src="assets/images/aryalayl-logo.svg" alt="Logo Kaligrafi Arab ارياليل" class="donate-modal-logo" />
+          <div class="modal-title-wrap">
+            <h3 id="shareSiteModalTitle" data-i18n="ss.title">Bagikan Website ارياليل</h3>
+            <span data-i18n="ss.sub">Dukung penyebaran cahaya ilmu dengan mengajak sahabat mengunjungi ارياليل</span>
+          </div>
+        </div>
+        <button type="button" class="modal-close" id="shareSiteCloseBtn" aria-label="Tutup jendela bagikan website">✕</button>
+      </div>
+
+      <div class="donate-modal-body">
+        <div class="donate-form-stage">
+          <div class="donate-direct-ig-note">
+            <strong data-i18n="ss.supportHeading">Mengapa Berbagi Sangat Berarti?</strong>
+            <p data-i18n="ss.supportNote">
+              Setiap tautan website yang Anda bagikan membuka jalan bagi lebih banyak pembaca untuk mengenal sejarah peradaban Islam, kitab klasik 3 bahasa, dan kutipan kebaikan—sebagai dukungan jariyah ilmu tanpa batas.
+            </p>
+          </div>
+
+          <div class="control-block">
+            <label for="shareSiteUrlInput" data-i18n="ss.urlLbl">Tautan Resmi Website ارياليل</label>
+            <div class="share-site-url-row">
+              <input type="text" id="shareSiteUrlInput" class="reader-search-input" readonly value="https://aryalayl.vercel.app" />
+              <button type="button" class="btn-ghost-gold" id="shareSiteCopyUrlBtn" data-i18n="ss.copyUrl">Salin Tautan</button>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <label for="shareSiteMessageBox" data-i18n="ss.msgLbl">Pesan Ajakan (Siap Bagikan)</label>
+            <textarea id="shareSiteMessageBox" class="share-textarea" style="min-height:112px;"></textarea>
+          </div>
+
+          <div class="donate-confirm-actions">
+            <button type="button" class="btn btn-primary" id="shareSiteNativeBtn" style="flex:1;" data-i18n="ss.nativeBtn">
+              ↗ Bagikan Langsung
+            </button>
+            <button type="button" class="btn-ghost-gold" id="shareSiteCopyMsgBtn" data-i18n="ss.copyMsgBtn">
+              Salin Pesan &amp; Link
+            </button>
+          </div>
+
+          <div class="control-block">
+            <label data-i18n="ss.platformsLbl">Bagikan Melalui Media Sosial &amp; Pesan</label>
+            <div class="social-share-grid">
+              <button type="button" class="social-btn" data-share-site-platform="whatsapp">💬 WhatsApp</button>
+              <button type="button" class="social-btn" data-share-site-platform="telegram">✈ Telegram</button>
+              <button type="button" class="social-btn" data-share-site-platform="x">𝕏 / Twitter</button>
+              <button type="button" class="social-btn" data-share-site-platform="threads">◎ Threads</button>
+              <button type="button" class="social-btn" data-share-site-platform="facebook">f Facebook</button>
+              <button type="button" class="social-btn" data-share-site-platform="instagram">📷 Instagram</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div class="toast" id="aryalaylToast" role="status" aria-live="polite"></div>
 
@@ -1078,12 +1147,12 @@
   <script src="js/data-pemahaman.js?v=10"></script>
   <script src="js/i18n-data.js?v=20"></script>
   <script src="js/data-daily-quotes.js?v=21"></script>
-  <script src="js/i18n.js?v=28"></script>
+  <script src="js/i18n.js?v=29"></script>
   <script src="js/map-engine.js?v=22"></script>
   <script src="js/ebook-translator.js?v=22"></script>
   <script src="js/kitab-reader.js?v=24"></script>
   <script src="js/share-studio.js?v=22"></script>
-  <script src="js/donate-support.js?v=23"></script>
+  <script src="js/donate-support.js?v=24"></script>
   <script src="js/device-ux.js?v=18"></script>
   <script src="js/app.js?v=24"></script>
 </body>

@@ -1131,9 +1131,14 @@ html[data-theme="night"] .reader-search-input {
   border-color: rgba(229, 201, 143, 0.24);
 }
 
-html[data-theme="night"] .donate-bank-item {
+html[data-theme="night"] .donate-bank-item,
+html[data-theme="night"] .donate-share-site-box {
   border-color: rgba(244, 239, 228, 0.14);
   background: #0f242c;
+}
+
+html[data-theme="night"] .donate-share-site-head strong {
+  color: var(--gold-300);
 }
 
 /* --- Light Mode (parchment / Manuskrip Klasik) Adaptation Across All 6 Pages --- */
@@ -1203,6 +1208,17 @@ html[data-theme="parchment"] .support-banner-left h3 {
 
 html[data-theme="parchment"] .support-banner-left p {
   color: #435054;
+}
+
+html[data-theme="parchment"] .support-banner .btn-secondary {
+  color: #182428;
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(156, 110, 38, 0.36);
+}
+
+html[data-theme="parchment"] .support-banner .btn-secondary:hover {
+  background: #ffffff;
+  border-color: #8c5e19;
 }
 
 html[data-theme="parchment"] .support-banner .filter-chip {
