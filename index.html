@@ -25,9 +25,9 @@
     rel="stylesheet"
   />
   <link rel="icon" type="image/svg+xml" href="assets/images/aryalayl-logo.svg" />
-  <link rel="stylesheet" href="css/styles.css?v=20" />
-  <link rel="stylesheet" href="css/devices-theme.css?v=27" />
-  <link rel="stylesheet" href="css/playbooks-reader.css?v=22" />
+  <link rel="stylesheet" href="css/styles.css?v=22" />
+  <link rel="stylesheet" href="css/devices-theme.css?v=28" />
+  <link rel="stylesheet" href="css/playbooks-reader.css?v=24" />
 </head>
 <body id="aryalayl-app-root">
   <!-- ======================== HEADER ======================== -->
@@ -911,7 +911,11 @@
 
     <!-- Bottom Progress Scrubber Bar -->
     <footer class="gpb-scrubber-bar">
-      <span class="gpb-scrubber-label" id="gpbScrubberInfo">Hal. 1–2</span>
+      <div class="gpb-mob-nav-group">
+        <button type="button" class="gpb-mob-nav-btn" id="gpbMobPrevBtn" aria-label="Halaman Sebelumnya" title="Halaman Sebelumnya">‹</button>
+        <span class="gpb-scrubber-label" id="gpbScrubberInfo">Hal. 1–2</span>
+        <button type="button" class="gpb-mob-nav-btn" id="gpbMobNextBtn" aria-label="Halaman Berikutnya" title="Halaman Berikutnya">›</button>
+      </div>
       <input type="range" id="gpbScrubber" class="gpb-scrubber-range" min="0" max="10" value="0" aria-label="Geser halaman buku" />
       <div class="gpb-scrubber-actions">
         <button type="button" class="btn-ghost-gold" id="gpbExportEpubBtn" title="Simpan Buku Digital">
@@ -1024,7 +1028,7 @@
               id="donateGiftInput"
               class="reader-search-input"
               style="width:100%;"
-              placeholder="Kosongkan bila seikhlasnya, atau tulis bebas (tanpa batas &amp; tanpa patokan)"
+              placeholder="Kosongkan atau tulis seikhlasnya (tanpa batas)"
               data-i18n-placeholder="dn.amountPh"
             />
           </div>
@@ -1032,11 +1036,11 @@
           <div class="donate-inputs-grid">
             <div class="control-block">
               <label for="donateNameInput" data-i18n="dn.nameLbl">Nama / Inisial (Opsional)</label>
-              <input type="text" id="donateNameInput" class="reader-search-input" style="width:100%;" placeholder="Contoh: Hamba Allah / Ahmad" data-i18n-placeholder="dn.namePh" />
+              <input type="text" id="donateNameInput" class="reader-search-input" style="width:100%;" placeholder="Hamba Allah / Ahmad" data-i18n-placeholder="dn.namePh" />
             </div>
             <div class="control-block">
               <label for="donateNoteInput" data-i18n="dn.noteLbl">Doa atau Pesan Baik (Opsional)</label>
-              <input type="text" id="donateNoteInput" class="reader-search-input" style="width:100%;" placeholder="Titipkan doa terbaik untuk sesama penuntut ilmu..." data-i18n-placeholder="dn.notePh" />
+              <input type="text" id="donateNoteInput" class="reader-search-input" style="width:100%;" placeholder="Titipkan doa untuk penuntut ilmu..." data-i18n-placeholder="dn.notePh" />
             </div>
           </div>
 
@@ -1154,20 +1158,20 @@
   <script src="js/data-chapters-bidayah.js?v=9"></script>
   <script src="js/data-chapters-other.js?v=9"></script>
   <script src="js/data-chapters-expanded.js?v=16"></script>
-  <script src="js/books-bidayah-full.js?v=9"></script>
-  <script src="js/books-other-full.js?v=9"></script>
+  <script src="js/books-bidayah-full.js?v=10"></script>
+  <script src="js/books-other-full.js?v=10"></script>
   <script src="js/books-bidayah-encyclopedia.js?v=9"></script>
-  <script src="js/books-badai-encyclopedia.js?v=9"></script>
-  <script src="js/books-fikih-encyclopedia.js?v=16"></script>
+  <script src="js/books-badai-encyclopedia.js?v=10"></script>
+  <script src="js/books-fikih-encyclopedia.js?v=17"></script>
   <script src="js/books-sirah-encyclopedia.js?v=8"></script>
   <script src="js/data-history.js?v=10"></script>
   <script src="js/data-pemahaman.js?v=10"></script>
-  <script src="js/i18n-data.js?v=20"></script>
+  <script src="js/i18n-data.js?v=21"></script>
   <script src="js/data-daily-quotes.js?v=21"></script>
-  <script src="js/i18n.js?v=30"></script>
-  <script src="js/map-engine.js?v=22"></script>
+  <script src="js/i18n.js?v=31"></script>
+  <script src="js/map-engine.js?v=23"></script>
   <script src="js/ebook-translator.js?v=22"></script>
-  <script src="js/kitab-reader.js?v=25"></script>
+  <script src="js/kitab-reader.js?v=26"></script>
   <script src="js/share-studio.js?v=22"></script>
   <script src="js/donate-support.js?v=24"></script>
   <script src="js/device-ux.js?v=18"></script>

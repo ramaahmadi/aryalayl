@@ -1019,6 +1019,10 @@
 
     if (prevBtn) prevBtn.disabled = state.pageIndex <= 0;
     if (nextBtn) nextBtn.disabled = state.pageIndex + step >= total;
+    const mobPrevBtn = document.getElementById('gpbMobPrevBtn');
+    const mobNextBtn = document.getElementById('gpbMobNextBtn');
+    if (mobPrevBtn) mobPrevBtn.disabled = state.pageIndex <= 0;
+    if (mobNextBtn) mobNextBtn.disabled = state.pageIndex + step >= total;
 
     if (scrubber) {
       scrubber.min = '0';
@@ -1301,6 +1305,8 @@
     document.getElementById('readerCloseBtn')?.addEventListener('click', close);
     document.getElementById('gpbPrevBtn')?.addEventListener('click', () => turnPage(-1));
     document.getElementById('gpbNextBtn')?.addEventListener('click', () => turnPage(1));
+    document.getElementById('gpbMobPrevBtn')?.addEventListener('click', () => turnPage(-1));
+    document.getElementById('gpbMobNextBtn')?.addEventListener('click', () => turnPage(1));
 
     document.getElementById('gpbFullscreenBtn')?.addEventListener('click', () => toggleFullscreen());
     document.getElementById('gpbZenBtn')?.addEventListener('click', () => toggleZenMode());

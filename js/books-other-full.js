@@ -95,7 +95,7 @@
         'يمتاز الجزء الثاني بتوثيق مراسم وفاء النيل وأسعار الغلال وأحوال الأسواق القاهرية، إلى جانب تراجم عظماء القرن التاسع كالحافظ ابن حجر العسقلاني الذي أنجز فتح الباري في ربع قرن، والعلامة ابن خلدون قاضي المالكية بالقاهرة.'
       ],
       en: [
-        'Part  shines with vivid socio-economic reporting—recording the annual Nile flood ceremony (Wafa’ al-Nil) governing Cairo’s grain supply alongside towering 9th-century scholars including Chief Judge Ibn Hajar al-Asqalani (author of Fath al-Bari) and sociologist-historian Ibn Khaldun.'
+        'Part 2 shines with vivid socio-economic reporting—recording the annual Nile flood ceremony (Wafa’ al-Nil) governing Cairo’s grain supply alongside towering 9th-century scholars including Chief Judge Ibn Hajar al-Asqalani (author of Fath al-Bari) and sociologist-historian Ibn Khaldun.'
       ]
     }
   ]);
@@ -115,7 +115,7 @@
         'يروي ابن إياس بتأثر بالغ نبأ حريق المسجد النبوي في رمضان 886 هـ، وكيف بادر السلطان قايتباي فور وصول الخبر بإرسال أمهر المهندسين والبنّائين ومواد العمارة من مصر إلى المدينة المنورة لإعادة إعمار المسجد الشريف وتشييد القبة الحجرية والمنبر الرخامي.'
       ],
       en: [
-        'One of Part ’s most moving chronicles is the 886 AH lightning fire at the Prophetic Mosque in Medina. Upon receiving word in Cairo, Sultan Qaitbay dispatched Egypt’s finest master architects, masons, and materials, rebuilding the sanctuary with a resilient stone dome and marble minbar celebrated for centuries.'
+        'One of Part 3’s most moving chronicles is the 886 AH lightning fire at the Prophetic Mosque in Medina. Upon receiving word in Cairo, Sultan Qaitbay dispatched Egypt’s finest master architects, masons, and materials, rebuilding the sanctuary with a resilient stone dome and marble minbar celebrated for centuries.'
       ]
     }
   ]);
@@ -135,7 +135,7 @@
         'يكشف الجزء الرابع ترابط العالم الإسلامي في مطلع القرن السادس عشر؛ حيث بنى الغوري أسوار جدة وأرسل الأسطول إلى المحيط الهندي لحماية طرق الحج والتجارة من البرتغاليين، بالتزامن مع تصاعد الرسائل المتوترة بين القاهرة وإسطنبول قبيل المسير إلى الشام.'
       ],
       en: [
-        'Part  illuminates the interconnected 16th-century Islamic world: Sultan al-Ghuri fortified Jeddah and sent naval fleets into the Indian Ocean alongside Gujarat to protect pilgrimage and spice routes, even as diplomatic letters between Cairo and Istanbul grew increasingly tense.'
+        'Part 4 illuminates the interconnected 16th-century Islamic world: Sultan al-Ghuri fortified Jeddah and sent naval fleets into the Indian Ocean alongside Gujarat to protect pilgrimage and spice routes, even as diplomatic letters between Cairo and Istanbul grew increasingly tense.'
       ]
     }
   ]);
@@ -196,7 +196,7 @@
         'يتناول القسم الثاني أسرار الصيام والاعتكاف في العشر الأواخر، وتفصيل قضاء الحامل والمرضع والفدية، ثم يختم بأحكام الفدية والدماء في الحج والعمرة (دم التمتع والقران ودم الجبران) وفق المذاهب الأربعة.'
       ],
       en: [
-        'Part  also examines the spiritual discipline of fasting, i’tikaf during the last ten nights of Ramadan, rulings for pregnant and nursing mothers, and a systematic breakdown of Hajj compensatory offerings (dam) across all four schools.'
+        'Part 2 also examines the spiritual discipline of fasting, i’tikaf during the last ten nights of Ramadan, rulings for pregnant and nursing mothers, and a systematic breakdown of Hajj compensatory offerings (dam) across all four schools.'
       ]
     }
   ]);
@@ -236,7 +236,7 @@
         'يؤكد القسم الرابع أن الشريعة تقدم الإصلاح وبعث الحكمين قبل الطلاق، وعند تعذر العشرة تشرع الفراق بالمعروف أو الخلع مع صون حقوق النفقة والعدة، وتقديم مصلحة الطفل في باب الحضانة.'
       ],
       en: [
-        'Part  stresses family reconciliation and arbitration (hakamain) prior to separation, outlining dignified procedures for divorce and khul’ while safeguarding waiting-period support and prioritizing the child’s welfare in custody (hadhanah).'
+        'Part 4 stresses family reconciliation and arbitration (hakamain) prior to separation, outlining dignified procedures for divorce and khul’ while safeguarding waiting-period support and prioritizing the child’s welfare in custody (hadhanah).'
       ]
     }
   ]);
@@ -276,7 +276,7 @@
         'يشرح القسم السادس الحقوق المتعلقة بالتركة بالترتيب: التجهيز، ثم قضاء الديون، ثم تنفيذ الوصية في حدود الثلث، ثم توزيع الفروض المقدرة في سورة النساء، ويختم بمقاصد الوقف الذي موّل المساجد والجامعات والمستشفيات عبر القرون.'
       ],
       en: [
-        'Part  walks readers step by step through estate settlement—funeral expenses, debts, wills (capped at one-third), and Qur’anic inheritance shares (Surah al-Nisa 4:11–12)—closing with waqf endowments that funded mosques, universities, and hospitals across Islamic history.'
+        'Part 6 walks readers step by step through estate settlement—funeral expenses, debts, wills (capped at one-third), and Qur’anic inheritance shares (Surah al-Nisa 4:11–12)—closing with waqf endowments that funded mosques, universities, and hospitals across Islamic history.'
       ]
     }
   ]);

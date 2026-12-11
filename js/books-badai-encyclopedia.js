@@ -40,7 +40,7 @@
         'Before turning to the long sequence of dynasties, Imam Ibn Iyas opens his chronicle with a deep meditation on the geography of Egypt. Drawing upon his teacher Imam Jalal al-Din al-Suyuti’s Husn al-Muhadharah and al-Maqrizi’s monumental Khitat, he gathers Qur’anic references and classical reports celebrating Egypt as a land of security, abundance, and agricultural refuge whenever famine struck neighboring realms. For Ibn Iyas, the political story of Cairo is inseparable from the rhythms of its soil and river.',
         'At the center of this geographical portrait stands the Nile, which Ibn Iyas celebrates for flowing south to north and reaching its peak flood in the height of summer when rivers in Syria and Iraq ran low. Every increment recorded on the Nilometer at Roda Island carried immense civic weight, since a difference of just a few digits determined whether wheat and barley would fill state granaries or scarcity would drive anxious crowds into Cairo’s bread markets.',
         'Echoing classical Egyptian poets, Ibn Iyas paints the valley’s seasonal transformations in vivid hues: shimmering like a white pearl under the full flood, turning to fragrant black musk as fertile silt emerged, blossoming into emerald green with young crops, and finally glowing like pure gold at harvest time.',
-        'Yet he insists that this natural bounty required constant human stewardship through canals, embankments, and sluice gates. Whenever sultans and emirs neglected dredging the Cairo Canal or repairing provincial dikes, the blessing of the river faltered—making water management, throughout all  parts of Bada’i al-Zuhur, a faithful barometer of just governance.'
+        'Yet he insists that this natural bounty required constant human stewardship through canals, embankments, and sluice gates. Whenever sultans and emirs neglected dredging the Cairo Canal or repairing provincial dikes, the blessing of the river faltered—making water management, throughout all five parts of Bada’i al-Zuhur, a faithful barometer of just governance.'
       ]
     },
     {
@@ -99,7 +99,7 @@
       title: {
         id: 'Bab 6: Struktur Lima Bagian Bada’i az-Zuhur & Gaya Bahasa Sastra Kairo',
         ar: 'الفصل السادس: البنية المعمارية لأجزاء بدائع الزهور وأسلوبه الأدبي القاهري',
-        en: 'Chapter 6: Architecture of the  parts & Cairo’s Literary Prose Style'
+        en: 'Chapter 6: Architecture of the Five Parts & Cairo’s Literary Prose Style'
       },
       plate: P.manuscriptArchive,
       id: [
@@ -1006,7 +1006,7 @@
       ],
       en: [
         'Ibn Iyas depicts the months of Sha’ban and Ramadan 922 AH in Cairo as days of grief and bewilderment unmatched in his lifetime. Exhausted, ragged survivors straggled back from Marj Dabiq, noble houses echoed with mourning, and the treasury stood completely bare after the loss of Cairo’s bullion at Aleppo. With Ottoman forces advancing from Damascus, the surviving emirs turned to the one leader still trusted by soldiers and citizens alike: al-Ghuri’s upright nephew, Regent Tuman Bay.',
-        'Ibn Iyas’s portrait of Tuman Bay is among the noblest in all  parts. Humble, honest, and wholly free of greed, Tuman Bay wept and repeatedly refused the crown, knowing the treasury was empty and the emirs divided. Only after the revered Sufi master Shaykh Abu al-Su’ud al-Jarihi made every emir swear loyalty on the Qur’an did he reluctantly accept the sultanate in mid-Ramadan 922 AH (October 1516 CE) in an austere, sorrowful investiture.',
+        'Ibn Iyas’s portrait of Tuman Bay is among the noblest in all five parts. Humble, honest, and wholly free of greed, Tuman Bay wept and repeatedly refused the crown, knowing the treasury was empty and the emirs divided. Only after the revered Sufi master Shaykh Abu al-Su’ud al-Jarihi made every emir swear loyalty on the Qur’an did he reluctantly accept the sultanate in mid-Ramadan 922 AH (October 1516 CE) in an austere, sorrowful investiture.',
         'At once, Tuman Bay won Cairo’s hearts by abolishing the hated monthly market levies, restoring seized charitable endowments, and hearing grievances personally—prompting Ibn Iyas to testify that in peacetime he would have stood among Egypt’s most just and beloved rulers.',
         'When diplomatic overtures from Selim I collapsed after defiant emirs slew an Ottoman envoy, Tuman Bay cast fresh bronze cannon from scrap metal, dug long defensive trenches across the plain of Raydaniyyah north of Cairo, and braced with selfless courage for Egypt’s last stand.'
       ]

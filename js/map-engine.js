@@ -149,11 +149,11 @@
     });
 
     // Decorative Islamic Compass Rose in bottom-left
-    const compass = el('g', { transform: 'translate(76, 464)', opacity: '0.45' });
-    compass.appendChild(el('circle', { cx: 0, cy: 0, r: 28, fill: 'none', stroke: '#e5c98f', 'stroke-width': '0.9' }));
-    compass.appendChild(el('circle', { cx: 0, cy: 0, r: 19, fill: 'none', stroke: '#e5c98f', 'stroke-width': '0.6', 'stroke-dasharray': '2 3' }));
-    compass.appendChild(el('path', { d: 'M 0 -24 L 5 -5 L 24 0 L 5 5 L 0 24 L -5 5 L -24 0 L -5 -5 Z', fill: 'rgba(229, 201, 143, 0.2)', stroke: '#e5c98f', 'stroke-width': '0.9' }));
-    compass.appendChild(el('text', { x: 0, y: -32, fill: '#e5c98f', 'font-size': '9', 'text-anchor': 'middle', 'font-weight': '600' }, t('map.compassN') || 'U'));
+    const compass = el('g', { class: 'map-compass', transform: 'translate(76, 464)' });
+    compass.appendChild(el('circle', { cx: 0, cy: 0, r: 28, fill: 'none', 'stroke-width': '1' }));
+    compass.appendChild(el('circle', { cx: 0, cy: 0, r: 19, fill: 'none', 'stroke-width': '0.7', 'stroke-dasharray': '2 3' }));
+    compass.appendChild(el('path', { class: 'map-compass-star', d: 'M 0 -24 L 5 -5 L 24 0 L 5 5 L 0 24 L -5 5 L -24 0 L -5 -5 Z', 'stroke-width': '1' }));
+    compass.appendChild(el('text', { class: 'map-compass-text', x: 0, y: -32, 'font-size': '9.5', 'text-anchor': 'middle', 'font-weight': '700' }, t('map.compassN') || 'U'));
     viewportGroup.appendChild(compass);
 
     // Route & Nodes dynamic layer

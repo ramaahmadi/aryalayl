@@ -292,7 +292,7 @@
         'تحفل تراجم القسم العاشر بمواقف بديعة في أدب الأئمة؛ فقد قال الشافعي عن شيخه مالك: إذا ذُكر العلماء فمالك النجم. وقال الإمام أحمد بن حنبل عن شيخه الشافعي: كان الشافعي كالشمس للدنيا وكالعافية للناس، وظل يدعو له في صلاته أربعين عاماً، في نموذج مشرق لأدب الخلاف العلمي.'
       ],
       en: [
-        'The biographies of Part  abound with moving portraits of scholarly humility: Imam al-Shafi’i praised his teacher Malik as "the guiding star whenever scholars are mentioned," while Imam Ahmad ibn Hanbal prayed for al-Shafi’i daily for forty years, calling him "like the sun to the world and health to the body"—an enduring model of respectful intellectual diversity.'
+        'The biographies of Part 10 abound with moving portraits of scholarly humility: Imam al-Shafi’i praised his teacher Malik as "the guiding star whenever scholars are mentioned," while Imam Ahmad ibn Hanbal prayed for al-Shafi’i daily for forty years, calling him "like the sun to the world and health to the body"—an enduring model of respectful intellectual diversity.'
       ]
     }
   ]);
@@ -312,7 +312,7 @@
         'إن استعراض مجلدات البداية والنهاية يكشف عبقرية ابن كثير المفسّر والمحدث والمؤرخ؛ إذ قرن في نهاية كل سنة هجرية بين الوقائع السياسية وتراجم العلماء والقضاة والزهاد، ليؤكد أن نهضة الأمة تقوم على التوحيد والعدل والعلم، وأن تراجعها يبدأ حين يتفشى الظلم والتفرق.'
       ],
       en: [
-        'Surveying the  parts of Al-Bidayah wa an-Nihayah reveals Ibn Kathir’s genius as exegete, hadith master, and historian: closing every Hijri year by recording both state events and scholarly obituaries, reminding every generation that civilizations rise on faith, justice, and learning—and decline through tyranny and division.'
+        'Surveying the eleven parts of Al-Bidayah wa an-Nihayah reveals Ibn Kathir’s genius as exegete, hadith master, and historian: closing every Hijri year by recording both state events and scholarly obituaries, reminding every generation that civilizations rise on faith, justice, and learning—and decline through tyranny and division.'
       ]
     }
   ]);
