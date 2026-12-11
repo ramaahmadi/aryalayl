@@ -647,7 +647,10 @@
       }
     });
 
-    window.addEventListener('popstate', () => {
+    window.addEventListener('popstate', (e) => {
+      if (window.AryalaylReader?.handlePopState?.(e)) {
+        return;
+      }
       const target = resolveInitialPage();
       if (target !== currentPageId) {
         navigateToPage(target, false);
@@ -655,6 +658,9 @@
     });
 
     navigateToPage(resolveInitialPage(), false);
+    if (history.replaceState && (!history.state || !history.state.page)) {
+      history.replaceState({ page: currentPageId }, '', window.location.href);
+    }
   }
 
   function startDailyQuoteWatcher() {
@@ -704,6 +710,7 @@
   window.AryalaylApp = {
     refreshKitabIndicators: renderKitabShowcase,
     rerenderAll,
-    navigateToPage
+    navigateToPage,
+    getCurrentPageId: () => currentPageId
   };
 })();

@@ -809,7 +809,7 @@
 
     resultsBox.querySelectorAll('[data-search-idx]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        jumpToSearchResult(Number(btn.dataset.searchIdx), { closeOnMobile: true });
+        jumpToSearchResult(Number(btn.dataset.searchIdx), { closeOnMobile: true, pushHistory: true });
       });
     });
 
@@ -828,6 +828,9 @@
     state.pageIndex = target.pageIndex;
     renderBookSpread(false);
     renderSearchUI();
+    if (opts.pushHistory) {
+      pushReaderHistory(state.kitabId, state.pageIndex);
+    }
     if (opts.closeOnMobile && window.innerWidth < 760) {
       closePopoversAndDrawers();
     }
@@ -837,7 +840,7 @@
     const total = state.searchResults.length;
     if (!total) return;
     const nextIdx = state.activeSearchIdx < 0 ? 0 : state.activeSearchIdx + delta;
-    jumpToSearchResult(nextIdx, { closeOnMobile: false });
+    jumpToSearchResult(nextIdx, { closeOnMobile: false, pushHistory: true });
   }
 
   function renderPageInner(pageObj, pageNumber, kitab) {
@@ -1121,6 +1124,7 @@
           state.pageIndex = Number(btn.dataset.jumpPage);
           closePopoversAndDrawers();
           renderBookSpread(false);
+          pushReaderHistory(state.kitabId, state.pageIndex);
         });
       });
     } else {
@@ -1143,6 +1147,7 @@
           state.pageIndex = Number(btn.dataset.jumpPage);
           closePopoversAndDrawers();
           renderBookSpread(false);
+          pushReaderHistory(state.kitabId, state.pageIndex);
         });
       });
     }
@@ -1156,11 +1161,13 @@
 
   function turnPage(delta) {
     const step = isTwoPageSpreadActive() ? 2 : 1;
-    const nextIdx = state.pageIndex + delta * step;
+    let nextIdx = state.pageIndex + delta * step;
+    if (delta < 0 && state.pageIndex > 0 && nextIdx < 0) nextIdx = 0;
     if (nextIdx < 0 || nextIdx >= state.pages.length) return;
     state.flipDir = delta > 0 ? 'next' : 'prev';
     state.pageIndex = nextIdx;
     renderBookSpread(false);
+    pushReaderHistory(state.kitabId, state.pageIndex);
   }
 
   let enteredNativeFs = false;
@@ -1218,7 +1225,75 @@
     requestAnimationFrame(() => renderBookSpread(true));
   }
 
-  async function open(kitabId, volId = null) {
+  let readerHistoryDepth = 0;
+  let lastPushedReaderKey = '';
+  let suppressPopstateCount = 0;
+
+  function isOpen() {
+    return Boolean(document.getElementById('kitabReaderModal')?.classList.contains('open'));
+  }
+
+  function pushReaderHistory(kitabId, pageIndex) {
+    if (!history.pushState || !kitabId) return;
+    const twoPage = isTwoPageSpreadActive();
+    const alignedIdx = twoPage && pageIndex % 2 !== 0 ? Math.max(0, pageIndex - 1) : Math.max(0, pageIndex);
+    const key = `${kitabId}:${alignedIdx}`;
+    if (key === lastPushedReaderKey && readerHistoryDepth > 0) return;
+
+    readerHistoryDepth += 1;
+    lastPushedReaderKey = key;
+    const pageId = window.AryalaylApp?.getCurrentPageId?.() || 'perpustakaan-kitab';
+    history.pushState(
+      {
+        page: pageId,
+        aryalaylReader: true,
+        kitabId,
+        pageIndex: alignedIdx,
+        readerDepth: readerHistoryDepth
+      },
+      '',
+      window.location.href
+    );
+  }
+
+  function handlePopState(event) {
+    if (suppressPopstateCount > 0) {
+      suppressPopstateCount -= 1;
+      return true;
+    }
+
+    const st = event?.state;
+    if (isOpen()) {
+      if (st && st.aryalaylReader && st.kitabId === state.kitabId) {
+        const maxIdx = Math.max(0, state.pages.length - 1);
+        const targetIdx = Math.max(0, Math.min(Number(st.pageIndex) || 0, maxIdx));
+        state.flipDir = targetIdx < state.pageIndex ? 'prev' : targetIdx > state.pageIndex ? 'next' : null;
+        state.pageIndex = targetIdx;
+        readerHistoryDepth = Math.max(1, Number(st.readerDepth) || 1);
+        const twoPage = isTwoPageSpreadActive();
+        const alignedIdx = twoPage && targetIdx % 2 !== 0 ? Math.max(0, targetIdx - 1) : targetIdx;
+        lastPushedReaderKey = `${state.kitabId}:${alignedIdx}`;
+        closePopoversAndDrawers();
+        renderBookSpread(false);
+        return true;
+      }
+      close({ fromPopstate: true });
+      return true;
+    }
+
+    if (st && st.aryalaylReader && st.kitabId) {
+      open(st.kitabId, null, {
+        initialPageIndex: Number(st.pageIndex) || 0,
+        fromPopstate: true,
+        depth: Number(st.readerDepth) || 1
+      });
+      return true;
+    }
+
+    return false;
+  }
+
+  async function open(kitabId, volId = null, opts = {}) {
     const kitab = findKitab(kitabId);
     if (!kitab) return;
     const targetVol = volId ? findVolume(kitab, volId) : kitab.volumes[0];
@@ -1254,7 +1329,9 @@
       paginateBookToViewport(kitab);
       renderSearchUI();
       const bm = getBookmarks();
-      if (volId && volId !== kitab.volumes[0].id && typeof state.volumeStartPages[targetVol.id] === 'number') {
+      if (typeof opts.initialPageIndex === 'number') {
+        state.pageIndex = Math.max(0, Math.min(opts.initialPageIndex, Math.max(0, state.pages.length - 1)));
+      } else if (volId && volId !== kitab.volumes[0].id && typeof state.volumeStartPages[targetVol.id] === 'number') {
         // User specifically clicked a Bagian chip -> jump straight to that Bagian!
         state.pageIndex = state.volumeStartPages[targetVol.id];
       } else if (typeof bm[kitab.id] === 'number') {
@@ -1263,6 +1340,17 @@
         state.pageIndex = 0;
       }
       renderBookSpread(false);
+
+      if (opts.fromPopstate) {
+        readerHistoryDepth = Math.max(1, Number(opts.depth) || 1);
+        const twoPage = isTwoPageSpreadActive();
+        const alignedIdx = twoPage && state.pageIndex % 2 !== 0 ? Math.max(0, state.pageIndex - 1) : state.pageIndex;
+        lastPushedReaderKey = `${kitab.id}:${alignedIdx}`;
+      } else {
+        readerHistoryDepth = 0;
+        lastPushedReaderKey = '';
+        pushReaderHistory(kitab.id, state.pageIndex);
+      }
     });
   }
 
@@ -1277,7 +1365,7 @@
     modal.style.setProperty('--gpb-footer-height', `${botH}px`);
   }
 
-  function close() {
+  function close(opts = {}) {
     closePopoversAndDrawers();
 
     const nativeEl = document.fullscreenElement || document.webkitFullscreenElement;
@@ -1295,6 +1383,14 @@
     if (modal) {
       modal.classList.remove('open', 'gpb-fullscreen', 'gpb-zen');
       document.body.style.overflow = '';
+    }
+
+    const stepsToPop = readerHistoryDepth;
+    readerHistoryDepth = 0;
+    lastPushedReaderKey = '';
+    if (!opts.fromPopstate && stepsToPop > 0 && history.go) {
+      suppressPopstateCount += 1;
+      history.go(-stepsToPop);
     }
   }
 
@@ -1492,10 +1588,18 @@
       }
     });
 
-    document.getElementById('gpbScrubber')?.addEventListener('input', (e) => {
-      state.pageIndex = Number(e.target.value);
-      renderBookSpread(false);
-    });
+    const scrubberEl = document.getElementById('gpbScrubber');
+    if (scrubberEl) {
+      scrubberEl.addEventListener('input', (e) => {
+        state.pageIndex = Number(e.target.value);
+        renderBookSpread(false);
+      });
+      scrubberEl.addEventListener('change', (e) => {
+        state.pageIndex = Number(e.target.value);
+        renderBookSpread(false);
+        pushReaderHistory(state.kitabId, state.pageIndex);
+      });
+    }
 
     document.getElementById('gpbExportEpubBtn')?.addEventListener('click', () => {
       const kitab = findKitab(state.kitabId);
@@ -1594,6 +1698,8 @@
     init,
     open,
     close,
+    isOpen,
+    handlePopState,
     setLanguage,
     toggleFullscreen,
     toggleZenMode,
