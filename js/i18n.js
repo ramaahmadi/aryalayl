@@ -99,6 +99,7 @@
       'tl.subtitle':
         'Rangkaian era besar yang membentuk wajah dunia Islam—terhubung langsung ke bagian rujukan dalam Al-Bidayah wa an-Nihayah, Bada’i az-Zuhur, dan Sirah Nabawiyah.',
       'tl.fAll': 'Semua Era',
+      'tl.fPra571': 'Pra-571 M (Bada’i az-Zuhur)',
       'tl.fAwal': 'Kenabian & Khulafa',
       'tl.fKlasik': 'Umayyah & Abbasiyah',
       'tl.fPertengahan': 'Mamluk, Utsmani & Nusantara',
@@ -401,6 +402,7 @@
       'tl.subtitle':
         'الحقب الكبرى التي صاغت تاريخ الأمة الإسلامية — مرتبطة مباشرة بأقسام البداية والنهاية وبدائع الزهور والسيرة النبوية.',
       'tl.fAll': 'جميع العصور',
+      'tl.fPra571': 'ما قبل 571م (بدائع الزهور)',
       'tl.fAwal': 'النبوة والخلفاء الراشدون',
       'tl.fKlasik': 'الأمويون والعباسيون',
       'tl.fPertengahan': 'المماليك والعثمانيون والأرخبيل',
@@ -701,6 +703,7 @@
       'tl.subtitle':
         'Major eras shaping the Muslim world—linked directly to reference sections in Al-Bidayah wa an-Nihayah, Bada’i az-Zuhur, and Sirah Nabawiyah.',
       'tl.fAll': 'All Eras',
+      'tl.fPra571': 'Pre-571 CE (Bada’i az-Zuhur)',
       'tl.fAwal': 'Prophethood & Caliphs',
       'tl.fKlasik': 'Umayyads & Abbasids',
       'tl.fPertengahan': 'Mamluks, Ottomans & Nusantara',

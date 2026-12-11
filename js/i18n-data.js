@@ -557,6 +557,72 @@
   };
 
   const TIMELINE_I18N = {
+    'era-badai-penciptaan': {
+      ar: {
+        years: 'بدء الخلق – ما بعد الطوفان (قبل 571م)',
+        title: 'بدء المخلوقات وقصص آدم وإدريس ونوح عليهم السلام',
+        summary: 'مفتتح حوليات بدائع الزهور لابن إياس قبل عام 571م: ذكر خلق العرش والسموات والأرض والبحار وعجائب النيل، وهبوط آدم عليه السلام، ورسالة شيث وإدريس، ثم نجاة المؤمنين في سفينة نوح عليه السلام.',
+        highlights: ['بدء خلق السموات والأرض والبحار وأخبار النيل', 'قصة آدم وشيث وأول من خطّ بالقلم ونظر في النجوم إدريس عليه السلام', 'الطوفان العظيم وتوزع ذرية البشرية بعد نوح عليه السلام'],
+        kitabRef: 'بدائع الزهور في وقائع الدهور — المقدمة',
+        qCat: 'الخط الزمني · بدائع الزهور (قبل 571م)',
+        qText: 'يبدأ تاريخ البشرية في بدائع الزهور بتكريم الإنسان بالعلم والأمانة منذ عهد آدم وإدريس عليهما السلام.',
+        qSrc: 'سورة الإسراء: 70 · مفتتح بدائع الزهور لابن إياس'
+      },
+      en: {
+        years: 'Creation – Post-Deluge (Pre-571 CE)',
+        title: 'Creation of the Cosmos, Prophet Adam & Noah’s Deluge',
+        summary: 'Opening chapters of Ibn Iyas’s Bada’i az-Zuhur prior to 571 CE: the creation of the Throne, heavens, earth, oceans, and the Nile; Prophet Adam, Seth, and Idris (pioneer of writing and astronomy); and the salvation of the faithful aboard Noah’s Ark.',
+        highlights: ['Creation of heavens, seas & classical marvels of the Nile', 'Prophets Adam, Seth & Idris (first to write with the reed pen)', 'Noah’s Ark and the post-Deluge dispersal of nations'],
+        kitabRef: 'Bada’i az-Zuhur · Introduction',
+        qCat: 'Timeline · Bada’i az-Zuhur (Pre-571 CE)',
+        qText: 'Human history in Bada’i az-Zuhur opens with the dignity of knowledge and stewardship entrusted since Adam and Idris.',
+        qSrc: 'Qur’an 17:70 · Opening of Bada’i az-Zuhur — Ibn Iyas'
+      }
+    },
+    'era-badai-mesir-kuno': {
+      ar: {
+        years: 'نحو 3000 – 1200 ق.م (قبل 571م)',
+        title: 'ملوك مصر القدماء والأهرام وقصص إبراهيم ويوسف وموسى',
+        summary: 'يسجل ابن إياس أخبار ملوك مصر الأوائل كالنقراوس وسوريد باني الأهرام ومصرايم بعد الطوفان، ثم هجرة إبراهيم وسارة وهاجر، وإدارة يوسف الصديق لخزائن القمح والفيوم، ورسالة موسى وهارون أمام فرعون.',
+        highlights: ['أخبار ملوك مصر الأوائل وبناء الأهرام ومدينة منف العتيقة', 'هجرة إبراهيم وهاجر وإدارة يوسف عليه السلام لأزمة القحط في عهد الريان', 'دعوة موسى وهارون عليهما السلام ومواجهة طغيان فرعون'],
+        kitabRef: 'بدائع الزهور القسم الأول (البداية)',
+        qCat: 'الخط الزمني · مصر القديمة في بدائع الزهور',
+        qText: 'من خزائن يوسف بالفيوم إلى ثبات موسى، تُعلّمنا أرض مصر أن العدل هو عماد بقاء العمران.',
+        qSrc: 'سورة يوسف: 99 · بدائع الزهور القسم الأول — ابن إياس'
+      },
+      en: {
+        years: 'c. 3000 – 1200 BCE (Pre-571 CE)',
+        title: 'Ancient Egypt, Giza Pyramids & Prophets Abraham–Moses',
+        summary: 'Ibn Iyas chronicles Egypt’s earliest kings (Naqrawus, Surid builder of the Pyramids before the flood, and Misraim), the sojourn of Abraham, Sarah, and Hagar, Prophet Joseph’s granary and Fayyum irrigation under King al-Rayyan, through Moses and Aaron confronting Pharaoh.',
+        highlights: ['Early Egyptian kings Naqrawus, Surid, Pyramids & ancient Memphis', 'Prophet Abraham–Hagar and Joseph’s famine governance in Fayyum', 'Mission of Moses and Aaron against Pharaonic tyranny'],
+        kitabRef: 'Bada’i az-Zuhur Part 1 (Beginning)',
+        qCat: 'Timeline · Ancient Egypt in Bada’i az-Zuhur',
+        qText: 'From Joseph’s granaries to Moses’s resolve, Egypt’s ancient chronicle teaches that justice upholds every civilization.',
+        qSrc: 'Qur’an 12:99 · Bada’i az-Zuhur Part 1 — Ibn Iyas'
+      }
+    },
+    'era-badai-pra-fil': {
+      ar: {
+        years: 'القرن 10 ق.م – 570م (قبل 571م)',
+        title: 'داود وسليمان وذو القرنين وعيسى وما قبل عام الفيل',
+        summary: 'تغطي صفحات بدائع الزهور تاريخ القرون السابقة لعام 571م: ملك داود وسليمان وبناء بيت المقدس، وحكمة لقمان، وذو القرنين وتأسيس الإسكندرية ومنارتها، وقصص أهل الكهف وأصحاب الأخدود وميلاد عيسى عليه السلام وصولاً إلى ما قبل عام الفيل.',
+        highlights: ['ملك داود وسليمان عليهما السلام وحكمة لقمان الحكيم', 'ذو القرنين وتأسيس الإسكندرية ومنارة فاروس وقصة أهل الكهف', 'ميلاد عيسى عليه السلام وأصحاب الأخدود وأحداث ما قبل عام الفيل (570م)'],
+        kitabRef: 'بدائع الزهور القسم الأول (البداية)',
+        qCat: 'الخط الزمني · حقبة ما قبل عام الفيل (قبل 571م)',
+        qText: 'قبل فجر النبوة عام 571م، تؤكد قصص ذي القرنين وأهل الكهف وعيسى في بدائع الزهور أن كل ملك دنيوي زائل أمام وعد الله الحق.',
+        qSrc: 'سورة الكهف: 98 · بدائع الزهور القسم الأول — ابن إياس'
+      },
+      en: {
+        years: '10th c. BCE – 570 CE (Pre-571 CE)',
+        title: 'Solomon, Alexandria, Prophet Jesus & Pre-Year of the Elephant',
+        summary: 'Tracing world history leading up to 571 CE in Bada’i az-Zuhur: the just reigns of David and Solomon, Luqman’s wisdom, Dhul-Qarnayn and the founding of Alexandria with its Pharos Lighthouse, the Companions of the Cave, People of the Trench, birth of Prophet Jesus, through events preceding 570 CE.',
+        highlights: ['Reigns of Prophets David & Solomon and Luqman’s wisdom', 'Dhul-Qarnayn, founding of Alexandria, Pharos Lighthouse & Ashab al-Kahf', 'Birth of Prophet Jesus, People of the Trench & pre-Year of the Elephant'],
+        kitabRef: 'Bada’i az-Zuhur Part 1 (Beginning)',
+        qCat: 'Timeline · Pre-571 CE Era in Bada’i az-Zuhur',
+        qText: 'Before the dawn of 571 CE, the chronicles of Dhul-Qarnayn, the Cave Dwellers, and Jesus remind us every kingdom yields to God’s promise.',
+        qSrc: 'Qur’an 18:98 · Bada’i az-Zuhur Part 1 — Ibn Iyas'
+      }
+    },
     'era-kenabian': {
       ar: {
         years: '610 – 632م · 13 ق.هـ – 11 هـ',

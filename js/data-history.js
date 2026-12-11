@@ -573,6 +573,78 @@ window.ARYALAYL_JOURNEYS = [
 
 window.ARYALAYL_TIMELINE = [
   {
+    id: 'era-badai-penciptaan',
+    eraGroup: 'pra571',
+    years: 'Awal Penciptaan – Banjir Besar (Pra-571 M)',
+    title: 'Awal Penciptaan, Nabi Adam AS & Banjir Besar Nuh',
+    arabic: 'بدء المخلوقات وقصص آدم وإدريس ونوح',
+    summary:
+      'Pembukaan kronik Bada’i az-Zuhur karya Imam Ibnu Iyas sebelum era 571 M: penciptaan Arsy, langit, bumi, lautan, serta keajaiban Sungai Nil; turunnya Nabi Adam AS, risalah Nabi Syits dan Idris AS, hingga penyelamatan umat beriman pada Banjir Besar Nabi Nuh AS.',
+    highlights: [
+      'Penciptaan langit, bumi, lautan & keunikan Sungai Nil',
+      'Nabi Adam AS, Syits AS & pelopor tulisan-ilmu falak Nabi Idris AS',
+      'Bahtera Nabi Nuh AS & awal persebaran anak keturunan manusia'
+    ],
+    kitabRef: "Bada'i az-Zuhur Muqaddimah",
+    kitabId: 'badai-az-zuhur',
+    volId: 'bz-00',
+    quote: {
+      category: 'Lini Masa · Bada’i az-Zuhur (Pra-571 M)',
+      arabic: 'وَلَقَدْ كَرَّمْنَا بَنِي آدَمَ وَحَمَلْنَاهُمْ فِي الْبَرِّ وَالْبَحْرِ',
+      text: 'Sejarah manusia dalam Bada’i az-Zuhur bermula dari kemuliaan ilmu dan amanah khalifah sejak zaman Nabi Adam dan Idris alaihimassalam.',
+      source: 'QS. Al-Isra’: 70 · Mukadimah Bada’i az-Zuhur — Ibnu Iyas',
+      hashtags: '#Aryalayl #BadaiAzZuhur #SejarahPra571 #KisahParaNabi'
+    }
+  },
+  {
+    id: 'era-badai-mesir-kuno',
+    eraGroup: 'pra571',
+    years: 'Sekitar 3000 – 1200 SM (Pra-571 M)',
+    title: 'Mesir Kuno, Piramida Giza & Jejak Nabi Ibrahim–Musa',
+    arabic: 'ملوك مصر القدماء والأهرام وقصص إبراهيم ويوسف وموسى',
+    summary:
+      'Ibnu Iyas merekam riwayat raja-raja awal Mesir (Naqrawus, Surid bin Sahluk pembangun Piramida sebelum banjir besar, dan Misraim pasca-banjir), persinggahan Nabi Ibrahim AS bersama Hajar, kebijakan lumbung pangan Nabi Yusuf AS di Fayyum, hingga risalah Nabi Musa & Harun AS.',
+    highlights: [
+      'Raja Naqrawus, Surid, Piramida Giza & kota kuno Manf',
+      'Nabi Ibrahim–Hajar & tata kelola gandum Nabi Yusuf AS pada masa Raja Ar-Rayyan',
+      'Risalah Nabi Musa & Harun AS menghadapi kekuasaan Fir’aun'
+    ],
+    kitabRef: "Bada'i az-Zuhur Bagian 1 (Awal)",
+    kitabId: 'badai-az-zuhur',
+    volId: 'bz-01a',
+    quote: {
+      category: 'Lini Masa · Mesir Kuno dalam Bada’i az-Zuhur',
+      arabic: 'ادْخُلُوا مِصْرَ إِن شَاءَ اللَّهُ آمِنِينَ',
+      text: 'Dari lumbung gandum Nabi Yusuf hingga keteguhan Nabi Musa, bumi Mesir merekam pelajaran abadi bahwa keadilan adalah tiang tegaknya peradaban.',
+      source: 'QS. Yusuf: 99 · Bada’i az-Zuhur Bagian 1 — Ibnu Iyas',
+      hashtags: '#Aryalayl #BadaiAzZuhur #MesirKuno #NabiYusuf #NabiMusa'
+    }
+  },
+  {
+    id: 'era-badai-pra-fil',
+    eraGroup: 'pra571',
+    years: 'Abad 10 SM – 570 M (Pra-571 M)',
+    title: 'Nabi Sulaiman, Iskandariyah, Nabi Isa AS & Pra-Tahun Gajah',
+    arabic: 'من داود وسليمان وذي القرنين إلى عيسى وما قبل عام الفيل',
+    summary:
+      'Jejak sejarah dunia pra-Islam hingga menjelang 571 M dalam Bada’i az-Zuhur: kerajaan Nabi Dawud dan Sulaiman AS, hikmah Luqman, Dzulqarnain dan berdirinya Kota Iskandariyah beserta Mercusuar Pharos, kisah Ashhabul Kahfi dan Ashhabul Ukhdud, kelahiran Nabi Isa AS, serta peristiwa menjelang Tahun Gajah.',
+    highlights: [
+      'Kerajaan adil Nabi Dawud–Sulaiman AS & hikmah Luqman al-Hakim',
+      'Iskandar Dzulqarnain, Kota Iskandariyah, Mercusuar Pharos & Ashhabul Kahfi',
+      'Kelahiran Nabi Isa AS, Ashhabul Ukhdud & menjelang Tahun Gajah (570 M)'
+    ],
+    kitabRef: "Bada'i az-Zuhur Bagian 1 (Awal)",
+    kitabId: 'badai-az-zuhur',
+    volId: 'bz-01a',
+    quote: {
+      category: 'Lini Masa · Masa Fatrah (Pra-571 M)',
+      arabic: 'فَإِذَا جَاءَ وَعْدُ رَبِّي جَعَلَهُ دَكَّاءَ وَكَانَ وَعْدُ رَبِّي حَقًّا',
+      text: 'Menjelang fajar kenabian 571 Masehi, kisah Dzulqarnain, Ashhabul Kahfi, dan Nabi Isa dalam Bada’i az-Zuhur menegaskan bahwa setiap kekuasaan duniawi tunduk pada janji Allah.',
+      source: 'QS. Al-Kahfi: 98 · Bada’i az-Zuhur Bagian 1 — Ibnu Iyas',
+      hashtags: '#Aryalayl #BadaiAzZuhur #Pra571M #Dzulqarnain #AshhabulKahfi'
+    }
+  },
+  {
     id: 'era-kenabian',
     eraGroup: 'awal',
     years: '571 – 632 M · 53 SH – 11 H',
