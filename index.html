@@ -27,7 +27,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/images/aryalayl-logo.svg" />
   <link rel="stylesheet" href="css/styles.css?v=20" />
   <link rel="stylesheet" href="css/devices-theme.css?v=27" />
-  <link rel="stylesheet" href="css/playbooks-reader.css?v=21" />
+  <link rel="stylesheet" href="css/playbooks-reader.css?v=22" />
 </head>
 <body id="aryalayl-app-root">
   <!-- ======================== HEADER ======================== -->
@@ -866,17 +866,34 @@
     </div>
 
     <!-- Search Popover -->
-    <div class="gpb-popover" id="gpbSearchPopover" role="dialog" aria-label="Cari di dalam buku">
-      <div class="gpb-pop-group">
+    <div class="gpb-popover gpb-search-popover" id="gpbSearchPopover" role="dialog" aria-label="Cari di dalam buku">
+      <div class="gpb-search-head">
         <label for="readerSearchInput" data-i18n="rd.searchLbl">Cari Kata dalam Buku</label>
+        <button type="button" class="gpb-search-close-btn" id="gpbSearchCloseBtn" aria-label="Tutup pencarian">✕</button>
+      </div>
+
+      <div class="gpb-search-input-wrap">
         <input
           type="search"
           id="readerSearchInput"
-          class="reader-search-input"
-          style="width:100%;"
+          class="reader-search-input gpb-search-input"
           placeholder="Ketik kata Arab, Indonesia, atau Inggris..."
           data-i18n-placeholder="rd.searchPh"
+          autocomplete="off"
         />
+        <button type="button" class="gpb-search-clear-btn" id="gpbSearchClearBtn" style="display:none;" data-i18n="rd.searchClear" aria-label="Hapus pencarian">✕</button>
+      </div>
+
+      <div class="gpb-search-nav" id="gpbSearchNav" style="display:none;">
+        <span class="gpb-search-count" id="gpbSearchCount"></span>
+        <div class="gpb-search-nav-btns">
+          <button type="button" class="gpb-search-nav-btn" id="gpbSearchPrevBtn" title="Lokasi Sebelumnya (Shift+Enter)">‹ <span data-i18n="rd.searchPrev">Seb.</span></button>
+          <button type="button" class="gpb-search-nav-btn" id="gpbSearchNextBtn" title="Lokasi Berikutnya (Enter)"><span data-i18n="rd.searchNext">Ber.</span> ›</button>
+        </div>
+      </div>
+
+      <div class="gpb-search-results" id="gpbSearchResults" role="listbox" aria-label="Daftar lokasi kata ditemukan">
+        <div class="gpb-search-empty" data-i18n="rd.searchHint">Ketik minimal 2 huruf untuk menelusuri seluruh lokasi &amp; halaman di dalam kitab ini.</div>
       </div>
     </div>
 
@@ -1147,10 +1164,10 @@
   <script src="js/data-pemahaman.js?v=10"></script>
   <script src="js/i18n-data.js?v=20"></script>
   <script src="js/data-daily-quotes.js?v=21"></script>
-  <script src="js/i18n.js?v=29"></script>
+  <script src="js/i18n.js?v=30"></script>
   <script src="js/map-engine.js?v=22"></script>
   <script src="js/ebook-translator.js?v=22"></script>
-  <script src="js/kitab-reader.js?v=24"></script>
+  <script src="js/kitab-reader.js?v=25"></script>
   <script src="js/share-studio.js?v=22"></script>
   <script src="js/donate-support.js?v=24"></script>
   <script src="js/device-ux.js?v=18"></script>

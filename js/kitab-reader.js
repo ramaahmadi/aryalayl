@@ -31,10 +31,12 @@
     pageIndex: 0,
     tocTab: 'chapters',
     searchQuery: '',
+    searchResults: [], // [{ pageIndex, pageNumber, occInPage, volLabel, chapterTitle, before, match, after }]
+    activeSearchIdx: -1,
     flipDir: null,
     bookVolumesData: [], // [{ vol, ebookData, meta }]
     fullRawText: null,
-    pages: [], // [{ type, volId, volLabel, volSubtitle, chapterTitle, html }]
+    pages: [], // [{ type, volId, volLabel, volSubtitle, chapterTitle, html, plainText }]
     tocEntries: [], // [{ title, volId, volLabel, pageIndex }]
     volumeStartPages: {} // { [volId]: pageIndex }
   };
@@ -133,14 +135,64 @@
       .replace(/"/g, '&quot;');
   }
 
+  function decodeHtmlEntities(str) {
+    return (str || '')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&amp;/g, '&');
+  }
+
+  function extractPlainTextFromHtml(html) {
+    if (!html) return '';
+    return decodeHtmlEntities(
+      html
+        .replace(/<\/(p|div|h1|h2|h3|h4|h5|h6|figcaption|li|blockquote)>/gi, ' ')
+        .replace(/<br\s*\/?>/gi, ' ')
+        .replace(/<[^>]+>/g, '')
+    )
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function buildSearchRegex(query, flags = 'gi') {
+    const clean = (query || '').trim().replace(/[\u064B-\u065F\u0670\u0640]/g, '');
+    if (clean.length < 2) return null;
+    const hasArabic = /[\u0600-\u06FF]/.test(clean);
+    if (!hasArabic) {
+      const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp(`(${escaped})`, flags);
+    }
+    const tashkeel = '[\\u064B-\\u065F\\u0670\\u0640]*';
+    const parts = [];
+    for (const ch of clean) {
+      if (/\s/.test(ch)) {
+        parts.push('\\s+');
+      } else if ('اأإآٱ'.includes(ch)) {
+        parts.push(`[اأإآٱ]${tashkeel}`);
+      } else if ('يئى'.includes(ch)) {
+        parts.push(`[يئى]${tashkeel}`);
+      } else if ('ةه'.includes(ch)) {
+        parts.push(`[ةه]${tashkeel}`);
+      } else {
+        const esc = ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        parts.push(`${esc}${tashkeel}`);
+      }
+    }
+    try {
+      return new RegExp(`(${parts.join('')})`, flags);
+    } catch {
+      const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp(`(${escaped})`, flags);
+    }
+  }
+
   function highlightText(text, query) {
     const safe = escapeHtml(text);
-    if (!query || query.trim().length < 2) return safe;
-    const escaped = query.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return safe.replace(
-      new RegExp(`(${escaped})`, 'gi'),
-      '<mark style="background:#e5c98f;color:#0b181d;padding:0 2px;border-radius:3px;">$1</mark>'
-    );
+    const rx = buildSearchRegex(query, 'gi');
+    if (!rx) return safe;
+    return safe.replace(rx, '<mark class="gpb-mark">$1</mark>');
   }
 
   function pickLoc(obj, fallback = '') {
@@ -296,7 +348,7 @@
           keepWithNext: true,
           html: `
             <h4 class="book-subhead">${escapeHtml(subLabel)}</h4>
-            <h2 class="book-chapter-title ${isAr ? 'arabic' : ''}">${escapeHtml(chTitle)}</h2>
+            <h2 class="book-chapter-title ${isAr ? 'arabic' : ''}">${highlightText(chTitle, state.searchQuery)}</h2>
           `
         });
 
@@ -408,10 +460,10 @@
                       (w, offset) => `
                     <div class="wbw-tile ${w.verified ? 'verified' : ''}">
                       <span class="wbw-index">${i + offset + 1}</span>
-                      <span class="wbw-ar arabic">${escapeHtml(w.ar)}</span>
-                      <span class="wbw-tr" dir="ltr">${escapeHtml(w.translit)}</span>
-                      ${state.langMode === 'id' || state.langMode === 'all' ? `<span class="wbw-id" dir="ltr">${escapeHtml(w.id)}</span>` : ''}
-                      ${state.langMode === 'en' || state.langMode === 'all' ? `<span class="wbw-en" dir="ltr">${escapeHtml(w.en)}</span>` : ''}
+                      <span class="wbw-ar arabic">${highlightText(w.ar, state.searchQuery)}</span>
+                      <span class="wbw-tr" dir="ltr">${highlightText(w.translit, state.searchQuery)}</span>
+                      ${state.langMode === 'id' || state.langMode === 'all' ? `<span class="wbw-id" dir="ltr">${highlightText(w.id, state.searchQuery)}</span>` : ''}
+                      ${state.langMode === 'en' || state.langMode === 'all' ? `<span class="wbw-en" dir="ltr">${highlightText(w.en, state.searchQuery)}</span>` : ''}
                     </div>
                   `
                     )
@@ -440,7 +492,7 @@
         volSubtitle: activeVol.subtitle,
         chapterTitle: fullTitle,
         keepWithNext: true,
-        html: `<h4 class="book-subhead">${escapeHtml(activeVol.label)}</h4><h2 class="book-chapter-title">${escapeHtml(fullTitle)}</h2>`
+        html: `<h4 class="book-subhead">${escapeHtml(activeVol.label)}</h4><h2 class="book-chapter-title">${highlightText(fullTitle, state.searchQuery)}</h2>`
       });
 
       const isRtlFull = Boolean(kitab.defaultRtl);
@@ -505,7 +557,8 @@
       volId: firstVol.id,
       volLabel: firstVolLabel,
       volSubtitle: firstVolSub,
-      chapterTitle: coverTitle
+      chapterTitle: coverTitle,
+      plainText: `${kitab.arabicTitle || ''} ${kitab.title || ''} ${firstVolSub || ''} ${kitab.author || ''}`.trim()
     });
     tocEntries.push({
       title: coverTitle,
@@ -554,13 +607,18 @@
 
     const flushPage = () => {
       if (!currentHtmlParts.length) return;
+      const html = currentHtmlParts.join('');
+      const searchableHtml = html
+        .replace(/<h4 class="book-subhead">[\s\S]*?<\/h4>/gi, '')
+        .replace(/<span class="wbw-index">[\s\S]*?<\/span>/gi, '');
       pages.push({
         type: 'flow',
         volId: currentMeta.volId,
         volLabel: currentMeta.volLabel,
         volSubtitle: currentMeta.volSubtitle,
         chapterTitle: currentMeta.chapterTitle,
-        html: currentHtmlParts.join('')
+        html,
+        plainText: extractPlainTextFromHtml(searchableHtml)
       });
       currentHtmlParts = [];
       currentH = 0;
@@ -620,6 +678,166 @@
     state.pages = pages;
     state.tocEntries = tocEntries;
     state.volumeStartPages = volumeStartPages;
+  }
+
+  function computeSearchResults() {
+    const clean = (state.searchQuery || '').replace(/[\u064B-\u065F\u0670\u0640]/g, '').trim();
+    if (clean.length < 2) {
+      state.searchResults = [];
+      state.activeSearchIdx = -1;
+      return;
+    }
+
+    const rx = buildSearchRegex(state.searchQuery, 'gi');
+    if (!rx) {
+      state.searchResults = [];
+      state.activeSearchIdx = -1;
+      return;
+    }
+
+    const results = [];
+    const MAX_RESULTS = 250;
+
+    for (let pIdx = 0; pIdx < state.pages.length; pIdx++) {
+      const pg = state.pages[pIdx];
+      const txt = pg?.plainText || '';
+      if (!txt) continue;
+
+      rx.lastIndex = 0;
+      let occInPage = 0;
+      let m;
+      while ((m = rx.exec(txt)) !== null) {
+        if (!m[0]) {
+          rx.lastIndex++;
+          continue;
+        }
+        const start = m.index;
+        const end = start + m[0].length;
+        const beforeStart = Math.max(0, start - 38);
+        const afterEnd = Math.min(txt.length, end + 46);
+
+        let before = txt.slice(beforeStart, start);
+        if (beforeStart > 0) before = '…' + before.replace(/^\S*\s/, '');
+        let after = txt.slice(end, afterEnd);
+        if (afterEnd < txt.length) after = after.replace(/\s\S*$/, '') + '…';
+
+        results.push({
+          pageIndex: pIdx,
+          pageNumber: pIdx + 1,
+          occInPage,
+          volLabel: pg.volLabel || '',
+          chapterTitle: pg.chapterTitle || '',
+          before,
+          match: m[0],
+          after
+        });
+
+        occInPage++;
+        if (results.length >= MAX_RESULTS) break;
+      }
+
+      if (results.length >= MAX_RESULTS) break;
+    }
+
+    state.searchResults = results;
+    if (!results.length) {
+      state.activeSearchIdx = -1;
+    } else if (state.activeSearchIdx < 0 || state.activeSearchIdx >= results.length) {
+      state.activeSearchIdx = 0;
+    }
+  }
+
+  function renderSearchUI() {
+    const t = window.AryalaylI18n?.t || ((k) => k);
+    const clearBtn = document.getElementById('gpbSearchClearBtn');
+    const navBar = document.getElementById('gpbSearchNav');
+    const countEl = document.getElementById('gpbSearchCount');
+    const prevBtn = document.getElementById('gpbSearchPrevBtn');
+    const nextBtn = document.getElementById('gpbSearchNextBtn');
+    const resultsBox = document.getElementById('gpbSearchResults');
+
+    if (clearBtn) {
+      clearBtn.style.display = state.searchQuery ? '' : 'none';
+    }
+
+    const cleanLen = (state.searchQuery || '').replace(/[\u064B-\u065F\u0670\u0640]/g, '').trim().length;
+    const total = state.searchResults.length;
+
+    if (navBar) {
+      navBar.style.display = cleanLen >= 2 ? 'flex' : 'none';
+    }
+    if (prevBtn) prevBtn.disabled = total === 0;
+    if (nextBtn) nextBtn.disabled = total === 0;
+
+    if (countEl) {
+      if (total === 0) {
+        countEl.textContent = `0 ${t('rd.searchFound')}`;
+      } else {
+        const curNum = state.activeSearchIdx >= 0 ? state.activeSearchIdx + 1 : 1;
+        countEl.textContent = `${curNum} / ${total}${total >= 250 ? '+' : ''} ${t('rd.searchFound')}`;
+      }
+    }
+
+    if (!resultsBox) return;
+    if (cleanLen < 2) {
+      resultsBox.innerHTML = `<div class="gpb-search-empty">${escapeHtml(t('rd.searchHint'))}</div>`;
+      return;
+    }
+
+    if (total === 0) {
+      resultsBox.innerHTML = `<div class="gpb-search-empty">${escapeHtml(t('rd.searchNoMatch'))}</div>`;
+      return;
+    }
+
+    const pageWord = t('rd.searchPageWord') || (state.langMode === 'ar' ? 'صفحة' : state.langMode === 'en' ? 'Page' : 'Hal.');
+
+    resultsBox.innerHTML = state.searchResults
+      .map((res, idx) => {
+        const isActive = idx === state.activeSearchIdx;
+        const locParts = [res.volLabel, res.chapterTitle].filter(Boolean).join(' · ');
+        return `
+          <button type="button" class="gpb-search-item ${isActive ? 'active' : ''}" data-search-idx="${idx}" role="option" aria-selected="${isActive}">
+            <div class="gpb-search-item-meta">
+              <span>${escapeHtml(pageWord)} ${res.pageNumber}</span>
+              <span class="gpb-search-item-loc">${escapeHtml(locParts)}</span>
+            </div>
+            <div class="gpb-search-item-snippet">${escapeHtml(res.before)}<mark>${escapeHtml(res.match)}</mark>${escapeHtml(res.after)}</div>
+          </button>
+        `;
+      })
+      .join('');
+
+    resultsBox.querySelectorAll('[data-search-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        jumpToSearchResult(Number(btn.dataset.searchIdx), { closeOnMobile: true });
+      });
+    });
+
+    const activeEl = resultsBox.querySelector('.gpb-search-item.active');
+    if (activeEl) {
+      activeEl.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  function jumpToSearchResult(idx, opts = {}) {
+    const total = state.searchResults.length;
+    if (!total) return;
+    const safeIdx = ((idx % total) + total) % total;
+    state.activeSearchIdx = safeIdx;
+    const target = state.searchResults[safeIdx];
+    state.pageIndex = target.pageIndex;
+    renderBookSpread(false);
+    renderSearchUI();
+    if (opts.closeOnMobile && window.innerWidth < 760) {
+      closePopoversAndDrawers();
+    }
+  }
+
+  function stepSearchResult(delta) {
+    const total = state.searchResults.length;
+    if (!total) return;
+    const nextIdx = state.activeSearchIdx < 0 ? 0 : state.activeSearchIdx + delta;
+    jumpToSearchResult(nextIdx, { closeOnMobile: false });
   }
 
   function renderPageInner(pageObj, pageNumber, kitab) {
@@ -743,6 +961,7 @@
     if (repaginate) {
       const prevRatio = state.pages.length > 1 ? state.pageIndex / (state.pages.length - 1) : 0;
       paginateBookToViewport(kitab);
+      computeSearchResults();
       if (prevRatio > 0) {
         state.pageIndex = Math.round(prevRatio * (state.pages.length - 1));
       }
@@ -759,7 +978,7 @@
     const leftPage = state.pages[state.pageIndex];
     const rightPage = twoPage ? state.pages[state.pageIndex + 1] : null;
 
-    // Update active volId dynamically as user flips across Jilid!
+    // Update active volId dynamically as user flips across Bagian!
     if (leftPage && leftPage.volId) {
       state.volId = leftPage.volId;
     }
@@ -778,12 +997,25 @@
 
     spread.innerHTML = twoPage
       ? `
-        <article class="gpb-page gpb-page-left">${renderPageInner(leftPage, state.pageIndex + 1, kitab)}</article>
-        <article class="gpb-page gpb-page-right">${renderPageInner(rightPage, state.pageIndex + 2, kitab)}</article>
+        <article class="gpb-page gpb-page-left" data-page-idx="${state.pageIndex}">${renderPageInner(leftPage, state.pageIndex + 1, kitab)}</article>
+        <article class="gpb-page gpb-page-right" data-page-idx="${state.pageIndex + 1}">${renderPageInner(rightPage, state.pageIndex + 2, kitab)}</article>
       `
       : `
-        <article class="gpb-page">${renderPageInner(leftPage, state.pageIndex + 1, kitab)}</article>
+        <article class="gpb-page" data-page-idx="${state.pageIndex}">${renderPageInner(leftPage, state.pageIndex + 1, kitab)}</article>
       `;
+
+    const activeSearchRes = state.activeSearchIdx >= 0 ? state.searchResults[state.activeSearchIdx] : null;
+    if (activeSearchRes) {
+      const targetArticle = spread.querySelector(`article[data-page-idx="${activeSearchRes.pageIndex}"]`);
+      if (targetArticle) {
+        targetArticle.classList.add('gpb-page-search-target');
+        const marks = targetArticle.querySelectorAll('mark.gpb-mark');
+        if (marks.length) {
+          const markIdx = Math.min(activeSearchRes.occInPage || 0, marks.length - 1);
+          marks[markIdx]?.classList.add('gpb-mark-active');
+        }
+      }
+    }
 
     if (prevBtn) prevBtn.disabled = state.pageIndex <= 0;
     if (nextBtn) nextBtn.disabled = state.pageIndex + step >= total;
@@ -813,6 +1045,7 @@
 
     syncControlsUI();
     renderTocList(kitab);
+    if (repaginate) renderSearchUI();
   }
 
   function syncControlsUI() {
@@ -989,7 +1222,12 @@
     state.kitabId = kitab.id;
     state.volId = targetVol.id;
     state.searchQuery = '';
+    state.searchResults = [];
+    state.activeSearchIdx = -1;
     state.isZen = false;
+
+    const searchInput = document.getElementById('readerSearchInput');
+    if (searchInput) searchInput.value = '';
 
     // Load ALL volumes of this kitab for one continuous, complete multi-hundred-page book!
     state.bookVolumesData = kitab.volumes.map((v) => {
@@ -1010,9 +1248,10 @@
     // Measure after modal layout frame is painted so exact spread dimensions are known!
     requestAnimationFrame(() => {
       paginateBookToViewport(kitab);
+      renderSearchUI();
       const bm = getBookmarks();
       if (volId && volId !== kitab.volumes[0].id && typeof state.volumeStartPages[targetVol.id] === 'number') {
-        // User specifically clicked a Jilid chip (e.g. Jilid 4) -> jump straight to that Jilid!
+        // User specifically clicked a Bagian chip -> jump straight to that Bagian!
         state.pageIndex = state.volumeStartPages[targetVol.id];
       } else if (typeof bm[kitab.id] === 'number') {
         state.pageIndex = Math.min(bm[kitab.id], state.pages.length - 1);
@@ -1168,21 +1407,72 @@
       closePopoversAndDrawers();
       if (willOpen) {
         pop.classList.add('open');
-        document.getElementById('readerSearchInput')?.focus();
+        renderSearchUI();
+        const inp = document.getElementById('readerSearchInput');
+        if (inp) {
+          inp.focus();
+          if (inp.value) inp.select();
+        }
       }
+    });
+
+    document.getElementById('gpbSearchCloseBtn')?.addEventListener('click', () => {
+      closePopoversAndDrawers();
+    });
+
+    document.getElementById('gpbSearchClearBtn')?.addEventListener('click', () => {
+      const inp = document.getElementById('readerSearchInput');
+      if (inp) {
+        inp.value = '';
+        inp.focus();
+      }
+      state.searchQuery = '';
+      state.searchResults = [];
+      state.activeSearchIdx = -1;
+      const kitab = findKitab(state.kitabId);
+      if (kitab) renderBookSpread(true);
+      renderSearchUI();
+    });
+
+    document.getElementById('gpbSearchPrevBtn')?.addEventListener('click', () => {
+      stepSearchResult(-1);
+    });
+
+    document.getElementById('gpbSearchNextBtn')?.addEventListener('click', () => {
+      stepSearchResult(1);
     });
 
     document.getElementById('readerSearchInput')?.addEventListener('input', (e) => {
       state.searchQuery = e.target.value.trim();
-      renderBookSpread(true);
-      if (state.searchQuery.length >= 2) {
-        const q = state.searchQuery.toLowerCase();
-        const foundIdx = state.pages.findIndex((pg) => (pg.html || '').toLowerCase().includes(q));
-        if (foundIdx >= 0) {
-          state.pageIndex = foundIdx;
-          renderBookSpread(false);
-        }
+      state.activeSearchIdx = -1;
+      const kitab = findKitab(state.kitabId);
+      if (!kitab) return;
+
+      paginateBookToViewport(kitab);
+      computeSearchResults();
+
+      if (state.searchResults.length > 0) {
+        state.activeSearchIdx = 0;
+        state.pageIndex = state.searchResults[0].pageIndex;
       }
+
+      renderBookSpread(false);
+      renderSearchUI();
+    });
+
+    document.getElementById('readerSearchInput')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        stepSearchResult(e.shiftKey ? -1 : 1);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closePopoversAndDrawers();
+      }
+    });
+
+    document.getElementById('gpbStage')?.addEventListener('click', (e) => {
+      if (e.target.closest('.gpb-nav-arrow')) return;
+      closePopoversAndDrawers();
     });
 
     document.getElementById('gpbBookmarkBtn')?.addEventListener('click', () => {
