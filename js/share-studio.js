@@ -727,7 +727,14 @@
     window.open(target, '_blank', 'noopener,noreferrer');
   }
 
-  function open(quoteObj) {
+  let shareHistoryPushed = false;
+  let suppressSharePopstate = false;
+
+  function isOpen() {
+    return Boolean(document.getElementById('shareStudioModal')?.classList.contains('open'));
+  }
+
+  function open(quoteObj, opts = {}) {
     state.quote = {
       id: quoteObj.id || quoteObj.quoteId || '',
       component: quoteObj.component || '',
@@ -737,6 +744,10 @@
       source: quoteObj.source || 'ارياليل',
       hashtags: quoteObj.hashtags || '#Aryalayl #QuotesIslami #SejarahIslam'
     };
+
+    if (!opts.fromPopstate) {
+      window.AryalaylApp?.saveCurrentScrollToHistory?.();
+    }
 
     const modal = document.getElementById('shareStudioModal');
     if (modal) {
@@ -750,14 +761,80 @@
       document.fonts.ready.then(renderInstagramCanvas);
     }
     renderInstagramCanvas();
+
+    if (!opts.fromPopstate && history.pushState) {
+      if (!shareHistoryPushed) {
+        const curState = history.state && typeof history.state === 'object' ? history.state : {};
+        const appSnap = window.AryalaylApp?.getStateSnapshot?.() || {};
+        shareHistoryPushed = true;
+        history.pushState(
+          {
+            ...appSnap,
+            ...curState,
+            aryalaylModal: 'share',
+            shareQuote: state.quote
+          },
+          '',
+          window.location.href
+        );
+      } else {
+        const curState = history.state && typeof history.state === 'object' ? history.state : {};
+        history.replaceState({ ...curState, aryalaylModal: 'share', shareQuote: state.quote }, '', window.location.href);
+      }
+    } else if (opts.fromPopstate) {
+      shareHistoryPushed = true;
+    }
   }
 
-  function close() {
+  function close(opts = {}) {
     const modal = document.getElementById('shareStudioModal');
     if (modal) {
       modal.classList.remove('open');
-      document.body.style.overflow = '';
+      if (!window.AryalaylReader?.isOpen?.()) {
+        document.body.style.overflow = '';
+      }
     }
+
+    const hadHistory = shareHistoryPushed;
+    shareHistoryPushed = false;
+    if (!opts.fromPopstate && hadHistory && history.back) {
+      suppressSharePopstate = true;
+      history.back();
+    }
+  }
+
+  function handlePopState(event) {
+    if (suppressSharePopstate) {
+      suppressSharePopstate = false;
+      return true;
+    }
+
+    const st = event?.state;
+    if (isOpen()) {
+      if (st && st.aryalaylModal === 'share' && st.shareQuote) {
+        open(st.shareQuote, { fromPopstate: true });
+        return true;
+      }
+      close({ fromPopstate: true });
+      if (st && !st.aryalaylReader && !st.aryalaylModal) {
+        window.AryalaylApp?.applyStateFromHistory?.(st);
+      }
+      return true;
+    }
+
+    if (st && st.aryalaylModal === 'share' && st.shareQuote) {
+      if (st.aryalaylReader && st.kitabId && window.AryalaylReader && !window.AryalaylReader.isOpen()) {
+        window.AryalaylReader.open(st.kitabId, null, {
+          initialPageIndex: Number(st.pageIndex) || 0,
+          fromPopstate: true,
+          depth: Number(st.readerDepth) || 1
+        });
+      }
+      open(st.shareQuote, { fromPopstate: true });
+      return true;
+    }
+
+    return false;
   }
 
   function renderFormatAndThemePills() {
@@ -1067,6 +1144,8 @@
     init,
     open,
     close,
+    isOpen,
+    handlePopState,
     rerender,
     triggerPhotoUpload
   };

@@ -1699,7 +1699,7 @@ button {
   background: rgba(6, 15, 19, 0.78);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  z-index: 500;
+  z-index: 700;
   display: none;
   align-items: center;
   justify-content: center;

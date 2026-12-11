@@ -375,8 +375,8 @@
     `;
 
     document.getElementById('donateOpenShareModalBtn')?.addEventListener('click', () => {
-      close();
-      openShareSite();
+      close({ keepHistory: true });
+      openShareSite({ fromDonate: true });
     });
     document.getElementById('donateQuickNativeShareBtn')?.addEventListener('click', () => {
       triggerNativeSiteShare();
@@ -400,25 +400,69 @@
     if (msgBox) msgBox.value = buildSiteShareText();
   }
 
-  function openShareSite() {
+  let donateHistoryDepth = 0;
+  let shareSiteHistoryDepth = 0;
+  let suppressDonateModalPopstate = false;
+
+  function isDonateOpen() {
+    return Boolean(document.getElementById('donateModal')?.classList.contains('open'));
+  }
+
+  function isShareSiteOpen() {
+    return Boolean(document.getElementById('shareSiteModal')?.classList.contains('open'));
+  }
+
+  function openShareSite(opts = {}) {
+    if (!opts.fromPopstate) {
+      window.AryalaylApp?.saveCurrentScrollToHistory?.();
+    }
     syncShareSiteModal();
     const modal = document.getElementById('shareSiteModal');
     if (modal) {
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
-  }
-
-  function closeShareSite() {
-    const modal = document.getElementById('shareSiteModal');
-    if (modal) {
-      modal.classList.remove('open');
-      document.body.style.overflow = '';
+    if (!opts.fromPopstate && history.pushState) {
+      shareSiteHistoryDepth += 1;
+      const appSnap = window.AryalaylApp?.getStateSnapshot?.() || {};
+      history.pushState(
+        {
+          ...appSnap,
+          aryalaylModal: 'shareSite',
+          shareSiteFromDonate: Boolean(opts.fromDonate)
+        },
+        '',
+        window.location.href
+      );
     }
   }
 
-  function open() {
-    state.confirmed = false;
+  function closeShareSite(opts = {}) {
+    const modal = document.getElementById('shareSiteModal');
+    if (modal) {
+      modal.classList.remove('open');
+      if (!isDonateOpen() && !window.AryalaylShare?.isOpen?.() && !window.AryalaylReader?.isOpen?.()) {
+        document.body.style.overflow = '';
+      }
+    }
+    if (!opts.fromPopstate) {
+      const steps = shareSiteHistoryDepth + donateHistoryDepth;
+      shareSiteHistoryDepth = 0;
+      donateHistoryDepth = 0;
+      if (steps > 0 && history.go) {
+        suppressDonateModalPopstate = true;
+        history.go(-steps);
+      }
+    } else {
+      shareSiteHistoryDepth = 0;
+    }
+  }
+
+  function open(opts = {}) {
+    if (!opts.fromPopstate) {
+      window.AryalaylApp?.saveCurrentScrollToHistory?.();
+    }
+    state.confirmed = typeof opts.confirmed === 'boolean' ? opts.confirmed : false;
     const modal = document.getElementById('donateModal');
     if (modal) {
       modal.classList.add('open');
@@ -427,14 +471,90 @@
     renderExternalChannels();
     renderDonateShareSiteBox();
     syncDonateUI();
+
+    if (!opts.fromPopstate && history.pushState) {
+      donateHistoryDepth = 1;
+      const appSnap = window.AryalaylApp?.getStateSnapshot?.() || {};
+      history.pushState(
+        {
+          ...appSnap,
+          aryalaylModal: 'donate',
+          donateConfirmed: Boolean(state.confirmed)
+        },
+        '',
+        window.location.href
+      );
+    }
   }
 
-  function close() {
+  function close(opts = {}) {
     const modal = document.getElementById('donateModal');
     if (modal) {
       modal.classList.remove('open');
-      document.body.style.overflow = '';
+      if (!isShareSiteOpen() && !window.AryalaylShare?.isOpen?.() && !window.AryalaylReader?.isOpen?.()) {
+        document.body.style.overflow = '';
+      }
     }
+    if (opts.keepHistory) return;
+
+    const steps = donateHistoryDepth;
+    donateHistoryDepth = 0;
+    if (!opts.fromPopstate && steps > 0 && history.go) {
+      suppressDonateModalPopstate = true;
+      history.go(-steps);
+    }
+  }
+
+  function handlePopState(event) {
+    if (suppressDonateModalPopstate) {
+      suppressDonateModalPopstate = false;
+      return true;
+    }
+
+    const st = event?.state;
+    if (isShareSiteOpen()) {
+      if (st && st.aryalaylModal === 'shareSite') return true;
+      closeShareSite({ fromPopstate: true });
+      if (st && st.aryalaylModal === 'donate') {
+        donateHistoryDepth = st.donateConfirmed ? 2 : 1;
+        open({ fromPopstate: true, confirmed: Boolean(st.donateConfirmed) });
+      } else {
+        donateHistoryDepth = 0;
+        if (st && !st.aryalaylReader && !st.aryalaylModal) {
+          window.AryalaylApp?.applyStateFromHistory?.(st);
+        }
+      }
+      return true;
+    }
+
+    if (isDonateOpen()) {
+      if (st && st.aryalaylModal === 'donate') {
+        state.confirmed = Boolean(st.donateConfirmed);
+        donateHistoryDepth = state.confirmed ? 2 : 1;
+        syncDonateUI();
+        return true;
+      }
+      close({ fromPopstate: true });
+      if (st && !st.aryalaylReader && !st.aryalaylModal) {
+        window.AryalaylApp?.applyStateFromHistory?.(st);
+      }
+      return true;
+    }
+
+    if (st && st.aryalaylModal === 'shareSite') {
+      shareSiteHistoryDepth = 1;
+      donateHistoryDepth = st.shareSiteFromDonate ? 1 : 0;
+      openShareSite({ fromPopstate: true, fromDonate: Boolean(st.shareSiteFromDonate) });
+      return true;
+    }
+
+    if (st && st.aryalaylModal === 'donate') {
+      donateHistoryDepth = st.donateConfirmed ? 2 : 1;
+      open({ fromPopstate: true, confirmed: Boolean(st.donateConfirmed) });
+      return true;
+    }
+
+    return false;
   }
 
   function init() {
@@ -501,9 +621,26 @@
     document.getElementById('donateProceedBtn')?.addEventListener('click', () => {
       state.confirmed = true;
       syncDonateUI();
+      if (history.pushState) {
+        donateHistoryDepth += 1;
+        const appSnap = window.AryalaylApp?.getStateSnapshot?.() || {};
+        history.pushState(
+          {
+            ...appSnap,
+            aryalaylModal: 'donate',
+            donateConfirmed: true
+          },
+          '',
+          window.location.href
+        );
+      }
     });
 
     document.getElementById('donateEditBackBtn')?.addEventListener('click', () => {
+      if (donateHistoryDepth > 1 && history.back) {
+        history.back();
+        return;
+      }
       state.confirmed = false;
       syncDonateUI();
     });
@@ -520,10 +657,13 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
+      const shareM = document.getElementById('shareSiteModal');
+      if (shareM && shareM.classList.contains('open')) {
+        closeShareSite();
+        return;
+      }
       const donateM = document.getElementById('donateModal');
       if (donateM && donateM.classList.contains('open')) close();
-      const shareM = document.getElementById('shareSiteModal');
-      if (shareM && shareM.classList.contains('open')) closeShareSite();
     });
   }
 
@@ -541,6 +681,9 @@
     close,
     openShareSite,
     closeShareSite,
+    isDonateOpen,
+    isShareSiteOpen,
+    handlePopState,
     rerender,
     config: ARYALAYL_DONATE_CONFIG
   };

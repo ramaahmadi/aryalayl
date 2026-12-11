@@ -338,21 +338,60 @@
     }
   }
 
-  function selectStop(index) {
+  function selectStop(index, opts = {}) {
     const journey = getJourneys()[state.journeyIndex];
     if (!journey) return;
-    state.stopIndex = Math.max(0, Math.min(index, journey.stops.length - 1));
+    const clamped = Math.max(0, Math.min(index, journey.stops.length - 1));
+    if (clamped === state.stopIndex && !opts.forceRender) return;
+    state.stopIndex = clamped;
     renderJourney();
+    if (!opts.fromHistory) {
+      window.AryalaylApp?.pushStateSnapshot?.({
+        journeyIndex: state.journeyIndex,
+        stopIndex: state.stopIndex
+      });
+    }
   }
 
-  function selectJourney(index) {
-    state.journeyIndex = index;
+  function selectJourney(index, opts = {}) {
+    const journeys = getJourneys();
+    if (!journeys.length) return;
+    const clamped = Math.max(0, Math.min(index, journeys.length - 1));
+    if (clamped === state.journeyIndex && state.stopIndex === 0 && !opts.forceRender) return;
+    state.journeyIndex = clamped;
     state.stopIndex = 0;
     resetView();
 
     document.querySelectorAll('.journey-tab').forEach((tab, idx) => {
-      tab.classList.toggle('active', idx === index);
+      tab.classList.toggle('active', idx === clamped);
     });
+    renderJourney();
+    if (!opts.fromHistory) {
+      window.AryalaylApp?.pushStateSnapshot?.({
+        journeyIndex: state.journeyIndex,
+        stopIndex: state.stopIndex
+      });
+    }
+  }
+
+  function applyHistoryState(st) {
+    if (!st) return;
+    const journeys = getJourneys();
+    if (!journeys.length) return;
+    const targetJ = Math.max(0, Math.min(Number(st.journeyIndex) || 0, journeys.length - 1));
+    const stops = journeys[targetJ]?.stops || [];
+    const targetS = Math.max(0, Math.min(Number(st.stopIndex) || 0, Math.max(0, stops.length - 1)));
+    if (targetJ === state.journeyIndex && targetS === state.stopIndex) return;
+
+    const journeyChanged = targetJ !== state.journeyIndex;
+    state.journeyIndex = targetJ;
+    state.stopIndex = targetS;
+    if (journeyChanged) {
+      resetView();
+      document.querySelectorAll('.journey-tab').forEach((tab, idx) => {
+        tab.classList.toggle('active', idx === targetJ);
+      });
+    }
     renderJourney();
   }
 
@@ -461,6 +500,9 @@
   window.AryalaylMap = {
     init: initMapEngine,
     selectJourney,
+    selectStop,
+    getState: () => ({ journeyIndex: state.journeyIndex, stopIndex: state.stopIndex }),
+    applyHistoryState,
     rerender
   };
 })();

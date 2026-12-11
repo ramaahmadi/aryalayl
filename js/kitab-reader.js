@@ -1242,9 +1242,11 @@
 
     readerHistoryDepth += 1;
     lastPushedReaderKey = key;
-    const pageId = window.AryalaylApp?.getCurrentPageId?.() || 'perpustakaan-kitab';
+    const appSnap = window.AryalaylApp?.getStateSnapshot?.() || {};
+    const pageId = appSnap.page || window.AryalaylApp?.getCurrentPageId?.() || 'perpustakaan-kitab';
     history.pushState(
       {
+        ...appSnap,
         page: pageId,
         aryalaylReader: true,
         kitabId,
@@ -1278,10 +1280,16 @@
         return true;
       }
       close({ fromPopstate: true });
+      if (st && !st.aryalaylReader && !st.aryalaylModal) {
+        window.AryalaylApp?.applyStateFromHistory?.(st);
+      }
       return true;
     }
 
     if (st && st.aryalaylReader && st.kitabId) {
+      if (st.page && window.AryalaylApp?.applyStateFromHistory) {
+        window.AryalaylApp.applyStateFromHistory({ ...st, scrollY: undefined });
+      }
       open(st.kitabId, null, {
         initialPageIndex: Number(st.pageIndex) || 0,
         fromPopstate: true,
@@ -1297,6 +1305,10 @@
     const kitab = findKitab(kitabId);
     if (!kitab) return;
     const targetVol = volId ? findVolume(kitab, volId) : kitab.volumes[0];
+
+    if (!opts.fromPopstate) {
+      window.AryalaylApp?.saveCurrentScrollToHistory?.();
+    }
 
     state.kitabId = kitab.id;
     state.volId = targetVol.id;

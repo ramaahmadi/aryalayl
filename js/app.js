@@ -76,6 +76,7 @@
         if (!list.length) return;
         heroQuoteIndex = (heroQuoteIndex + 1) % list.length;
         renderHeroQuote();
+        pushStateSnapshot({ heroQuoteIndex });
       });
     }
     if (shareBtn) {
@@ -150,6 +151,7 @@
       chip.addEventListener('click', () => {
         document.querySelectorAll('[data-era-filter]').forEach((c) => c.classList.toggle('active', c === chip));
         renderTimeline(chip.dataset.eraFilter);
+        pushStateSnapshot({ timelineFilter: activeTimelineFilter });
       });
     });
   }
@@ -329,6 +331,7 @@
         btn.addEventListener('click', () => {
           nav.querySelectorAll('.pemahaman-tab').forEach((b) => b.classList.toggle('active', b === btn));
           renderPemahamanPanel(btn.dataset.pemahaman);
+          pushStateSnapshot({ pemahamanId: activePemahamanId });
         });
       });
 
@@ -353,6 +356,7 @@
         btn.addEventListener('click', () => {
           pills.querySelectorAll('[data-madzhab-topic]').forEach((b) => b.classList.toggle('active', b === btn));
           renderMadzhabComparator(btn.dataset.madzhabTopic);
+          pushStateSnapshot({ madzhabTopicId: activeMadzhabTopicId });
         });
       });
 
@@ -468,6 +472,7 @@
       btn.addEventListener('click', () => {
         document.querySelectorAll('[data-quote-filter]').forEach((b) => b.classList.toggle('active', b === btn));
         renderQuotes(btn.dataset.quoteFilter);
+        pushStateSnapshot({ quotesFilter: activeQuotesFilter });
       });
     });
 
@@ -501,7 +506,7 @@
     }
   }
 
-  /* ---------- Multi-Page Router, Navigation & Reveal ---------- */
+  /* ---------- Multi-Page Router, Unified History & Navigation ---------- */
   const PAGE_IDS = ['beranda', 'peta-sejarah', 'lini-masa', 'perpustakaan-kitab', 'pemahaman-islam', 'studio-kutipan'];
 
   function getPageMeta() {
@@ -513,6 +518,72 @@
   }
 
   let currentPageId = 'beranda';
+  let lastSnapshotSignature = '';
+
+  function getStateSnapshot() {
+    const mapState = window.AryalaylMap?.getState?.() || { journeyIndex: 0, stopIndex: 0 };
+    return {
+      page: currentPageId,
+      heroQuoteIndex,
+      timelineFilter: activeTimelineFilter,
+      pemahamanId: activePemahamanId,
+      madzhabTopicId: activeMadzhabTopicId,
+      quotesFilter: activeQuotesFilter,
+      journeyIndex: mapState.journeyIndex,
+      stopIndex: mapState.stopIndex
+    };
+  }
+
+  function buildStateSignature(st) {
+    return JSON.stringify({
+      page: st.page || 'beranda',
+      heroQuoteIndex: Number(st.heroQuoteIndex) || 0,
+      timelineFilter: st.timelineFilter || 'semua',
+      pemahamanId: st.pemahamanId || '',
+      madzhabTopicId: st.madzhabTopicId || '',
+      quotesFilter: st.quotesFilter || 'semua',
+      journeyIndex: Number(st.journeyIndex) || 0,
+      stopIndex: Number(st.stopIndex) || 0,
+      aryalaylModal: st.aryalaylModal || '',
+      donateConfirmed: Boolean(st.donateConfirmed),
+      aryalaylReader: Boolean(st.aryalaylReader),
+      kitabId: st.kitabId || '',
+      pageIndex: typeof st.pageIndex === 'number' ? st.pageIndex : -1
+    });
+  }
+
+  function saveCurrentScrollToHistory() {
+    if (!history.replaceState) return;
+    const base = getStateSnapshot();
+    const prev = history.state && typeof history.state === 'object' ? history.state : {};
+    const merged = {
+      ...base,
+      ...prev,
+      scrollY: window.scrollY
+    };
+    try {
+      history.replaceState(merged, '', window.location.href);
+    } catch {}
+  }
+
+  function pushStateSnapshot(overrides = {}, targetHash = null) {
+    if (!history.pushState) return;
+    saveCurrentScrollToHistory();
+    const base = getStateSnapshot();
+    const nextPage = overrides.page && PAGE_IDS.includes(overrides.page) ? overrides.page : base.page;
+    const isPageSwitch = nextPage !== currentPageId || (targetHash && targetHash !== window.location.hash);
+    const nextState = {
+      ...base,
+      ...overrides,
+      page: nextPage,
+      scrollY: isPageSwitch ? 0 : window.scrollY
+    };
+    const sig = buildStateSignature(nextState);
+    if (sig === lastSnapshotSignature && !isPageSwitch) return;
+    lastSnapshotSignature = sig;
+    const url = targetHash || `#${nextPage}`;
+    history.pushState(nextState, '', url);
+  }
 
   function resolveInitialPage() {
     const params = new URLSearchParams(window.location.search);
@@ -570,8 +641,19 @@
         : `${pageShort} — ارياليل`;
   }
 
-  function navigateToPage(pageId, updateHash = true) {
+  function navigateToPage(pageId, optsOrUpdateHash = true) {
+    const opts =
+      typeof optsOrUpdateHash === 'boolean'
+        ? { updateHash: optsOrUpdateHash }
+        : optsOrUpdateHash || {};
+    const updateHash = opts.updateHash !== false;
     const valid = PAGE_IDS.includes(pageId) ? pageId : 'beranda';
+    const isPageSwitch = valid !== currentPageId;
+
+    if (updateHash && !opts.skipHistoryPush) {
+      saveCurrentScrollToHistory();
+    }
+
     currentPageId = valid;
 
     document.querySelectorAll('.app-page').forEach((sec) => {
@@ -592,11 +674,9 @@
 
     updateDocumentTitle(valid);
 
-    if (updateHash && window.location.hash !== `#${valid}`) {
-      if (history.pushState) {
-        history.pushState({ page: valid }, '', `#${valid}`);
-      } else {
-        window.location.hash = valid;
+    if (updateHash && !opts.skipHistoryPush) {
+      if (isPageSwitch || window.location.hash !== `#${valid}`) {
+        pushStateSnapshot({ page: valid }, `#${valid}`);
       }
     }
 
@@ -606,11 +686,78 @@
     mobileBtn?.setAttribute('aria-expanded', 'false');
 
     renderPageStepper(valid);
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!opts.skipScroll) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
 
     if (valid === 'peta-sejarah') {
       requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
     }
+  }
+
+  function applyStateFromHistory(st) {
+    if (!st) return;
+    const prevPage = currentPageId;
+    const targetPage = PAGE_IDS.includes(st.page) ? st.page : resolveInitialPage();
+    const isSamePage = targetPage === prevPage;
+
+    if (typeof st.heroQuoteIndex === 'number' && st.heroQuoteIndex !== heroQuoteIndex) {
+      heroQuoteIndex = st.heroQuoteIndex;
+      renderHeroQuote();
+    }
+
+    if (st.timelineFilter && st.timelineFilter !== activeTimelineFilter) {
+      activeTimelineFilter = st.timelineFilter;
+      document.querySelectorAll('[data-era-filter]').forEach((c) => {
+        c.classList.toggle('active', c.dataset.eraFilter === activeTimelineFilter);
+      });
+      renderTimeline(activeTimelineFilter);
+    }
+
+    if (st.pemahamanId && st.pemahamanId !== activePemahamanId) {
+      activePemahamanId = st.pemahamanId;
+      document.querySelectorAll('.pemahaman-tab').forEach((b) => {
+        b.classList.toggle('active', b.dataset.pemahaman === activePemahamanId);
+      });
+      renderPemahamanPanel(activePemahamanId);
+    }
+
+    if (st.madzhabTopicId && st.madzhabTopicId !== activeMadzhabTopicId) {
+      activeMadzhabTopicId = st.madzhabTopicId;
+      document.querySelectorAll('[data-madzhab-topic]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.madzhabTopic === activeMadzhabTopicId);
+      });
+      renderMadzhabComparator(activeMadzhabTopicId);
+    }
+
+    if (st.quotesFilter && st.quotesFilter !== activeQuotesFilter) {
+      activeQuotesFilter = st.quotesFilter;
+      document.querySelectorAll('[data-quote-filter]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.quoteFilter === activeQuotesFilter);
+      });
+      renderQuotes(activeQuotesFilter);
+    }
+
+    if (typeof st.journeyIndex === 'number' || typeof st.stopIndex === 'number') {
+      window.AryalaylMap?.applyHistoryState?.(st);
+    }
+
+    const hasSavedScroll = typeof st.scrollY === 'number';
+    if (!isSamePage) {
+      navigateToPage(targetPage, {
+        updateHash: false,
+        skipHistoryPush: true,
+        skipScroll: hasSavedScroll
+      });
+    }
+
+    if (hasSavedScroll) {
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: st.scrollY, behavior: 'instant' });
+      });
+    }
+
+    lastSnapshotSignature = buildStateSignature(getStateSnapshot());
   }
 
   function initNavigation() {
@@ -643,23 +790,47 @@
     window.addEventListener('hashchange', () => {
       const target = (window.location.hash || '').replace(/^#/, '').trim();
       if (PAGE_IDS.includes(target) && target !== currentPageId) {
+        if (window.AryalaylDonate?.isShareSiteOpen?.()) {
+          window.AryalaylDonate.closeShareSite({ fromPopstate: true });
+        }
+        if (window.AryalaylDonate?.isDonateOpen?.()) {
+          window.AryalaylDonate.close({ fromPopstate: true });
+        }
+        if (window.AryalaylShare?.isOpen?.()) {
+          window.AryalaylShare.close({ fromPopstate: true });
+        }
+        if (window.AryalaylReader?.isOpen?.()) {
+          window.AryalaylReader.close({ fromPopstate: true });
+        }
         navigateToPage(target, false);
       }
     });
 
     window.addEventListener('popstate', (e) => {
-      if (window.AryalaylReader?.handlePopState?.(e)) {
-        return;
-      }
-      const target = resolveInitialPage();
-      if (target !== currentPageId) {
-        navigateToPage(target, false);
+      if (window.AryalaylDonate?.handlePopState?.(e)) return;
+      if (window.AryalaylShare?.handlePopState?.(e)) return;
+      if (window.AryalaylReader?.handlePopState?.(e)) return;
+
+      const st = e?.state;
+      if (st && st.page) {
+        applyStateFromHistory(st);
+      } else {
+        const target = resolveInitialPage();
+        applyStateFromHistory({ page: target, scrollY: 0 });
       }
     });
 
-    navigateToPage(resolveInitialPage(), false);
-    if (history.replaceState && (!history.state || !history.state.page)) {
-      history.replaceState({ page: currentPageId }, '', window.location.href);
+    navigateToPage(resolveInitialPage(), { updateHash: false, skipHistoryPush: true });
+    if (history.replaceState) {
+      const existing = history.state && typeof history.state === 'object' ? history.state : {};
+      const initialSnap = {
+        ...getStateSnapshot(),
+        ...existing,
+        page: currentPageId,
+        scrollY: typeof existing.scrollY === 'number' ? existing.scrollY : window.scrollY
+      };
+      history.replaceState(initialSnap, '', window.location.href);
+      lastSnapshotSignature = buildStateSignature(initialSnap);
     }
   }
 
@@ -711,6 +882,10 @@
     refreshKitabIndicators: renderKitabShowcase,
     rerenderAll,
     navigateToPage,
-    getCurrentPageId: () => currentPageId
+    getCurrentPageId: () => currentPageId,
+    getStateSnapshot,
+    saveCurrentScrollToHistory,
+    pushStateSnapshot,
+    applyStateFromHistory
   };
 })();
