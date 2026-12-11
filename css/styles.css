@@ -1971,6 +1971,9 @@ button {
 }
 
 .ig-preview-stage {
+  position: sticky;
+  top: 0;
+  align-self: start;
   background: #0d1d22;
   border-radius: var(--radius-md);
   padding: 1rem 1.15rem;
@@ -2034,6 +2037,211 @@ button {
   background: var(--bg-night);
   color: var(--gold-300);
   border-color: var(--bg-night);
+}
+
+/* Custom Photo Background Uploader inside Share Studio */
+.ig-photo-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ig-photo-dropzone {
+  padding: 0.78rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px dashed rgba(156, 110, 38, 0.44);
+  background: rgba(244, 239, 228, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.ig-photo-dropzone.drag-over,
+.ig-preview-stage.drag-over {
+  border-color: var(--gold-500);
+  background: rgba(198, 151, 73, 0.14);
+}
+
+.ig-photo-drop-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.ig-photo-upload-btn {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+
+.ig-photo-drop-hint {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.ig-photo-active-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+.ig-photo-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid rgba(156, 110, 38, 0.35);
+  flex-shrink: 0;
+}
+
+.ig-photo-meta {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.ig-photo-meta strong {
+  font-size: 0.82rem;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ig-photo-meta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.ig-photo-mini-btn {
+  padding: 0.24rem 0.58rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  color: var(--ink-secondary);
+  transition: all var(--transition-fast);
+}
+
+.ig-photo-mini-btn:hover,
+.ig-photo-mini-btn.active {
+  background: var(--bg-night);
+  color: var(--gold-300);
+  border-color: var(--bg-night);
+}
+
+.ig-photo-mini-btn.danger:hover {
+  background: #8f2d24;
+  color: #ffffff;
+  border-color: #8f2d24;
+}
+
+.ig-photo-fine-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.ig-photo-control-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ig-photo-ctrl-lbl {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.ig-photo-sliders-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.ig-photo-slider-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  text-transform: none;
+  letter-spacing: 0;
+  margin-bottom: 0;
+}
+
+.ig-photo-slider-field input[type="range"] {
+  width: 100%;
+  accent-color: var(--gold-500);
+  cursor: pointer;
+}
+
+.ig-photo-check-row {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem !important;
+  font-weight: 600;
+  color: var(--ink-secondary) !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  margin-bottom: 0 !important;
+  cursor: pointer;
+}
+
+.ig-photo-check-row input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--gold-500);
+  cursor: pointer;
+}
+
+html[data-theme="night"] .ig-photo-dropzone {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(229, 201, 143, 0.28);
+}
+
+html[data-theme="night"] .ig-photo-meta strong {
+  color: var(--ink-primary);
+}
+
+html[data-theme="night"] .ig-photo-mini-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(244, 239, 228, 0.16);
+  color: var(--ink-secondary);
+}
+
+html[data-theme="night"] .ig-photo-mini-btn.active,
+html[data-theme="night"] .ig-photo-mini-btn:hover {
+  background: var(--gold-500);
+  color: #0b1c22;
+  border-color: var(--gold-500);
+}
+
+@media (max-width: 560px) {
+  .ig-photo-sliders-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .share-textarea {
@@ -2186,6 +2394,8 @@ button {
   }
 
   .ig-preview-stage {
+    position: static;
+    align-self: stretch;
     flex-shrink: 0;
   }
 

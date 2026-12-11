@@ -1497,6 +1497,18 @@ html[data-theme="parchment"] .ig-official-info p {
   color: #435054;
 }
 
+html[data-theme="parchment"] .ig-official-banner .btn-ghost-light {
+  color: #6e470c;
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(140, 94, 25, 0.42);
+}
+
+html[data-theme="parchment"] .ig-official-banner .btn-ghost-light:hover {
+  color: #182428;
+  background: #ffffff;
+  border-color: #8c5e19;
+}
+
 html[data-theme="parchment"] .quote-card {
   background: #ffffff;
   border-color: rgba(24, 36, 40, 0.12);

@@ -479,6 +479,17 @@
       });
     }
 
+    const uploadPhotoCtaBtn = document.getElementById('uploadQuotePhotoCta');
+    if (uploadPhotoCtaBtn) {
+      uploadPhotoCtaBtn.addEventListener('click', () => {
+        const daily = window.AryalaylDailyQuotes?.getDailyYouthQuote?.();
+        const fallback = daily || getQuotesList()[0];
+        if (fallback && window.AryalaylShare?.triggerPhotoUpload) {
+          window.AryalaylShare.triggerPhotoUpload(fallback);
+        }
+      });
+    }
+
     const headerShareBtn = document.getElementById('headerShareStudioBtn');
     if (headerShareBtn) {
       headerShareBtn.addEventListener('click', () => {

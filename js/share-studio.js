@@ -55,10 +55,26 @@
     }
   };
 
+  const PHOTO_TONES = {
+    dark: 'rgba(8, 14, 18, ALPHA)',
+    layl: 'rgba(8, 24, 31, ALPHA)',
+    warm: 'rgba(42, 22, 14, ALPHA)'
+  };
+
   const state = {
     quote: null,
     format: 'story',
-    theme: 'layl'
+    theme: 'layl',
+    photoImg: null,
+    photoUrl: '',
+    photoName: '',
+    useCustomPhoto: false,
+    photoTone: 'dark',
+    photoOverlay: 0.56,
+    photoFocus: 'center',
+    photoBlur: 0,
+    photoFrame: true,
+    pendingFallbackQuote: null
   };
 
   function wrapLines(ctx, text, maxWidth) {
@@ -101,12 +117,44 @@
     ctx.restore();
   }
 
+  function drawCoverPhoto(ctx, img, W, H, focusMode, blurPx) {
+    const iw = img.naturalWidth || img.width || W;
+    const ih = img.naturalHeight || img.height || H;
+    const scale = Math.max(W / iw, H / ih);
+    const drawW = iw * scale;
+    const drawH = ih * scale;
+    const focusY = focusMode === 'top' ? 0.14 : focusMode === 'bottom' ? 0.86 : 0.5;
+    const dx = (W - drawW) / 2;
+    const dy = (H - drawH) * focusY;
+
+    ctx.save();
+    if (blurPx > 0) {
+      const bleed = blurPx * 2.5;
+      ctx.filter = `blur(${blurPx * 1.6}px)`;
+      ctx.drawImage(img, dx - bleed, dy - bleed, drawW + bleed * 2, drawH + bleed * 2);
+    } else {
+      ctx.drawImage(img, dx, dy, drawW, drawH);
+    }
+    ctx.restore();
+  }
+
   function renderInstagramCanvas() {
     const canvas = document.getElementById('igPreviewCanvas');
     if (!canvas || !state.quote) return;
 
     const fmt = FORMATS[state.format] || FORMATS.story;
-    const th = THEMES[state.theme] || THEMES.layl;
+    const baseTheme = THEMES[state.theme] || THEMES.layl;
+    const hasPhoto = Boolean(state.useCustomPhoto && state.photoImg);
+
+    const th = hasPhoto
+      ? {
+          accent: '#e5c98f',
+          accentSoft: 'rgba(229, 201, 143, 0.38)',
+          textMain: '#ffffff',
+          textArabic: '#f5dfb0',
+          textMuted: '#e3e8e9'
+        }
+      : baseTheme;
 
     canvas.width = fmt.width;
     canvas.height = fmt.height;
@@ -114,35 +162,60 @@
     const W = fmt.width;
     const H = fmt.height;
 
-    // Background gradient
-    const grad = ctx.createLinearGradient(0, 0, W * 0.35, H);
-    grad.addColorStop(0, th.bgTop);
-    grad.addColorStop(1, th.bgBottom);
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
+    if (hasPhoto) {
+      drawCoverPhoto(ctx, state.photoImg, W, H, state.photoFocus, state.photoBlur);
 
-    // Soft radial lantern glow near top-center
-    const glow = ctx.createRadialGradient(W / 2, H * 0.22, 20, W / 2, H * 0.22, W * 0.65);
-    glow.addColorStop(0, th.accentSoft);
-    glow.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, W, H);
+      const toneTpl = PHOTO_TONES[state.photoTone] || PHOTO_TONES.dark;
+      ctx.fillStyle = toneTpl.replace('ALPHA', state.photoOverlay.toFixed(2));
+      ctx.fillRect(0, 0, W, H);
 
-    // Double classical manuscript frame
+      // Gentle vignette so text block stays crisp regardless of photo highlights
+      const vignette = ctx.createLinearGradient(0, 0, 0, H);
+      vignette.addColorStop(0, 'rgba(0, 0, 0, 0.28)');
+      vignette.addColorStop(0.5, 'rgba(0, 0, 0, 0.08)');
+      vignette.addColorStop(1, 'rgba(0, 0, 0, 0.36)');
+      ctx.fillStyle = vignette;
+      ctx.fillRect(0, 0, W, H);
+    } else {
+      // Background gradient
+      const grad = ctx.createLinearGradient(0, 0, W * 0.35, H);
+      grad.addColorStop(0, baseTheme.bgTop);
+      grad.addColorStop(1, baseTheme.bgBottom);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Soft radial lantern glow near top-center
+      const glow = ctx.createRadialGradient(W / 2, H * 0.22, 20, W / 2, H * 0.22, W * 0.65);
+      glow.addColorStop(0, baseTheme.accentSoft);
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // Double classical manuscript frame (always on gradient themes, toggleable on photo)
     const pad = 64;
-    ctx.strokeStyle = th.accentSoft;
-    ctx.lineWidth = 2.5;
-    ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
+    if (!hasPhoto || state.photoFrame) {
+      ctx.strokeStyle = th.accentSoft;
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
 
-    ctx.strokeStyle = th.accent;
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(pad + 18, pad + 18, W - (pad + 18) * 2, H - (pad + 18) * 2);
+      ctx.strokeStyle = th.accent;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(pad + 18, pad + 18, W - (pad + 18) * 2, H - (pad + 18) * 2);
 
-    // Corner 8-point geometric ornaments
-    drawGeometricOrnament(ctx, pad + 18, pad + 18, 12, th.accent);
-    drawGeometricOrnament(ctx, W - pad - 18, pad + 18, 12, th.accent);
-    drawGeometricOrnament(ctx, pad + 18, H - pad - 18, 12, th.accent);
-    drawGeometricOrnament(ctx, W - pad - 18, H - pad - 18, 12, th.accent);
+      // Corner 8-point geometric ornaments
+      drawGeometricOrnament(ctx, pad + 18, pad + 18, 12, th.accent);
+      drawGeometricOrnament(ctx, W - pad - 18, pad + 18, 12, th.accent);
+      drawGeometricOrnament(ctx, pad + 18, H - pad - 18, 12, th.accent);
+      drawGeometricOrnament(ctx, W - pad - 18, H - pad - 18, 12, th.accent);
+    }
+
+    if (hasPhoto) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.52)';
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 2;
+    }
 
     // Top Emblem & Category
     const isStory = state.format === 'story';
@@ -233,6 +306,10 @@
     ctx.fillStyle = th.textMuted;
     ctx.font = '500 18px "Plus Jakarta Sans", sans-serif';
     ctx.fillText('@aryalayl · instagram.com/aryalayl · Sejarah & Khazanah Islam', W / 2, footerY + 72);
+
+    if (hasPhoto) {
+      ctx.restore();
+    }
   }
 
   const CAPTION_REFLECTIONS = {
@@ -722,7 +799,7 @@
       themeWrap.innerHTML = Object.entries(THEMES)
         .map(
           ([key, val]) => `
-        <button type="button" class="pill-option ${key === state.theme ? 'active' : ''}" data-theme="${key}">
+        <button type="button" class="pill-option ${!state.useCustomPhoto && key === state.theme ? 'active' : ''}" data-theme="${key}">
           ${themeLabels[key] || val.label}
         </button>
       `
@@ -731,11 +808,216 @@
       themeWrap.querySelectorAll('.pill-option').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.theme = btn.dataset.theme;
+          state.useCustomPhoto = false;
           themeWrap.querySelectorAll('.pill-option').forEach((b) => b.classList.toggle('active', b === btn));
+          syncPhotoControlsUI();
           renderInstagramCanvas();
         });
       });
     }
+  }
+
+  function syncPhotoControlsUI() {
+    const emptyRow = document.getElementById('igPhotoEmptyRow');
+    const activeBar = document.getElementById('igPhotoActiveBar');
+    const fineControls = document.getElementById('igPhotoFineControls');
+    const thumb = document.getElementById('igPhotoThumb');
+    const nameEl = document.getElementById('igPhotoFilename');
+    const toggleBtn = document.getElementById('igToggleUsePhotoBtn');
+    const overlayRange = document.getElementById('igOverlayRange');
+    const overlayVal = document.getElementById('igOverlayVal');
+    const blurRange = document.getElementById('igBlurRange');
+    const blurVal = document.getElementById('igBlurVal');
+    const frameToggle = document.getElementById('igPhotoFrameToggle');
+
+    const hasLoaded = Boolean(state.photoImg && state.photoUrl);
+    if (emptyRow) emptyRow.style.display = hasLoaded ? 'none' : 'flex';
+    if (activeBar) activeBar.style.display = hasLoaded ? 'flex' : 'none';
+    if (fineControls) fineControls.style.display = hasLoaded && state.useCustomPhoto ? 'flex' : 'none';
+
+    if (thumb && state.photoUrl) thumb.src = state.photoUrl;
+    if (nameEl) nameEl.textContent = state.photoName || 'photo.jpg';
+
+    if (toggleBtn) {
+      const t = window.AryalaylI18n?.t || ((k) => k);
+      toggleBtn.classList.toggle('active', Boolean(state.useCustomPhoto));
+      toggleBtn.textContent = state.useCustomPhoto
+        ? (window.AryalaylI18n?.pick?.('Sedang Dipakai ✓', 'مفعّلة الآن ✓', 'Active ✓') || 'Active ✓')
+        : (t('sh.usePhotoAgain') || 'Aktifkan Foto');
+    }
+
+    if (overlayRange) overlayRange.value = String(Math.round(state.photoOverlay * 100));
+    if (overlayVal) overlayVal.textContent = `${Math.round(state.photoOverlay * 100)}%`;
+    if (blurRange) blurRange.value = String(state.photoBlur);
+    if (blurVal) blurVal.textContent = `${state.photoBlur}px`;
+    if (frameToggle) frameToggle.checked = Boolean(state.photoFrame);
+
+    document.querySelectorAll('#igPhotoTonePills .pill-option').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.photoTone === state.photoTone);
+    });
+    document.querySelectorAll('#igPhotoFocusPills .pill-option').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.photoFocus === state.photoFocus);
+    });
+    document.querySelectorAll('#igThemePills .pill-option').forEach((btn) => {
+      btn.classList.toggle('active', !state.useCustomPhoto && btn.dataset.theme === state.theme);
+    });
+  }
+
+  function loadPhotoFile(file) {
+    const t = window.AryalaylI18n?.t || ((k) => k);
+    if (!file || !file.type || !file.type.startsWith('image/')) {
+      if (window.AryalaylToast) {
+        window.AryalaylToast(t('sh.photoInvalidToast') || 'Mohon pilih berkas gambar yang valid.');
+      }
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = String(reader.result || '');
+      const img = new Image();
+      img.onload = () => {
+        state.photoImg = img;
+        state.photoUrl = dataUrl;
+        state.photoName = file.name || 'foto-latar.jpg';
+        state.useCustomPhoto = true;
+
+        if (!state.quote && state.pendingFallbackQuote) {
+          open(state.pendingFallbackQuote);
+        } else if (state.pendingFallbackQuote && !document.getElementById('shareStudioModal')?.classList.contains('open')) {
+          open(state.pendingFallbackQuote);
+        }
+        state.pendingFallbackQuote = null;
+
+        syncPhotoControlsUI();
+        renderInstagramCanvas();
+        if (window.AryalaylToast) {
+          window.AryalaylToast(t('sh.photoLoadedToast') || 'Foto latar berhasil dipasang!');
+        }
+      };
+      img.onerror = () => {
+        if (window.AryalaylToast) {
+          window.AryalaylToast(t('sh.photoInvalidToast') || 'Mohon pilih berkas gambar yang valid.');
+        }
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function clearCustomPhoto() {
+    state.photoImg = null;
+    state.photoUrl = '';
+    state.photoName = '';
+    state.useCustomPhoto = false;
+    const input = document.getElementById('igPhotoInput');
+    if (input) input.value = '';
+    syncPhotoControlsUI();
+    renderInstagramCanvas();
+  }
+
+  function triggerPhotoUpload(fallbackQuote) {
+    if (fallbackQuote) {
+      open(fallbackQuote);
+    }
+    const dropzone = document.getElementById('igPhotoDropzone');
+    if (dropzone) {
+      dropzone.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+    const input = document.getElementById('igPhotoInput');
+    if (input) input.click();
+  }
+
+  function initPhotoControls() {
+    const input = document.getElementById('igPhotoInput');
+    const uploadBtn = document.getElementById('igUploadPhotoBtn');
+    const changeBtn = document.getElementById('igChangePhotoBtn');
+    const resetBtn = document.getElementById('igResetPhotoBtn');
+    const toggleBtn = document.getElementById('igToggleUsePhotoBtn');
+    const dropzone = document.getElementById('igPhotoDropzone');
+    const previewStage = document.querySelector('.ig-preview-stage');
+    const overlayRange = document.getElementById('igOverlayRange');
+    const blurRange = document.getElementById('igBlurRange');
+    const frameToggle = document.getElementById('igPhotoFrameToggle');
+
+    if (uploadBtn && input) uploadBtn.addEventListener('click', () => input.click());
+    if (changeBtn && input) changeBtn.addEventListener('click', () => input.click());
+
+    if (input) {
+      input.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (file) loadPhotoFile(file);
+      });
+    }
+
+    if (resetBtn) resetBtn.addEventListener('click', clearCustomPhoto);
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        if (!state.photoImg) return;
+        state.useCustomPhoto = !state.useCustomPhoto;
+        syncPhotoControlsUI();
+        renderInstagramCanvas();
+      });
+    }
+
+    document.querySelectorAll('#igPhotoTonePills .pill-option').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.photoTone = btn.dataset.photoTone || 'dark';
+        syncPhotoControlsUI();
+        renderInstagramCanvas();
+      });
+    });
+
+    document.querySelectorAll('#igPhotoFocusPills .pill-option').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.photoFocus = btn.dataset.photoFocus || 'center';
+        syncPhotoControlsUI();
+        renderInstagramCanvas();
+      });
+    });
+
+    if (overlayRange) {
+      overlayRange.addEventListener('input', () => {
+        const pct = Math.max(15, Math.min(85, Number(overlayRange.value) || 56));
+        state.photoOverlay = pct / 100;
+        const valEl = document.getElementById('igOverlayVal');
+        if (valEl) valEl.textContent = `${pct}%`;
+        renderInstagramCanvas();
+      });
+    }
+
+    if (blurRange) {
+      blurRange.addEventListener('input', () => {
+        const px = Math.max(0, Math.min(12, Number(blurRange.value) || 0));
+        state.photoBlur = px;
+        const valEl = document.getElementById('igBlurVal');
+        if (valEl) valEl.textContent = `${px}px`;
+        renderInstagramCanvas();
+      });
+    }
+
+    if (frameToggle) {
+      frameToggle.addEventListener('change', () => {
+        state.photoFrame = Boolean(frameToggle.checked);
+        renderInstagramCanvas();
+      });
+    }
+
+    [dropzone, previewStage].forEach((zone) => {
+      if (!zone) return;
+      zone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        zone.classList.add('drag-over');
+      });
+      zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('drag-over');
+        const file = e.dataTransfer?.files?.[0];
+        if (file) loadPhotoFile(file);
+      });
+    });
   }
 
   function init() {
@@ -749,6 +1031,8 @@
     }
 
     renderFormatAndThemePills();
+    initPhotoControls();
+    syncPhotoControlsUI();
 
     // Primary IG buttons
     const dlBtn = document.getElementById('igDownloadPngBtn');
@@ -772,6 +1056,7 @@
 
   function rerender() {
     renderFormatAndThemePills();
+    syncPhotoControlsUI();
     if (state.quote) {
       syncCaptionBox();
       renderInstagramCanvas();
@@ -782,6 +1067,7 @@
     init,
     open,
     close,
-    rerender
+    rerender,
+    triggerPhotoUpload
   };
 })();
